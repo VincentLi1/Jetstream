@@ -29,7 +29,7 @@ The server receives instructions and a label list, never frames. It stops after 
 
 ```sh
 node build.js
-node --test tests.js
+npm test
 node guard.js replay > replay-run.json
 npm install --no-save --package-lock=false playwright@1.58.2
 TRACE=grammar-run.json node lab-browser.js

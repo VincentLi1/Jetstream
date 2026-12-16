@@ -59,7 +59,7 @@ The demo uses the last row. Its final score is 4–4. This tests a real photo cl
 
 ## Reproduction
 
-From this directory use Node 22+, the same Mac tools as the main [README](README.md), Python 3.11, FFmpeg and Chrome. Model weights are not required for the two fastest paths. Install Playwright 1.58.2 and pngjs 7.0.0 together.
+From this directory use Node 22+, the same Mac tools as the [setup guide](SETUP.md#optional-local-model), Python 3.11, FFmpeg and Chrome. Model weights are not required for the two fastest paths. Install Playwright 1.58.2 and pngjs 7.0.0 together.
 
 ```sh
 npm install --no-save --package-lock=false playwright@1.58.2 pngjs@7.0.0

@@ -1,6 +1,6 @@
 # Can JevOS rewrite the rules?
 
-The slow layer translates text into movement rules while the previous rules keep running. The standalone lab uses a grammar. The private preview adds a local JevOS option alongside the original MLX compiler.
+The slow layer translates text into movement rules while the previous rules keep running. The standalone lab uses a grammar. The research preview adds a local JevOS option alongside the original MLX compiler.
 
 ## Try the local model
 

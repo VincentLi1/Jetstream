@@ -42,7 +42,7 @@ python3 decision_bench.py | node guard.js jevos "$DECISION_DIR" > my-run.jsonl
 python3 decision_bench.py my-run.jsonl
 ```
 
-Unset SLIPSTREAM_METAL for CPU. For Qwen use the [MLX environment](README.md) and replace the backend and directory with `qwen /path/to/checkpoint`. The worker normally allows 256 requests (4,096 for the guarded timed benchmark), 256 tokens per request, and three minutes per session. Use one model at a time. If the guard declines admission, wait for normal pressure and more available memory.
+Unset SLIPSTREAM_METAL for CPU. For Qwen use the [MLX environment](SETUP.md#optional-local-model) and replace the backend and directory with `qwen /path/to/checkpoint`. The worker normally allows 256 requests (4,096 for the guarded timed benchmark), 256 tokens per request, and three minutes per session. Use one model at a time. If the guard declines admission, wait for normal pressure and more available memory.
 
 For browser trials install [the reaction harness dependencies](VISION.md) and run `node reaction.cjs jevos jevos-run.json 2` with the same exported variables. A separate warmup question precedes browser timing. The model receives the average RGB of the bright region and the instruction. The browser harness handles object location, change detection and synthetic clicks. It never sends a screenshot to a hosted provider.
 

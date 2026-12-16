@@ -12,13 +12,13 @@ No cloud spending or desktop input in this iteration. Each step needs reproducib
 
 The shared controller, bounded rule compiler, guarded MLX tests, three local simulations and third-party holdout are implemented. Gesture scoring has a label fixture and a negative video test. See [experimental evidence](EXPERIMENTS.md).
 
-Next evaluate consented positive hand clips, automatic scene calibration and risk-aware planning under noisy movement. Collect matched goal-change trials on an external system before drawing a latency comparison. Native desktop control and voice remain outside the isolated prototype.
+Next evaluate consented positive hand clips, automatic scene calibration and risk-aware planning under noisy movement. Collect matched goal-change trials on an external system before drawing a latency comparison. Voice control is available in the [browser lab](VOICE.md). Native desktop control remains outside the prototype.
 
 ## Gesture and reaction follow-up
 
 [Real photo tests and screenshot reaction trials](VISION.md) are complete. Next use independent consented footage with natural hand motion, evaluate reset detection, and compare identical click conditions with an authorized Skydive session.
 
-## Private preview
+## Research preview
 
 The [compiler comparison](SLOW.md) adds a local JevOS backend to the browser lab. The optional launcher uses the same memory supervisor and loopback restrictions as the Qwen server. The offline entry point remains Lab.html. The next experiment should test instructions containing conjunctions inside one relationship and report intent reversals separately from overall accuracy.
 
