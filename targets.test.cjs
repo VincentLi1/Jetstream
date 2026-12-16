@@ -99,3 +99,31 @@ test('recorded mixed-scene controls selected only the matching shape',()=>{
   assert.ok(Math.abs(r.mixed.y-(i<3?70:220))<3)
  }
 })
+test('JevOS changes commands on the same observation, including negative cases',()=>{
+ const {rows,warmup}=JSON.parse(fs.readFileSync('results/jevos-target-decisions.json'))
+ assert.equal(warmup.metal,true)
+ assert.equal(rows.length,336)
+ const groups=new Map()
+ for(const row of rows){
+  const key=[row.color,row.i,row.x,row.y,row.kind,row.task].join('/')
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push(row)
+  assert.equal(row.click,row.yes>.5)
+  assert.ok(Number.isFinite(row.ms)&&row.ms>0)
+  const matchColor=row.question.includes('is '+row.color)
+  const matchSide=row.question.includes(row.x<280?'left side':'right side')
+  assert.equal(row.expected,row.task==='both'?matchColor&&matchSide:row.task==='color'?matchColor:matchSide)
+ }
+ assert.equal(groups.size,120)
+ for(const trials of groups.values()){
+  assert.equal(new Set(trials.map(r=>r.state)).size,1)
+  assert.equal(new Set(trials.map(r=>r.question)).size,trials.length)
+  assert.equal(trials.filter(r=>r.expected).length,1)
+ }
+ const both=rows.filter(r=>r.task==='both')
+ for(const [kind,correct] of [['named',96],['rgb',74]]){
+  const a=both.filter(r=>r.kind===kind)
+  assert.equal(a.length,96)
+  assert.equal(a.filter(r=>r.expected===r.click).length,correct)
+ }
+})

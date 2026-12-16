@@ -38,24 +38,34 @@ export function supervise(model=false){
   }
   const audioBytes=(voice||speechOnly)?statSync(dir+'/'+audio).size:0
   if(audioBytes>76*MB)throw Error('Unexpected speech model size')
-  const budget=model?(speechOnly?0:Math.ceil(statSync(dir+"/"+file).size/MB))+Math.ceil(audioBytes/MB)+800:256
+  // Small-context Metal binary scoring only. Bound RSS to the admitted budget.
+  const compact=gguf&&process.env.SLIPSTREAM_METAL==='1'&&process.env.SLIPSTREAM_COMPACT==='1'
+  const cap=compact?960:model?1792:256
+  const budget=compact?cap:model?(speechOnly?0:Math.ceil(statSync(dir+"/"+file).size/MB))+Math.ceil(audioBytes/MB)+800:256
   const before=sample()
   if(!allow(before,model,budget)){
     const required=(model?Math.max(4096,before.total/4):1536)+budget
     throw Error(`Guard declined launch. Available ${before.available} MiB, required ${required} MiB, pressure ${before.pressure}. Close unused apps or try Lab.html without a model.`)
   }
+  let minimum=before.available,peak=0
   const child=model?spawn(process.env.PYTHON||'python3',[fileURLToPath(new URL(process.argv[2]==='visual'?'./visual.py':speechOnly?'./speech.py':slow?'./slow.py':decision?'./decide.py':'./model.py',import.meta.url)),dir,...(slow?[candidate]:[]),...(decision?[process.argv[2]]:[]),...(live?['--serve']:[]),...(voice?['--voice']:[])],{stdio:'inherit',timeout:live?900000:(decision||slow)?180000:60000,killSignal:'SIGKILL',env:{...process.env,SLIPSTREAM_SUPERVISED:'yes',HF_HUB_OFFLINE:'1',TRANSFORMERS_OFFLINE:'1',USE_TORCH:'0',TOKENIZERS_PARALLELISM:'false'}}):spawn(process.execPath,['--max-old-space-size=64',fileURLToPath(new URL(process.argv[2]==='replay'?'./replay.js':'./bench.js',import.meta.url))],{stdio:'inherit'})
   function stop(){console.error("Guard stopped worker");child.kill('SIGKILL')}
   function check(){
     try {
       const rss=Number(read('/bin/ps','-o','rss=','-p',String(child.pid)))/1024
-      if(!(rss>0&&rss<=(model?1792:256)&&allow(sample(),model,0))) stop()
+      const state=sample()
+      minimum=Math.min(minimum,state.available);peak=Math.max(peak,rss)
+      if(!(rss>0&&rss<=cap&&allow(state,model,0))) stop()
     } catch {stop()}
   }
-  const timer=setInterval(check,250)
+  const timer=setInterval(check,compact?125:250)
   process.once('SIGINT',stop)
   process.once('SIGTERM',stop)
-  child.once('exit',code=>{clearInterval(timer);process.exitCode=code??1})
+  child.once('exit',code=>{
+    clearInterval(timer)
+    if(compact)console.error(JSON.stringify({cap,minimumAvailableMiB:minimum,peakWorkerMiB:peak,code}))
+    process.exitCode=code??1
+  })
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   if(['visual','model','serve','jevos','qwen','slow','serve-jevos','serve-slow','serve-voice','serve-whisper'].includes(process.argv[2])) supervise(true)

@@ -9,7 +9,7 @@ async function run(){
  const compilation=mode==='compiled'?visual.infer([instruction]):undefined
  let browser
  try{
-  if(agent)await agent.ask('The door is open.','Is it closed?')
+  const warmup=agent?await agent.ask('The door is open.','Is it closed?'):undefined
   const {PNG}=require('pngjs')
   browser=await require('playwright').chromium.launch({channel:'chrome',headless:true})
   const page=await browser.newPage({viewport:{width:920,height:820}})
@@ -38,7 +38,7 @@ async function run(){
   await finish
   const [file]=await Promise.all([page.waitForEvent('download'),page.click('#save')])
   const result=JSON.parse(fs.readFileSync(await file.path()))
-  fs.writeFileSync(out,JSON.stringify({...result,mode,compilation,chrome:browser.version(),measures}))
+  fs.writeFileSync(out,JSON.stringify({...result,mode,compilation,warmup,chrome:browser.version(),measures}))
   console.log(result.hits,result.misses,result.meanMs)
  }finally{agent?.close();await browser?.close()}
 }

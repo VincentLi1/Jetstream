@@ -15,14 +15,16 @@ if backend=='jevos':
         if hashlib.file_digest(f,'sha256').hexdigest()!='6303272b640dfd97f37b2a204ead7915cc799b09de18a6a9d1c7659c94ce53a0':
             raise ValueError('Unexpected JevOS checkpoint')
     from llama_cpp import Llama
-    model=Llama(model_path=str(path),n_ctx=256,n_batch=256,n_threads=4,n_threads_batch=4,
+    compact=os.getenv('SLIPSTREAM_COMPACT')=='1' and os.getenv('SLIPSTREAM_METAL')=='1'
+    context=96 if compact else 256
+    model=Llama(model_path=str(path),n_ctx=context,n_batch=64 if compact else 256,n_threads=4,n_threads_batch=4,
                 n_gpu_layers=-1 if os.environ.get('SLIPSTREAM_METAL')=='1' else 0,use_mmap=True,verbose=False)
     codes=[model.tokenize(w,add_bos=False) for w in [b'0',b'1']]
     if any(len(x)!=1 for x in codes): raise ValueError('Bad answer tokens')
     def decide(state,q):
         prompt=f'<evidence>\n{state}\n</evidence>\n\nQuestion: {q}\nAnswer:'
         ids=[model.token_bos()]+model.tokenize(prompt.encode(),add_bos=False)
-        if len(ids)>256: raise ValueError('Over 256 tokens')
+        if len(ids)>context: raise ValueError('Over context limit')
         model.reset()
         model.eval(ids)
         logits=model._ctx.get_logits()

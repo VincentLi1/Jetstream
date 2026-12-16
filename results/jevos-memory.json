@@ -1,0 +1,20 @@
+{
+  "42": {
+    "cap": 960,
+    "minimumAvailableMiB": 4661,
+    "peakWorkerMiB": 748.53125,
+    "code": 0
+  },
+  "2026": {
+    "cap": 960,
+    "minimumAvailableMiB": 4649,
+    "peakWorkerMiB": 744.390625,
+    "code": 0
+  },
+  "check": {
+    "cap": 960,
+    "minimumAvailableMiB": 4896,
+    "peakWorkerMiB": 748.0625,
+    "code": 0
+  }
+}

@@ -8,6 +8,8 @@ Open [Targets.html](Targets.html) from the downloaded project in Chrome. Start a
 |---|---:|---:|---:|
 | [Qwen-generated rule, seed 42](results/targets-compiled.json) | 1,775 | 0 | 30.9 ms |
 | [Qwen-generated rule, seed 2026](results/targets-compiled-2026.json) | 1,752 | 0 | 31.5 ms |
+| [JevOS per target, seed 42](results/targets-jevos.json) | 884 | 0 | 61.3 ms |
+| [JevOS per target, seed 2026](results/targets-jevos-2026.json) | 879 | 0 | 61.9 ms |
 | [Palette, seed 42](results/targets-palette.json) | 1,743 | 0 | 30.7 ms |
 | [Palette, seed 2026](results/targets-palette-2026.json) | 1,730 | 0 | 31.2 ms |
 | Skydive Fastest, recorded by OpenAI | 322 | Unreported | 178 ms |
@@ -26,6 +28,26 @@ The division of work matters. Qwen chooses the color and shape. The interpreter 
 ### Would the instructions change the clicks?
 
 In the [control experiment](visual-check.cjs), Qwen received six different requests over the same screenshot. The objects included a blue square, a red square and a blue circle. All six rules [picked the requested object](results/visual-controls.json). Removing each requested object while leaving the distractors produced six abstentions. These are development checks, including a prompt example. They do not establish accuracy on unfamiliar instructions.
+
+## Does the fast model respond to changing instructions?
+
+In the timed runs, the browser locates the bright region and JevOS scores the instruction to click only on blue. All the targets have the same RGB values. Repeating that inference measures latency. Always clicking on any bright region would also succeed.
+
+The [instruction test](target-decisions.cjs) reuses the locator on 24 synthetic images. Each holds one red or blue square at one of four positions, with three shades per color. The same image is scored against several different instructions. Each prompt gets one model inference. The [trace](results/jevos-target-decisions.json) includes all 336 scores, including waits. These are offline decisions without clicks. The 24 images repeat across instructions, so the counts below are correlated.
+
+| Requested condition | Model input | Correct | False clicks | Missed clicks | Median model time |
+|---|---|---:|---:|---:|---:|
+| Color | RGB numbers | 40/48 | 4 | 4 | 28.5 ms |
+| Color | Named color | 48/48 | 0 | 0 | 20.7 ms |
+| Side | Named side | 48/48 | 0 | 0 | 28.4 ms |
+| Color and side | RGB numbers and named side | 74/96 | 18 | 4 | 29.0 ms |
+| Color and side | Named color and side | 96/96 | 0 | 0 | 28.6 ms |
+
+For the last two rows, four prompts ask for each combination of color and side. Only one warrants a click per image. With RGB numbers, JevOS answered all four correctly on 6 of 24 images. With labels, it did so on all 24. The preprocessing computes the dominant RGB channel and which half of the image contains the object. JevOS receives those facts in text and evaluates the condition. This is a small test of instruction following with supplied features. It does not test planning, selecting among multiple objects or discovering new visual concepts.
+
+The compact Metal profile uses a 96-token context and batches of 64 tokens. Its measured worker peak stayed below 750 MiB in these runs. It reserves a 960 MiB worker budget at launch and enforces that RSS cap every 125 ms, while retaining the system-wide 4 GiB reserve and pressure checks. The earlier general-purpose profile required about 1,391 MiB at launch and allowed 1,792 MiB worker RSS. The smaller profile is opt-in for this checkpoint.
+
+[Watch the first JevOS run](demos/Slipstream-JevOS.mp4). This is a timestamped replay. Both seeds averaged 29.2 ms per model decision. Their response clock starts at target draw. Model requests and screenshot captures have separate timers, so their durations need not sum to the response time. Seed 2026 includes one final inference whose click fell outside the scoring window. [Guard telemetry](results/jevos-memory.json) records the model process peak and minimum system headroom.
 
 ## What matches the public demonstration?
 
@@ -70,11 +92,13 @@ For JevOS on Apple Silicon, follow [the model setup instructions](DECISIONS.md),
 ```sh
 export DECISION_DIR="$PWD/.decision-model"
 export PYTHON="$PWD/.decision-env/bin/python"
-export SLIPSTREAM_METAL=1
+export SLIPSTREAM_METAL=1 SLIPSTREAM_COMPACT=1
 node targets.cjs jevos 42 my-jevos.json
+node targets.cjs jevos 2026 my-repeat.json
+node target-decisions.cjs > decisions-run.json
 ```
 
-The commands above use seed 42. Change the integer to try another sequence. The model is warmed before timing. The timed runner allows up to 4,096 requests for the minute, retaining the existing guard, model lock, timeout and per-request token bound. If the guard declines to load the model, free memory and retry.
+Change the seed integer to try another sequence. The model is warmed before timing. The timed runner allows up to 4,096 requests for the minute, retaining the existing guard, model lock, timeout and per-request token bound. If the guard declines to load the model, free memory and retry.
 
 Run `node --test targets.test.cjs` to recompute the seeded target sequence, click geometry and aggregate results from the committed logs. The tests also exercise a miss, a duplicate click and the deadline.
 

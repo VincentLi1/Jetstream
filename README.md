@@ -17,6 +17,7 @@ The slow layer turns a spoken or typed instruction into rules. The fast layer ke
 | Test | Latency | Performance |
 |---|---:|---|
 | [Blue squares · Qwen-generated rule](results/targets-compiled.json) | **30.9 ms mean** | 1,775 hits, 0 misses in 60 seconds |
+| [Blue squares · JevOS on each target](results/targets-jevos.json) | 61.3 ms mean | 884 hits, 0 misses in 60 seconds |
 | [Green cue to synthetic click](results/reaction-jevos.json) | 55.7 ms median | 20/20 fixed targets, zero false clicks |
 | [Voice clip end to first decision](VOICE.md) | 283 ms median | 9/9 scripted commands produced the intended rule |
 | [Text to validated rules](SLOW.md) | 113.5 ms median | 48/54 JevOS plans matched |
@@ -26,6 +27,8 @@ The video uses local Whisper and a grammar for Snake and the maze. The [two maze
 For blue squares, **Qwen writes one rule before the round**. The instruction becomes `CLICK blue square` in 93 ms after model loading. A reusable color and shape detector then runs locally with no further model calls. The detector and screen region are preconfigured. [See the control tests](TARGETS.md#one-model-call-per-run).
 
 The demo replays the first six and last five seconds of the [60-second round](results/targets-compiled.json). A [second seed](results/targets-compiled-2026.json) yielded 1,752 hits and 0 misses. Open [Targets.html](Targets.html) to play.
+
+[Watch the JevOS fast layer](demos/Slipstream-JevOS.mp4) make a fresh decision on every target. On a separate [instruction test](TARGETS.md#does-the-fast-model-respond-to-changing-instructions), giving JevOS color names instead of RGB numbers improved its score from 74/96 to 96/96 on combined color and position conditions. The browser supplies the visual features.
 
 ## How does it compare with Skydive?
 
