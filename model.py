@@ -30,58 +30,12 @@ def route(text):
     return dict(prediction=label,inputTokens=len(ids),ms=(time.perf_counter()-t)*1000)
 if '--serve' in sys.argv:
     from rewrite import rewrite, grounded
-    from http.server import BaseHTTPRequestHandler, HTTPServer
-    import secrets
-    page=Path(__file__).with_name('Snake.html').read_bytes()
-    lab=Path(__file__).with_name('Lab.html').read_bytes()
-    session='/session/'+secrets.token_urlsafe(24)
-    class Handler(BaseHTTPRequestHandler):
-        def log_message(self,*args): pass
-        def setup(self):
-            super().setup()
-            self.connection.settimeout(2)
-        def send(self,data,kind):
-            self.send_response(200)
-            self.send_header('Content-Type',kind)
-            self.send_header('Content-Length',str(len(data)))
-            self.send_header('Cache-Control','no-store')
-            self.send_header('Referrer-Policy','no-referrer')
-            self.send_header('X-Frame-Options','DENY')
-            self.end_headers()
-            self.wfile.write(data)
-        def valid(self):
-            return self.path in (session,session+'/lab',session+'/color') and self.headers.get('Host')==host
-        def do_GET(self):
-            if not self.valid():return self.send_error(404)
-            self.send(lab if self.path.endswith('/lab') else page,'text/html; charset=utf-8')
-        def do_POST(self):
-            if not self.valid() or self.headers.get('Origin')!='http://'+host:return self.send_error(403)
-            size=self.headers.get('Content-Length','')
-            if not size.isdecimal() or len(size)>3 or not 0<int(size)<=640:return self.send_error(400)
-            if self.server.calls>=100:return self.send_error(429)
-            self.server.calls+=1
-            try:
-                body=self.rfile.read(int(size)).decode()
-                if self.path.endswith('/color'):
-                    request=json.loads(body)
-                    if not isinstance(request,dict):raise ValueError()
-                    from reaction_fixture import color_decision
-                    answer=color_decision(model,tok,mx,index,request['rgb'],request.get('named') is True)
-                elif self.path.endswith('/lab'):
-                    request=json.loads(body)
-                    if not isinstance(request,dict):raise ValueError()
-                    compiler=grounded if request.get('format')=='grounded' else rewrite
-                    answer=compiler(model,tok,request)
-                else:
-                    answer=route(body)
-            except (ValueError,UnicodeError,TypeError,KeyError):
-                return self.send_error(400)
-            self.send(json.dumps(answer).encode(),'application/json')
-    with HTTPServer(('127.0.0.1',0),Handler) as server:
-        server.calls=0
-        host='127.0.0.1:'+str(server.server_port)
-        print('http://'+host+session,flush=True)
-        server.serve_forever()
+    from lab_server import serve
+    from reaction_fixture import color_decision
+    def compile_request(req):
+        compiler=grounded if req.get('format')=='grounded' else rewrite
+        return compiler(model,tok,req)
+    serve(compile_request,route,lambda req:color_decision(model,tok,mx,index,req['rgb'],req.get('named') is True))
 
 rows=[]
 for text,truth in json.loads(Path(__file__).with_name('cases.json').read_text()):

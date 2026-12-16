@@ -17,3 +17,7 @@ Next evaluate consented positive hand clips, automatic scene calibration and ris
 ## Gesture and reaction follow-up
 
 [Real photo tests and screenshot reaction trials](VISION.md) are complete. Next use independent consented footage with natural hand motion, evaluate reset detection, and compare identical click conditions with an authorized Skydive session.
+
+## Private preview
+
+The [compiler comparison](SLOW.md) adds a local JevOS backend to the browser lab. The optional launcher uses the same memory supervisor and loopback restrictions as the Qwen server. The offline entry point remains Lab.html. The next experiment should test instructions containing conjunctions inside one relationship and report intent reversals separately from overall accuracy.

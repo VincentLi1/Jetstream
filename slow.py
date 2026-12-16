@@ -39,15 +39,29 @@ def classify(clause,options):
         prompt='Choose the movement command closest in meaning to the user request. Answer with only the matching capital letter.\n'+choices
         scores=score(f'<|im_start|>system\n{prompt}<|im_end|>\n<|im_start|>user\n{clause}<|im_end|>\n<|im_start|>assistant\n','ABCDEF'[:len(options)])
     return options[max(range(len(scores)),key=scores.__getitem__)]
-for line in sys.stdin:
-    req=json.loads(line)
+def compile_request(req):
+    global tokens,passes
+    labels=req['labels']
+    if not isinstance(labels,list) or not 1<=len(labels)<=11 or not all(isinstance(x,str) and re.fullmatch('[a-z][a-z0-9]{0,15}',x) for x in labels):
+        raise ValueError('Invalid labels')
+    if req['axis'] not in ('x','xy') or not isinstance(req['text'],str) or not 1<=len(req['text'])<=160 or '<' in req['text']:
+        raise ValueError('Invalid request')
     start=time.perf_counter()
     tokens=passes=0
     rules=[]
-    for clause in re.split(r'\s*(?:,|;|\band\b|\bwhile\b|\bbut\b)\s*',req['text'].lower()):
+    clauses=re.split(r'\s*(?:,|;|\band\b|\bwhile\b|\bbut\b)\s*',req['text'].lower())
+    if not 1<=len(clauses)<=4 or not all(clauses): raise ValueError('Invalid clauses')
+    for clause in clauses:
         names=[n for n in req['labels'] if n in re.findall('[a-z0-9]+',clause)]
         if len(names)>1: raise ValueError('Ambiguous object')
         opts=[('stay',r,s) for r,s in regions.items()] if not names else [(a,names[0],s) for a,s in actions.items() if req['axis']=='x' or a in ('seek','avoid')]
         op,n,_=classify(clause,opts)
         rules.append(dict(op=op,target=n,weight=40 if op=='stay' else 1))
-    print(json.dumps(dict(plan=dict(version=1,rules=rules),ms=1000*(time.perf_counter()-start),inputTokens=tokens,passes=passes,peakMiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20)),flush=True)
+    return dict(plan=dict(version=1,rules=rules),ms=1000*(time.perf_counter()-start),inputTokens=tokens,passes=passes,peakMiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20)
+
+if '--serve' in sys.argv:
+    from lab_server import serve
+    serve(compile_request,lab_only=True)
+else:
+    for line in sys.stdin:
+        print(json.dumps(compile_request(json.loads(line))),flush=True)

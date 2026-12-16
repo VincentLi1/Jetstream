@@ -3,8 +3,10 @@ const ctx=canvas.getContext('2d',{willReadFrequently:true}),now=()=>performance.
 const blob=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}))
 const ms=n=>n===undefined?'—':n.toFixed(n<10?1:0)+' ms'
 const set=(id,value)=>$(id).textContent=value
-const mlx=location.protocol==='http:'&&location.pathname.endsWith('/lab')
-if(mlx){
+const connected=location.protocol==='http:'&&location.pathname.endsWith('/lab')
+if(connected&&document.documentElement.dataset.backend==='jevos'){
+  $('engine').add(new Option('JevOS local','JevOS local',true,true))
+}else if(connected){
   for(const opt of $('engine').options)opt.disabled=false
   if(location.hash==='#grounded')$('engine').value='MLX grounded'
 }
@@ -81,7 +83,7 @@ async function submit(text){
   try{
     await runtime.update(async()=>{
       if(change.engine==='Local grammar')return compile(scene,text)
-      check(mlx,'No MLX session')
+      check(connected,'No model session')
       const res=await fetch(location.pathname,{method:'POST',body:JSON.stringify({text,format:change.engine.split(' ')[1],axis:scene.keys.includes('ArrowUp')?'xy':'x',labels:Object.keys(scene.colors).filter(k=>k!==scene.actor)}),
         signal:AbortSignal.any([abort.signal,AbortSignal.timeout(8000)])})
       check(res.ok,'Model unavailable')

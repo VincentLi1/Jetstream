@@ -175,3 +175,21 @@ test('specialized decision benchmark uses matched IDs and raw browser observatio
   assert(b.requests.every(r=>r.backend==='jevos'&&r.rgb.length===3&&r.click===(r.yes>.5)))
  }
 })
+test('compiler comparisons preserve the same instructions and exact plan scoring',()=>{
+ const reference=JSON.parse(readFileSync('results/slow-coder.json'))
+ const configs=['coder','smol','jevos','q2','q3']
+ for(const name of configs){
+  let rows
+  try{rows=JSON.parse(readFileSync('results/slow-'+name+'.json'))}
+  catch(e){if(e.code==='ENOENT'&&['q2','q3'].includes(name))continue;throw e}
+  assert.equal(rows.length,54)
+  for(const [i,row] of rows.entries()){
+   const ref=reference[i]
+   assert.equal(row.text,ref.text)
+   assert.equal(row.split,ref.split)
+   assert.deepEqual(row.truth,ref.truth)
+   assert.equal(row.correct,JSON.stringify(row.plan)===JSON.stringify(row.truth))
+   assert(row.ms>0&&row.inputTokens>0)
+  }
+ }
+})

@@ -1,5 +1,26 @@
 {
- "smol":{"file":"SmolLM2-1.7B-Instruct-IQ4_XS.gguf","repo":"bartowski/SmolLM2-1.7B-Instruct-GGUF","rev":"1f03464768bfcc0319fc50da8ff5fb20b6417ba2","sha":"4d24659a8c0816cc990fe36e55428b918f341a5f36d1432a6cba10d62bd677b4"},
- "q3":{"file":"Qwen2.5-3B-Instruct-Q3_K_S.gguf","repo":"bartowski/Qwen2.5-3B-Instruct-GGUF","rev":"f302c64a2269a69fb27b2f9473b362f5bb8e78d8","sha":"aeb739c9983dc35a1b6290593ff9c94f2247e8c911177a03497b27f479e8bc0c"},
- "jevos":{"file":"jevos-v4-q4_k_m.gguf","repo":"feder-cr/jev","rev":"95575aec49b6e90a30c94fef3d59b315dd060780","sha":"6303272b640dfd97f37b2a204ead7915cc799b09de18a6a9d1c7659c94ce53a0"}
+  "smol": {
+    "file": "SmolLM2-1.7B-Instruct-IQ4_XS.gguf",
+    "repo": "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+    "rev": "1f03464768bfcc0319fc50da8ff5fb20b6417ba2",
+    "sha": "4d24659a8c0816cc990fe36e55428b918f341a5f36d1432a6cba10d62bd677b4"
+  },
+  "q3": {
+    "file": "Qwen2.5-3B-Instruct-Q3_K_S.gguf",
+    "repo": "bartowski/Qwen2.5-3B-Instruct-GGUF",
+    "rev": "f302c64a2269a69fb27b2f9473b362f5bb8e78d8",
+    "sha": "aeb739c9983dc35a1b6290593ff9c94f2247e8c911177a03497b27f479e8bc0c"
+  },
+  "jevos": {
+    "file": "jevos-v4-q4_k_m.gguf",
+    "repo": "feder-cr/jev",
+    "rev": "95575aec49b6e90a30c94fef3d59b315dd060780",
+    "sha": "6303272b640dfd97f37b2a204ead7915cc799b09de18a6a9d1c7659c94ce53a0"
+  },
+  "q2": {
+    "file": "Qwen2.5-3B-Instruct-IQ2_M.gguf",
+    "repo": "bartowski/Qwen2.5-3B-Instruct-GGUF",
+    "rev": "f302c64a2269a69fb27b2f9473b362f5bb8e78d8",
+    "sha": "42235b631ab776d46045210266c368963b67d122ceff686160441a876c15d4a9"
+  }
 }

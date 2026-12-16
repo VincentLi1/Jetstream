@@ -12,7 +12,7 @@ Change a running simulation’s objective in plain text while a local controller
 2. Press **Start run**. While Snake moves, type `seek food and stay upper` and press **Apply**.
 3. Switch to `chase tail`. Watch **Active rules**, **Rewrite** and **First decision** change. Press **Esc** to stop, then try Courier or Prism rally.
 
-This offline preview uses a small command grammar. Arrow keys take manual control. Hiding the tab stops the run. The optional [local Qwen setup](#local-model-setup) enables more flexible wording on Apple Silicon.
+This offline preview uses a small command grammar. Arrow keys take manual control. Hiding the tab stops the run. For flexible wording on Apple Silicon, [run JevOS locally](SLOW.md) or try the [Qwen compiler](#optional-local-model). Both can misunderstand instructions. Check the active rules.
 
 | Explore | What to open after downloading |
 |---|---|
@@ -47,8 +47,6 @@ Use a visible label with **seek** or **avoid**. Use **stay** with upper, lower, 
 **Dry run** records proposals without dispatch. **Export trace** saves timing, proposed actions, policy changes and evaluator metrics. No screenshots, voice or raw typed prompts are saved by the app. The benchmark harness adds its own test prompts.
 
 ### Optional local model
-
-<a id="local-model-setup"></a>
 
 Node 22+, Python 3.11 and an Apple Silicon Mac are required for the tested configuration. Use a trusted local copy of [Qwen2.5-Coder-1.5B-Instruct MLX 4-bit](https://huggingface.co/mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit/tree/b3252a2f97102b1fb1571fec2c9b27219a8536be). Weights are separate. From the project directory run
 

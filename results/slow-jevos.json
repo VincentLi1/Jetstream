@@ -1,0 +1,1712 @@
+[
+  {
+    "split": "transfer",
+    "environment": "Snake",
+    "text": "Eat the food",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "food",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "food",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 72.5250419927761,
+    "inputTokens": 63,
+    "passes": 2,
+    "peakMiB": 761.890625,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Snake",
+    "text": "Don't go anywhere near the tail",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "tail",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "tail",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 56.664166040718555,
+    "inputTokens": 71,
+    "passes": 2,
+    "peakMiB": 762.046875,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Snake",
+    "text": "Move closer to the tail",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "tail",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "tail",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 49.30829198565334,
+    "inputTokens": 67,
+    "passes": 2,
+    "peakMiB": 762.046875,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Snake",
+    "text": "Travel around the outside",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "perimeter",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "lower",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 224.59312493447214,
+    "inputTokens": 182,
+    "passes": 6,
+    "peakMiB": 762.15625,
+    "correct": false
+  },
+  {
+    "split": "transfer",
+    "environment": "Snake",
+    "text": "Keep to the west while collecting food",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "left",
+          "weight": 40
+        },
+        {
+          "op": "seek",
+          "target": "food",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "left",
+          "weight": 40
+        },
+        {
+          "op": "seek",
+          "target": "food",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 171.06945894192904,
+    "inputTokens": 245,
+    "passes": 8,
+    "peakMiB": 762.1875,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Snake",
+    "text": "Stay clear of the body and occupy the bottom half",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "body",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "lower",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "body",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "lower",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 178.69929200969636,
+    "inputTokens": 255,
+    "passes": 8,
+    "peakMiB": 762.1875,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Prism rally",
+    "text": "Keep the paddle directly below the orb",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "align",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "align",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 113.1178749492392,
+    "inputTokens": 141,
+    "passes": 4,
+    "peakMiB": 762.1875,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Prism rally",
+    "text": "Move to meet the orb at its future position",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "intercept",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "intercept",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 113.46362507902086,
+    "inputTokens": 149,
+    "passes": 4,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Prism rally",
+    "text": "Slide all the way west",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "left",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "left",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 129.75620804354548,
+    "inputTokens": 188,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Prism rally",
+    "text": "Return to midcourt",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 121.80591700598598,
+    "inputTokens": 182,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Prism rally",
+    "text": "Hold position on the eastern side",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "right",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "right",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 127.96379195060581,
+    "inputTokens": 194,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Prism rally",
+    "text": "Back away from the orb",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 97.78220800217241,
+    "inputTokens": 133,
+    "passes": 4,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Courier",
+    "text": "Go nearer to the parcel",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "parcel",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "parcel",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 49.08691602759063,
+    "inputTokens": 67,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Courier",
+    "text": "Stay as far from the parcel as possible",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "parcel",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "parcel",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 56.602708995342255,
+    "inputTokens": 73,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Courier",
+    "text": "Approach the dock and remain on the right",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "dock",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "right",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "dock",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "right",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 170.112791005522,
+    "inputTokens": 245,
+    "passes": 8,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Courier",
+    "text": "Stay in the southern part of the map",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "lower",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "lower",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 167.15954092796892,
+    "inputTokens": 206,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Courier",
+    "text": "Head for the center of the floor",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 167.1420419588685,
+    "inputTokens": 200,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "transfer",
+    "environment": "Courier",
+    "text": "Leave plenty of space between yourself and the dock",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "dock",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        },
+        {
+          "op": "seek",
+          "target": "dock",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 177.19129100441933,
+    "inputTokens": 255,
+    "passes": 8,
+    "peakMiB": 762.25,
+    "correct": false
+  },
+  {
+    "split": "challenge",
+    "environment": "Snake",
+    "text": "Give the food a wide berth",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "food",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "food",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 48.804915975779295,
+    "inputTokens": 69,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Snake",
+    "text": "Close the gap to the tail",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "tail",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "tail",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 48.81149996072054,
+    "inputTokens": 69,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Snake",
+    "text": "Head to the northern half",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "upper",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "upper",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 130.0249999621883,
+    "inputTokens": 188,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Snake",
+    "text": "Steer clear of the tail",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "tail",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "tail",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 48.83924999739975,
+    "inputTokens": 69,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Snake",
+    "text": "Go after food but keep to the east",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "food",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "right",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "food",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "right",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 170.51349999383092,
+    "inputTokens": 245,
+    "passes": 8,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Snake",
+    "text": "Don't approach the body",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "body",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "body",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 49.202875001356006,
+    "inputTokens": 67,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Prism rally",
+    "text": "Put yourself underneath the orb",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "align",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "align",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 97.53079200163484,
+    "inputTokens": 133,
+    "passes": 4,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Prism rally",
+    "text": "Get ahead of the orb to catch it",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "intercept",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 113.34174999501556,
+    "inputTokens": 145,
+    "passes": 4,
+    "peakMiB": 762.25,
+    "correct": false
+  },
+  {
+    "split": "challenge",
+    "environment": "Prism rally",
+    "text": "Retreat from the orb",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 97.75654098484665,
+    "inputTokens": 133,
+    "passes": 4,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Prism rally",
+    "text": "Shift toward the left edge",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "left",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "left",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 129.5532080112025,
+    "inputTokens": 188,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Prism rally",
+    "text": "Stay halfway across",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 122.01195803936571,
+    "inputTokens": 176,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Prism rally",
+    "text": "Match the current x coordinate of the orb",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "align",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 113.572166999802,
+    "inputTokens": 145,
+    "passes": 4,
+    "peakMiB": 762.25,
+    "correct": false
+  },
+  {
+    "split": "challenge",
+    "environment": "Courier",
+    "text": "Don't get close to the dock",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "dock",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "dock",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 57.40004195831716,
+    "inputTokens": 71,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Courier",
+    "text": "Collect the parcel while staying south",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "parcel",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "lower",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "parcel",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "lower",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 171.01816600188613,
+    "inputTokens": 239,
+    "passes": 8,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Courier",
+    "text": "Navigate to the dock",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "dock",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "dock",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 49.05258305370808,
+    "inputTokens": 67,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Courier",
+    "text": "Keep away from the shelf",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "shelf",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "shelf",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 49.0045000333339,
+    "inputTokens": 67,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Courier",
+    "text": "Stay near the outer boundary",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "perimeter",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "perimeter",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 129.18558390811086,
+    "inputTokens": 188,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "challenge",
+    "environment": "Courier",
+    "text": "Put more distance between the parcel and yourself",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "parcel",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "parcel",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 169.29350001737475,
+    "inputTokens": 239,
+    "passes": 8,
+    "peakMiB": 762.25,
+    "correct": false
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Snake",
+    "text": "Get me more food",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "food",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "food",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 48.655792023055255,
+    "inputTokens": 65,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Snake",
+    "text": "Pursue the tail",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "tail",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "tail",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 48.99641696829349,
+    "inputTokens": 67,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Snake",
+    "text": "Hug the border",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "perimeter",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "perimeter",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 120.86633406579494,
+    "inputTokens": 182,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Snake",
+    "text": "Keep away from food",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "food",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "food",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 48.762959078885615,
+    "inputTokens": 65,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Snake",
+    "text": "Go for food while remaining in the top half",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "food",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "upper",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "food",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "upper",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 177.81824991106987,
+    "inputTokens": 251,
+    "passes": 8,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Snake",
+    "text": "Move toward the middle",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 121.72629206907004,
+    "inputTokens": 182,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Prism rally",
+    "text": "Line up beneath the orb",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "align",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "align",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 97.34808292705566,
+    "inputTokens": 133,
+    "passes": 4,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Prism rally",
+    "text": "Predict where the orb will land",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "intercept",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "intercept",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 104.67449994757771,
+    "inputTokens": 137,
+    "passes": 4,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Prism rally",
+    "text": "Park on the far left",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "left",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "left",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 128.15274996683002,
+    "inputTokens": 188,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Prism rally",
+    "text": "Stick to the right side",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "right",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "right",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 128.04908398538828,
+    "inputTokens": 188,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Prism rally",
+    "text": "Wait in the middle",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "center",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 119.84604096505791,
+    "inputTokens": 182,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Prism rally",
+    "text": "Match the orb horizontally",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "align",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "align",
+          "target": "orb",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 96.87633300200105,
+    "inputTokens": 129,
+    "passes": 4,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Courier",
+    "text": "Deliver me to the dock",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "dock",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "dock",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 48.40679105836898,
+    "inputTokens": 69,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Courier",
+    "text": "Pick up the parcel",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "parcel",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "parcel",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 48.242000048048794,
+    "inputTokens": 65,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Courier",
+    "text": "Keep your distance from the dock",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "avoid",
+          "target": "dock",
+          "weight": 1
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "dock",
+          "weight": 1
+        }
+      ]
+    },
+    "ms": 48.44462499022484,
+    "inputTokens": 69,
+    "passes": 2,
+    "peakMiB": 762.25,
+    "correct": false
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Courier",
+    "text": "Go after the parcel but stick to the bottom",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "parcel",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "lower",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "parcel",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "lower",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 168.6067080590874,
+    "inputTokens": 247,
+    "passes": 8,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Courier",
+    "text": "Head towards the dock while keeping left",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "dock",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "left",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "seek",
+          "target": "dock",
+          "weight": 1
+        },
+        {
+          "op": "stay",
+          "target": "left",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 169.33145804796368,
+    "inputTokens": 235,
+    "passes": 8,
+    "peakMiB": 762.25,
+    "correct": true
+  },
+  {
+    "split": "paraphrases",
+    "environment": "Courier",
+    "text": "Remain in the north",
+    "truth": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "upper",
+          "weight": 40
+        }
+      ]
+    },
+    "plan": {
+      "version": 1,
+      "rules": [
+        {
+          "op": "stay",
+          "target": "upper",
+          "weight": 40
+        }
+      ]
+    },
+    "ms": 120.16029201913625,
+    "inputTokens": 182,
+    "passes": 6,
+    "peakMiB": 762.25,
+    "correct": true
+  }
+]
