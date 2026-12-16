@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slipstream · Blue squares</title>
+<style>
+body{background:#0b151b;color:#eefafa;font:17px system-ui;margin:14px auto;width:min(560px,96vw)}h1{font-size:25px;margin:0}header,footer{display:flex;align-items:center;justify-content:space-between;margin:10px 0}button{border:none;border-radius:12px;background:#d4fb7b;color:#102431;padding:12px 22px;font:bold 16px system-ui}canvas{display:block;width:100%;touch-action:manipulation;cursor:crosshair}strong{color:#d4fb7b}p{margin:6px 0;color:#a6bbbf}
+</style>
+<header><h1>Blue squares</h1><button id="start">Start 60 s</button></header>
+<p>Click each blue square as soon as it appears.</p>
+<canvas width="560" height="560" aria-label="16 by 16 target board"></canvas>
+<footer><strong id="clock">60.0 s</strong><span id="stats">0 hits · 0 misses</span><button id="save" disabled>Save run</button></footer>
+<script>
+const el=id=>document.getElementById(id),board=document.querySelector('canvas'),ctx=board.getContext('2d')
+const seed=Number(new URLSearchParams(location.search).get('seed')??42)>>>0
+let state,run,cell=-1,shown,playing=false,pending=false,hits,sum
+function draw(){
+ ctx.fillStyle='#182732';ctx.fillRect(0,0,560,560)
+ ctx.strokeStyle='#485968';ctx.lineWidth=1
+ for(let i=0;i<256;i++)ctx.strokeRect(i%16*35+.5,Math.floor(i/16)*35+.5,34,34)
+ if(cell>=0){ctx.fillStyle='#439aff';ctx.fillRect(cell%16*35,Math.floor(cell/16)*35,35,35)}
+}
+function next(){
+ let n
+ do{state=(Math.imul(state,1664525)+1013904223)>>>0;n=state>>>24}while(n===cell)
+ cell=n;pending=false;shown=performance.now()-run.start;draw()
+}
+function status(){
+ el('stats').textContent=hits+' hits · '+(run.events.length-hits)+' misses'+(hits?' · '+(sum/hits).toFixed(1)+' ms mean':'')
+}
+function tick(){
+ const dt=performance.now()-run.start
+ if(dt>=60000){
+  playing=false;run.hits=hits;run.misses=run.events.length-hits;run.meanMs=hits?sum/hits:null
+  el('clock').textContent='0.0 s';el('start').disabled=el('save').disabled=false;cell=-1;draw();return
+ }
+ if(pending)next()
+ el('clock').textContent=((60000-dt)/1000).toFixed(1)+' s'
+ requestAnimationFrame(tick)
+}
+el('start').onclick=()=>{
+ if(playing)return
+ el('start').disabled=el('save').disabled=true
+ state=seed;hits=sum=0;cell=-1;run=null;playing=true;pending=true
+ requestAnimationFrame(()=>{run={seed,start:performance.now(),durationMs:60000,events:[]};status();tick()})
+}
+board.onclick=e=>{
+ if(!playing||!run)return
+ const t=performance.now()-run.start
+ if(t>=60000)return
+ const x=e.offsetX*560/board.clientWidth,y=e.offsetY*560/board.clientHeight
+ const ok=!pending&&Math.floor(y/35)*16+Math.floor(x/35)===cell
+ run.events.push({cell,shown,t,x,y,ok})
+ if(ok){hits++;sum+=t-shown;pending=true}
+ status()
+}
+el('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(run)],{type:'application/json'}))
+ a.download='targets.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+draw()
+</script></html>

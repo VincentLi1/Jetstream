@@ -45,7 +45,8 @@ elif backend=='qwen':
         return len(ids),b-a
 else: raise ValueError('Unknown backend')
 load_ms=1000*(clock()-start)
-for i in range(256):
+request_limit=4096 if os.getenv("SLIPSTREAM_TIMED_RUN")=="1" else 256
+for i in range(request_limit):
     line=sys.stdin.buffer.readline(4097)
     if not line: break
     if len(line)>4096: raise ValueError('Oversized request')

@@ -38,6 +38,8 @@ The [browser runner](reaction.cjs) skips model calls on unchanged colors. Those 
 
 ### Reading the Skydive scoreboard
 
+See the [60-second blue-square reconstruction](TARGETS.md) for the closest available task.
+
 [Orfloat’s Figure 5](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks) reproduces OpenAI’s target demo. The [final scoreboard](https://media.orfloat.com/notes/openai-skydive/targets-1080p-d813000affa2.mp4#t=60) shows 210 hits at 276 ms average on Default and 322 hits at 178 ms on Fastest in 60 seconds. That works out to 3.50 and 5.37 successful clicks per second. Those numbers measure output throughput. They do not tell us how often Skydive samples the screen.
 
-For the closest available Slipstream comparison, filter [the JevOS traces](results/reaction-jevos.json) to batches with `moving: true` and average all 20 `trial.events[].ms` values. The target changes location between trials. The mean was 57.43 ms, versus 58.54 ms in the fixed-position blocks. The different stimuli, localization and click paths prevent a direct speedup claim.
+For a separate color-change experiment with JevOS, filter [the JevOS traces](results/reaction-jevos.json) to batches with `moving: true` and average all 20 `trial.events[].ms` values. The target changes location between trials. The mean was 57.43 ms, versus 58.54 ms in the fixed-position blocks. The different stimuli, localization and click paths prevent a direct speedup claim.

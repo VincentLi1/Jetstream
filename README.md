@@ -2,40 +2,41 @@
 
 A local, open-source alternative to OpenAI Skydive for real-time visual control. **Research preview · Tested on a 16 GB M1 Pro Mac.**
 
-**$0 cloud inference fees · 55.7 ms median visual reaction · 20/20 fixed targets hit**
+**$0 cloud inference fees · 1,743 blue squares in 60 seconds · 30.7 ms mean reaction with color rules**
 
 ## Think slowly. React quickly.
 
 The slow layer turns a spoken or typed instruction into rules. The fast layer keeps reading pixels and choosing moves while those rules change. In the maze, say “Collect the key,” then “Now seek the exit.” The scout reverses twice and leaves the key behind.
 
-[![Watch the 49-second Slipstream demo with Snake, a voice-controlled maze and a silent click test](demos/preview-click.jpg)](demos/Slipstream-Preview.mp4)
+[![Watch Slipstream play Snake, change course in a maze and click blue squares](demos/blue-squares.jpg)](demos/Slipstream-Blue-Squares.mp4)
 
-**[Watch the 49-second demo](demos/Slipstream-Preview.mp4)** · [Download the private preview](https://github.com/VincentLi1/Slipstream/archive/refs/heads/preview/voice-readme.zip) · [Quickstart](#try-it-in-a-minute) · [How it works](#what-transfers)
+**[Watch the 53-second demo](demos/Slipstream-Blue-Squares.mp4)** · [Download the private preview](https://github.com/VincentLi1/Slipstream/archive/refs/heads/preview/voice-readme.zip) · [Quickstart](#try-it-in-a-minute) · [Reproduce the benchmark](TARGETS.md)
 
 ## Preview results
 
-| Test | Median time | Performance |
+| Test | Latency | Performance |
 |---|---:|---|
-| [Green cue to synthetic click](results/reaction-jevos.json) | **55.7 ms** | 20/20 fixed targets, zero false clicks |
-| [Voice clip end to first decision](VOICE.md) | **283 ms** | 9/9 scripted commands produced the intended rule |
-| [Text to validated rules](SLOW.md) | **113.5 ms** | 48/54 JevOS plans matched |
+| [Blue squares · color rules](results/targets-palette.json) | **30.7 ms mean** | 1,743 hits, 0 misses in 60 seconds |
+| [Green cue to synthetic click](results/reaction-jevos.json) | 55.7 ms median | 20/20 fixed targets, zero false clicks |
+| [Voice clip end to first decision](VOICE.md) | 283 ms median | 9/9 scripted commands produced the intended rule |
+| [Text to validated rules](SLOW.md) | 113.5 ms median | 48/54 JevOS plans matched |
 
 The video uses local Whisper and a grammar for Snake and the maze. The [two maze commands](results/maze-paired.json) changed decisions in 225 ms and 136 ms. The separate nine-command voice test used Whisper and JevOS. The games and click test use manually configured visual inputs. Automatic setup for unfamiliar games is future work.
 
-For the silent test, the browser locates the target and sends its RGB values to JevOS when the color changes. The video replays the first four fixed trials. Each multiplier divides [Human Benchmark’s 273 ms median](https://humanbenchmark.com/tests/reactiontime?sfns=mo) by that click’s latency. Across all 20 trials the ratio of medians is **4.9×**. Synthetic clicks bypass physical display and mouse delays.
+The video shows the first six and last five seconds of a [60-second blue-square run](results/targets-palette.json). The [full replay](demos/Slipstream-Full-Run.mp4) uses a calibrated blue threshold and makes no model calls. A [second seed](results/targets-palette-2026.json) yielded 1,730 hits and zero misses. The separate green-cue experiment uses JevOS. Open [Targets.html](Targets.html) from the downloaded folder to try it yourself.
 
 ## How does it compare with Skydive?
 
 | | Slipstream preview | OpenAI Skydive |
 |---|---|---|
 | Cost | Local inference, no API fees. Hardware and electricity excluded. | Shared plan allowance, then optional purchased credits. Default uses 3,000 credits/hour and Fastest uses 30,000. |
-| Mean visual reaction | [57.4 ms](results/reaction-jevos.json) over 20 randomized target positions | [276 ms Default and 178 ms Fastest](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks) in OpenAI’s 60-second target demo |
+| Blue squares in 60 seconds | [1,743 hits, 30.7 ms mean](results/targets-palette.json) with color rules | [322 hits, 178 ms mean on Fastest. 210 hits, 276 ms mean on Default.](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks) |
 | Screen sampling | About 28.5 captures/sec in the fixed-target experiment | No sampling rate found in OpenAI’s public documentation. |
 | Scope | Configured simulations and controlled tests | General macOS desktop interaction |
 
 [OpenAI’s rate card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-plus-and-pro-plans) lists 50 and 500 credits per minute after included usage. At an **assumed $0.04 per purchased credit**, that works out to $120/hour on Default and $1,200/hour on Fastest. Actual credit prices can vary. These examples do not price the hours included with a subscription.
 
-[Orfloat’s analysis, Figure 5](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks) reports the averages shown on [OpenAI’s demo scoreboard at 1:00](https://media.orfloat.com/notes/openai-skydive/targets-1080p-d813000affa2.mp4#t=60). These are separate tests. Skydive clicks successive blue squares. Slipstream waits for a target to turn green, using a browser helper to locate it and a synthetic mouse click. The table uses means for both systems. The **55.7 ms** headline is the median for the separate fixed-target test. [See timing and sampling details](FAST.md#screen-sampling).
+**5.41× as many hits as the recorded Skydive Fastest run.** [Orfloat’s Figure 5](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks) shows [OpenAI’s final scoreboard](https://media.orfloat.com/notes/openai-skydive/targets-1080p-d813000affa2.mp4#t=60). We recreated the visible 16 × 16 task with our own random sequence, a pixel locator and synthetic browser clicks. The hardware, target timing and input paths differ. This compares separate demonstrations and cannot establish a head-to-head win. [Method and caveats](TARGETS.md) · [Screen sampling](FAST.md#screen-sampling)
 
 ## Try it in a minute
 

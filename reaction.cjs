@@ -17,17 +17,8 @@ function nearest(r,g,b){
  }
  return winner
 }
-function predict({width,height,data}){
- let n=0,sx=0,sy=0,r=0,g=0,b=0
- for(let y=3;y<height;y+=5)for(let x=3;x<width;x+=5){
-  const i=(y*width+x)*4,R=data[i],G=data[i+1],B=data[i+2]
-  if(mode==='learned'?nearest(R,G,B)===1:(mode==='mlx'||mode==='jevos')?Math.max(R,G,B)>155:G>160&&G>R*1.35&&G>B*1.35){
-    n++;sx+=x;sy+=y;r+=R;g+=G;b+=B
-  }
- }
- if(n<40)return null
- return {x:sx/n,y:sy/n,rgb:[r,g,b].map(v=>Math.round(v/n))}
-}
+const locate=require('./locate.cjs')
+const predict=frame=>locate(frame,(R,G,B)=>mode==='learned'?nearest(R,G,B)===1:(mode==='mlx'||mode==='jevos')?Math.max(R,G,B)>155:G>160&&G>R*1.35&&G>B*1.35)
 const agent=mode==='jevos'?require('./decision-client.cjs')('jevos',process.env.DECISION_DIR):null
 async function run(){
  if(agent)data.warmup=await agent.ask('The door is open.','Is the door closed?')
