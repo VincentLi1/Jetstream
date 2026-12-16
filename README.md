@@ -10,6 +10,8 @@
 
 On a 16 GB M1 Pro Mac, local Whisper and JevOS produced the intended rules for **9 of 9 scripted voice commands**. Whisper got 8 transcripts exactly right. The first decision can repeat the previous move. A decision that differed from the old rule took **320 ms** at the median and up to **1.46 s**. These numbers come from one run with synthetic speech. Hardware and electricity costs are excluded.
 
+[Watch the shorter Snake cut with Kokoro](demos/Snake-Kokoro.mp4) · [How fast does the controller run?](FAST.md)
+
 ## Try it in a minute
 
 1. Unzip the download. Open **Lab.html** in Chrome. The GitHub file view only shows the source.

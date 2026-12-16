@@ -1,0 +1,66 @@
+{
+  "runs": [
+    {
+      "title": "Snake",
+      "frames": 123,
+      "misses": 0,
+      "duration": 12636.899999976158
+    }
+  ],
+  "commands": [
+    {
+      "scene": "Snake",
+      "clip": "00.wav",
+      "said": "Follow your tail.",
+      "heard": "Follow your tail.",
+      "expected": "seek tail",
+      "plan": "seek tail",
+      "start": 1401.8583333094916,
+      "end": 2412.399999976158,
+      "received": 2565.0999999046326,
+      "activated": 2595.6999999284744,
+      "first": 2598.899999976158,
+      "asr": 141.47558296099305,
+      "rewrite": 0.20000004768371582,
+      "response": 186.5,
+      "different": 186.5,
+      "priorTicks": 0
+    },
+    {
+      "scene": "Snake",
+      "clip": "01.wav",
+      "said": "Stay in the upper half.",
+      "heard": "Stay in the upper half.",
+      "expected": "stay upper",
+      "plan": "stay upper",
+      "start": 5087.233333309491,
+      "end": 6369.899999976158,
+      "received": 6486.299999952316,
+      "activated": 6557.599999904633,
+      "first": 6566.399999976158,
+      "asr": 110.7962909154594,
+      "rewrite": 0.2999999523162842,
+      "response": 196.5,
+      "different": 196.5,
+      "priorTicks": 0
+    },
+    {
+      "scene": "Snake",
+      "clip": "02.wav",
+      "said": "Collect the food.",
+      "heard": "Collect the food.",
+      "expected": "seek food",
+      "plan": "seek food",
+      "start": 9001.5,
+      "end": 10019.5,
+      "received": 10141.599999904633,
+      "activated": 10233.0,
+      "first": 10238.799999952316,
+      "asr": 111.9660830590874,
+      "rewrite": 0.10000002384185791,
+      "response": 219.29999995231628,
+      "different": 528.6999999284744,
+      "priorTicks": 0
+    }
+  ]
+}
