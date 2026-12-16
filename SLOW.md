@@ -57,7 +57,7 @@ node slow-bench.js predictions.jsonl > scores-run.json
 
 To try another [pinned model](slow-models.json), use `python3.11 fetch-slow.py smol` and replace `.decision-model jevos` with `.slow-models smol`. The other IDs are `q2` and `q3` for the two quantizations of Qwen2.5 3B. Their checkpoints are about 1.06 and 1.35 GiB. The larger file limits apply only to these digest-checked candidates. Admission still requires the full file size plus 800 MiB overhead and 4 GiB reserve at normal pressure. The same 1,792 MiB worker RSS ceiling applies. GPU memory can exceed process RSS.
 
-For the MLX baseline, start the [Qwen server](README.md#optional-local-model), set LAB_URL to its private URL ending in /lab, and run the following from a second terminal.
+For the MLX baseline, start the [Qwen server](SETUP.md#optional-local-model), set LAB_URL to its private URL ending in /lab, and run the following from a second terminal.
 
 ```sh
 for split in transfer challenge paraphrases; do
