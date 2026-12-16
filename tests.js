@@ -69,14 +69,15 @@ test('invalid controls, observations, extra fields and unbounded instructions fa
  assert.throws(()=>validatePlan(s,{...compile(s,'seek food'),eval:'anything'}))
  assert.throws(()=>makeController(s)(raster(),compile(s,'seek food')))
 })
-test('all three fixtures can drive one unchanged controller and remain live',()=>{
+test('all fixtures use the same controller until completion or 120 ticks',()=>{
  for(const env of environments){
    const g=env.make(42),c=makeController(env.scene),img=raster(),plan=compile(env.scene,env.instructions[0])
    for(let i=0;i<120;i++){
      g.draw(img);const {key}=c(img,plan)
      assert(env.scene.keys.includes(key))
      if(key!=='Wait')g.key(key)
-     assert.equal(g.step(),'')
+     const end=g.step()
+     if(end){assert.equal(env.title,'Key maze');assert.equal(end,'Escaped');break}
    }
    assert(g.metrics().score>0)
  }
