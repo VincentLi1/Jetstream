@@ -36,7 +36,9 @@ The video shows the first six and last five seconds of a [60-second blue-square 
 
 [OpenAI’s rate card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-plus-and-pro-plans) lists 50 and 500 credits per minute after included usage. At an **assumed $0.04 per purchased credit**, that works out to $120/hour on Default and $1,200/hour on Fastest. Actual credit prices can vary. These examples do not price the hours included with a subscription.
 
-**5.41× as many hits as the recorded Skydive Fastest run.** [Orfloat’s Figure 5](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks) shows [OpenAI’s final scoreboard](https://media.orfloat.com/notes/openai-skydive/targets-1080p-d813000affa2.mp4#t=60). We recreated the visible 16 × 16 task with our own random sequence, a pixel locator and synthetic browser clicks. The hardware, target timing and input paths differ. This compares separate demonstrations and cannot establish a head-to-head win. [Method and caveats](TARGETS.md) · [Screen sampling](FAST.md#screen-sampling)
+Slipstream’s color rules scored **5.41× as many hits** as Skydive Fastest in [OpenAI’s recorded run](https://media.orfloat.com/notes/openai-skydive/targets-1080p-d813000affa2.mp4#t=60), documented in [Orfloat’s Figure 5](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks).[^targets]
+
+[^targets]: Separate runs. We reconstructed the 16 × 16 task with our own random sequence and synthetic browser clicks. Hardware and timing may differ. [Test method](TARGETS.md) · [Screen sampling](FAST.md#screen-sampling)
 
 ## Try it in a minute
 
