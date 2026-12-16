@@ -61,7 +61,8 @@ def compile_request(req):
 
 if '--serve' in sys.argv:
     from lab_server import serve
-    serve(compile_request,backend=backend)
+    from speech import recognizer
+    serve(compile_request,backend=backend,transcribe=recognizer(sys.argv[1]) if '--voice' in sys.argv else None)
 else:
     for line in sys.stdin:
         print(json.dumps(compile_request(json.loads(line))),flush=True)

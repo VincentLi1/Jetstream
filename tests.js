@@ -216,3 +216,24 @@ test('insecure phone page opens keyboard without invoking recognition',()=>{
  button.onclick()
  assert(focused);assert.equal(label.textContent,'Dictate')
 })
+test('voice demo timings come from real recorded audio changes and validated plans',()=>{
+ for(const mode of ['jevos','grammar']){
+  const read=file=>JSON.parse(readFileSync('results/voice-'+mode+file+'.json'))
+  const runs=read('-traces'),report=read('')
+  assert.equal(report.commands.length,9)
+  for(const [i,entry] of report.commands.entries()){
+   const run=runs[Math.floor(i/3)],change=run.changes[i%3]
+   assert.equal(change.source,'whisper')
+   assert.equal(change.engine,mode==='grammar'?'Local grammar':'JevOS local')
+   assert(change.asrMs>0&&change.transcriptMs>=change.asrMs)
+   assert(Math.abs(change.at+change.first-change.audioEnd-entry.response)<0.01)
+   assert(Math.abs(change.at+change.diverged-change.audioEnd-entry.different)<0.01)
+   assert.equal(change.plan.rules.map(x=>x.op+' '+x.target).join(' + '),entry.plan)
+   assert.equal(entry.plan,entry.expected)
+   const clip=readFileSync('demos/voice/'+mode+'/'+entry.clip)
+   assert.equal(clip.toString('ascii',0,4),'RIFF')
+   assert.equal(clip.readUInt32LE(24),16000)
+   assert(Math.abs((clip.length-44)/32-change.clipMs)<1)
+  }
+ }
+})

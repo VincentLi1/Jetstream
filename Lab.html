@@ -52,6 +52,7 @@ aside{padding:4px 0}#rules{font-size:19px;margin-top:2px}#engine{min-height:44px
 <button id="voice" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg><span id="voiceLabel">Speak</span></button></div>
 <form><input id="text" type="text" maxlength="160" enterkeyhint="send" autocomplete="off" required placeholder="Seek food and stay left" aria-label="Instruction"><button>Apply</button></form>
 <p id="hint" aria-live="polite">Type an instruction or tap a preset.</p><div id="modes"></div>
+<label hidden>Play a spoken command · mono WAV, 8 s max<input style="display:block;width:100%;margin-top:6px" id="audioFile" type="file" accept="audio/wav"></label>
 <div class="numbers"><small>Rewrite<strong id="rewrite">—</strong></small><small>Activated<strong id="active">—</strong></small><small>First decision<strong id="first">—</strong></small></div>
 </aside></section>
 <details><summary>Run settings</summary><div class="settings"><label>Speed (Hz)<select id="hz"><option>1</option><option>2</option><option>5</option><option selected>10</option><option>15</option><option>30</option></select></label><label>Seed<input type="number" id="seed" required min="0" max="4294967295" value="42"></label><label>Input<select id="mode"><option>Agent</option><option>Dry run</option><option>Manual</option></select></label></div><p>Use Agent for voice commands. Press Esc or hide this tab to stop. Manual input requires arrow keys.</p></details>
@@ -403,6 +404,103 @@ function voiceInput({button,label,field,hint,apply,Speech,secure}){
   return ()=>{if(active)cancel('Listening canceled.')}
 }
 
+// The microphone and the audio-file test path share a raw PCM endpoint.
+// Only the final transcript enters submit(). Cancel invalidates pending results.
+function whisperInput({button,label,field,hint,apply,file}){
+  let current=null
+  const help='Tap Talk, speak, then tap Send. Whisper runs on this Mac.'
+  hint.textContent=help
+  label.textContent='Talk'
+  file.parentElement.hidden=false
+  function release(s){
+    clearTimeout(s.timer)
+    if(s.stream)for(const track of s.stream.getTracks())track.stop()
+    s.processor?.disconnect();s.source?.disconnect()
+    if(s.context?.state!=='closed')s.context?.close().catch(()=>{})
+  }
+  function cancel(message='Audio canceled.'){
+    if(!current)return
+    const s=current;current=null;s.abort.abort();release(s)
+    label.textContent='Talk';button.setAttribute('aria-pressed','false')
+    hint.textContent=message
+  }
+  function begin(){
+    cancel()
+    const s=current={abort:new AbortController()}
+    button.setAttribute('aria-pressed','true');label.textContent='Cancel'
+    return s
+  }
+  async function recognize(s,pcm){
+    if(s!==current)return
+    s.finish=null
+    const audioEnd=performance.now()
+    release(s)
+    label.textContent='Cancel';hint.textContent='Transcribing on this Mac…'
+    if(pcm.length<4000||pcm.length>128000){cancel('Use a clip between 0.25 and 8 seconds.');return}
+    const bytes=Int16Array.from(pcm,x=>Math.min(32767,Math.max(-32768,Math.round(x*32768))))
+    try{
+      const response=await fetch(location.pathname,{method:'POST',body:bytes,headers:{'Content-Type':'application/octet-stream'},
+        signal:AbortSignal.any([s.abort.signal,AbortSignal.timeout(10000)])})
+      if(!response.ok)throw Error('No usable transcript')
+      const {text,asrMs}=await response.json()
+      if(current!==s)return
+      const received=performance.now()
+      cancel('Whisper · “'+text+'”')
+      field.value=text
+      apply(text,'whisper',{audioEnd,asrMs,transcriptMs:received-audioEnd,clipMs:pcm.length/16})
+    }catch{if(current===s)cancel('Could not transcribe. Try again or type.')}
+  }
+  button.onclick=async()=>{
+    if(current){if(current.finish)current.finish();else cancel();return}
+    const s=begin()
+    try{
+      hint.textContent='Waiting for microphone…'
+      s.context=new AudioContext({sampleRate:16000})
+      await s.context.resume()
+      if(s!==current)return
+      const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1}})
+      if(s!==current){stream.getTracks().forEach(t=>t.stop());return}
+      s.stream=stream
+      if(s.context.sampleRate!==16000)throw Error('Unsupported sample rate')
+      const data=new Float32Array(128000)
+      let count=0
+      s.source=s.context.createMediaStreamSource(stream)
+      s.processor=s.context.createScriptProcessor(1024,1,1)
+      s.finish=()=>recognize(s,data.subarray(0,count))
+      s.processor.onaudioprocess=e=>{
+        if(s!==current||!s.finish)return
+        const part=e.inputBuffer.getChannelData(0).subarray(0,data.length-count)
+        data.set(part,count);count+=part.length
+        if(count===data.length)s.finish()
+      }
+      s.source.connect(s.processor);s.processor.connect(s.context.destination)
+      label.textContent='Send';hint.textContent='Listening · tap Send when finished'
+      s.timer=setTimeout(()=>s.finish?.(),8200)
+    }catch{release(s);if(current===s)cancel('Microphone unavailable. Check permission or use an audio file.')}
+  }
+  file.onchange=async()=>{
+    const f=file.files[0];file.value=''
+    if(!f)return
+    const s=begin()
+    try{
+      if(f.size>512000)throw Error()
+      s.context=new AudioContext({sampleRate:16000})
+      await s.context.resume()
+      const audio=await s.context.decodeAudioData(await f.arrayBuffer())
+      if(s!==current)return
+      if(audio.duration>8||audio.sampleRate!==16000||audio.numberOfChannels!==1)throw Error()
+      const pcm=audio.getChannelData(0).slice()
+      s.source=s.context.createBufferSource()
+      s.source.buffer=audio;s.source.connect(s.context.destination)
+      s.source.onended=()=>recognize(s,pcm)
+      hint.textContent='Playing voice command…'
+      s.source.start()
+    }catch{if(s===current)cancel('Choose a short mono WAV file, up to 8 seconds.')}
+  }
+  field.addEventListener('input',()=>cancel())
+  return ()=>cancel()
+}
+
 const $=id=>document.getElementById(id), canvas=document.querySelector('canvas')
 const ctx=canvas.getContext('2d',{willReadFrequently:true}),now=()=>performance.now()
 const blob=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}))
@@ -410,14 +508,16 @@ const ms=n=>n===undefined?'—':n.toFixed(n<10?1:0)+' ms'
 const set=(id,value)=>$(id).textContent=value
 const connected=/^https?:$/.test(location.protocol)&&location.pathname.endsWith('/lab')
 const localName={jevos:'JevOS local',smol:'SmolLM2 1.7B',q2:'Qwen 3B IQ2',q3:'Qwen 3B Q3'}[document.documentElement.dataset.backend]
-if(connected&&localName){
+if(connected&&document.documentElement.dataset.backend==='grammar'){
+  for(const option of [...$('engine').options].slice(1))option.remove()
+}else if(connected&&localName){
   $('engine').add(new Option(localName,localName,true,true))
 }else if(connected&&!document.documentElement.dataset.phone){
   for(const opt of $('engine').options)opt.disabled=false
   if(location.hash==='#grounded')$('engine').value='MLX grounded'
 }
 let env,scene,board,runtime,plan,run,timer,worker,busy,frame,period,latest,active,abort,seq=0
-const cancelVoice=voiceInput({button:$('voice'),label:$('voiceLabel'),field:$('text'),hint:$('hint'),apply:submit,
+const cancelVoice=(document.documentElement.dataset.whisper?whisperInput:voiceInput)({file:$('audioFile'),button:$('voice'),label:$('voiceLabel'),field:$('text'),hint:$('hint'),apply:submit,
   Speech:window.SpeechRecognition||window.webkitSpeechRecognition,secure:window.isSecureContext})
 if(document.documentElement.dataset.phone){
   set('scope',localName?'Wi-Fi · Mac model available':'Wi-Fi · Phone controls')
@@ -478,7 +578,7 @@ function halt(reason){
   if(latest&&!latest.activated&&!latest.error)latest.canceled=true
   controls(false);set('status',reason)
 }
-async function submit(text,source='text'){
+async function submit(text,source='text',timing={}){
   cancelVoice()
   text=text.trim().replace(/[.!?]+$/,'')
   if(!text)return
@@ -493,7 +593,7 @@ async function submit(text,source='text'){
   if(run.changes.length>=100){halt('Update budget reached');return}
   if(latest&&!latest.activated&&!latest.error)latest.superseded=true
   abort?.abort();abort=new AbortController()
-  const change={at,source,engine:$('engine').value,prior:plan,continued:0}
+  const change={at,source,...timing,engine:$('engine').value,prior:plan,continued:0}
   latest=change;run.changes.push(change)
   set('status','Preparing update · previous rules still active')
   change.ack=now()-at

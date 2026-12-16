@@ -1,14 +1,14 @@
 # Slipstream
 
-Change a running simulation’s objective in plain text while a local controller keeps playing. Try Snake, Prism rally and Courier without an API key, microphone or desktop permissions.
+**Change the goal by voice while the agent keeps playing.** Slipstream runs a fast visual controller and a separate instruction model on one laptop. This early preview supports three grid simulations — Snake, Prism rally and Courier.
 
-**[Download the private preview](https://github.com/VincentLi1/Slipstream/archive/refs/heads/main.zip)** · [Watch the lab demo](demos/Slipstream-Lab.mp4) · [Benchmark results](EXPERIMENTS.md) · [Known limitations](#what-transfers)
+**$0 in cloud inference fees · 283 ms median from the end of speech playback to the first decision under the new rule**
 
-![Slipstream running Snake with live instructions and timing readouts](lab.png)
+[![Watch Slipstream switch goals in mid-game. This preview is muted.](demos/voice-preview.gif)](demos/Slipstream-Voice.mp4)
 
-## Try it on iPhone
+**[Watch with sound · 46 seconds](demos/Slipstream-Voice.mp4)** · [Download the private preview](https://github.com/VincentLi1/Slipstream/archive/refs/heads/preview/voice-readme.zip) · [Replay the voice test](VOICE.md) · [What transfers](#what-transfers)
 
-Open **Pair iPhone.command** on the Mac, scan the code on trusted Wi-Fi and tap **Start run → Dictate**. Use the iPhone keyboard microphone, then tap **Apply**. The phone runs the simulation. JevOS can handle instructions on the Mac. [Pairing, voice and privacy](PHONE.md)
+On a 16 GB M1 Pro Mac, local Whisper and JevOS produced the intended rules for **9 of 9 scripted voice commands**. Whisper got 8 transcripts exactly right. The first decision can repeat the previous move. A decision that differed from the old rule took **320 ms** at the median and up to **1.46 s**. These numbers come from one run with synthetic speech. Hardware and electricity costs are excluded.
 
 ## Try it in a minute
 
@@ -16,7 +16,9 @@ Open **Pair iPhone.command** on the Mac, scan the code on trusted Wi-Fi and tap 
 2. Press **Start run**. While Snake moves, type `seek food and stay upper` and press **Apply**.
 3. Switch to `chase tail`. Watch **Active rules**, **Rewrite** and **First decision** change. Press **Esc** to stop, then try Courier or Prism rally.
 
-This offline preview uses a small command grammar. Arrow keys take manual control. Hiding the tab stops the run. For flexible wording on Apple Silicon, [run JevOS or Qwen 3B locally](SLOW.md). The [original MLX setup](#optional-local-model) is also available. Check the active rules because a model can reverse an instruction.
+For **local voice control**, follow the [Mac setup](VOICE.md), then choose **Talk** and **Send** or play a supplied WAV.
+
+The standalone HTML file uses a small command grammar. Arrow keys take manual control. Hiding the tab stops the run. For flexible wording on Apple Silicon, [run JevOS or Qwen 3B locally](SLOW.md). The [original MLX setup](#optional-local-model) is also available. Check the active rules because a model can reverse an instruction.
 
 In [54 policy rewrites](SLOW.md#results), JevOS matched 48 expected plans with a 113.5 ms median compiler time. Qwen2.5 3B IQ2_M matched 49 at 255.8 ms. These are authored examples with an existing object list. The camera, display and desktop are outside this test.
 
@@ -28,6 +30,10 @@ In [54 policy rewrites](SLOW.md#results), JevOS matched 48 expected plans with a
 | Compare decision models | [JevOS and Qwen](DECISIONS.md) · [Raw data](results/) |
 | Review the evidence | [Gesture tests](VISION.md) · [Held-out evaluator](holdout/evaluate.py) · [Six alternatives](COMPARISON.md) · [Roadmap](PLAN.md) |
 
+## Try it on iPhone
+
+Open **Pair iPhone.command** on the Mac, scan the code on trusted Wi-Fi and tap **Start run → Dictate**. Use the iPhone keyboard microphone, then tap **Apply**. The phone runs the simulation. JevOS can handle instructions on the Mac. [Pairing, voice and privacy](PHONE.md)
+
 ## What transfers
 
 The shared engine reads grid-cell colors and scores arrow moves using distance, reachability, obstacles, regions and recent motion. It ran on Snake, Prism rally and Courier. In a separate Gymnasium FrozenLake test it won 40/40 deterministic trials **after manual calibration**, 4/40 slippery trials and 0/80 with the prior game's calibration.
@@ -36,7 +42,9 @@ The engine is bounded to visual grid tasks. It does not discover arbitrary contr
 
 ```mermaid
 flowchart LR
-  T[Text] --> C[Local grammar or MLX]
+  S[Speech] --> H[Local Whisper]
+  H --> C[Grammar or local model]
+  T[Text] --> C
   C --> V[Validate new rules]
   V -->|At next tick| R[Versioned runtime]
   P[Rendered crop] --> W[Pixel worker]
@@ -110,4 +118,4 @@ Open the original clip and then the generated trace in Rounds. Keep one hand on 
 
 Open [Probes.html](Probes.html) to measure reaction and number recall with a person or external agent. It does not measure instruction-switch latency. See [methodology](RESEARCH.md) for upstream research and pricing context.
 
-[MIT source](LICENSE) · [CC BY-SA 4.0 media and derived data](MEDIA.md) · Local research prototype. No general desktop access, signed installer or bundled LLM weights. Optional speech recognition may use your browser’s speech provider.
+[MIT source](LICENSE) · [CC BY-SA 4.0 media and derived data](MEDIA.md) · Local research prototype. No general desktop access, signed installer or bundled LLM weights. The standalone browser speech option may use your browser’s speech provider. The Mac Whisper session processes audio locally.

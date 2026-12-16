@@ -2,15 +2,17 @@
 from pathlib import Path
 import json
 
-def serve(compile_request,route=None,color=None,backend=None):
+def serve(compile_request,route=None,color=None,backend=None,transcribe=None):
     from http.server import BaseHTTPRequestHandler, HTTPServer
     import secrets
     page=Path(__file__).with_name('Snake.html').read_bytes()
     lab=Path(__file__).with_name('Lab.html').read_bytes()
     lab_only=backend is not None
     if lab_only:
-        if backend not in ('jevos','smol','q2','q3'): raise ValueError('Invalid backend')
+        if backend not in ('jevos','smol','q2','q3','grammar'): raise ValueError('Invalid backend')
         lab=lab.replace(b'<html lang="en"',f'<html lang="en" data-backend="{backend}"'.encode(),1)
+    if transcribe:
+        lab=lab.replace(b'<html lang="en"',b'<html lang="en" data-whisper="yes"',1)
     session='/session/'+secrets.token_urlsafe(24)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args): pass
@@ -34,16 +36,23 @@ def serve(compile_request,route=None,color=None,backend=None):
         def do_POST(self):
             if not self.valid() or self.headers.get('Origin')!='http://'+host:return self.send_error(403)
             size=self.headers.get('Content-Length','')
-            if not size.isdecimal() or len(size)>3 or not 0<int(size)<=640:return self.send_error(400)
+            audio=self.headers.get('Content-Type')=='application/octet-stream'
+            if audio and (not transcribe or self.path!=session+'/lab'):return self.send_error(415)
+            if not size.isdecimal() or len(size)>6 or not 0<int(size)<=(256000 if audio else 640):return self.send_error(400)
             if self.server.calls>=100:return self.send_error(429)
             self.server.calls+=1
             try:
-                body=self.rfile.read(int(size)).decode()
+                raw=self.rfile.read(int(size))
+                if len(raw)!=int(size):raise ValueError()
+                if audio:
+                    return self.send(json.dumps(transcribe(raw)).encode(),'application/json')
+                body=raw.decode()
                 if self.path.endswith('/color'):
                     request=json.loads(body)
                     if not isinstance(request,dict):raise ValueError()
                     answer=color(request)
                 elif self.path.endswith('/lab'):
+                    if compile_request is None:return self.send_error(405)
                     request=json.loads(body)
                     if not isinstance(request,dict):raise ValueError()
                     answer=compile_request(request)

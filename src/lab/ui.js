@@ -5,14 +5,16 @@ const ms=n=>n===undefined?'—':n.toFixed(n<10?1:0)+' ms'
 const set=(id,value)=>$(id).textContent=value
 const connected=/^https?:$/.test(location.protocol)&&location.pathname.endsWith('/lab')
 const localName={jevos:'JevOS local',smol:'SmolLM2 1.7B',q2:'Qwen 3B IQ2',q3:'Qwen 3B Q3'}[document.documentElement.dataset.backend]
-if(connected&&localName){
+if(connected&&document.documentElement.dataset.backend==='grammar'){
+  for(const option of [...$('engine').options].slice(1))option.remove()
+}else if(connected&&localName){
   $('engine').add(new Option(localName,localName,true,true))
 }else if(connected&&!document.documentElement.dataset.phone){
   for(const opt of $('engine').options)opt.disabled=false
   if(location.hash==='#grounded')$('engine').value='MLX grounded'
 }
 let env,scene,board,runtime,plan,run,timer,worker,busy,frame,period,latest,active,abort,seq=0
-const cancelVoice=voiceInput({button:$('voice'),label:$('voiceLabel'),field:$('text'),hint:$('hint'),apply:submit,
+const cancelVoice=(document.documentElement.dataset.whisper?whisperInput:voiceInput)({file:$('audioFile'),button:$('voice'),label:$('voiceLabel'),field:$('text'),hint:$('hint'),apply:submit,
   Speech:window.SpeechRecognition||window.webkitSpeechRecognition,secure:window.isSecureContext})
 if(document.documentElement.dataset.phone){
   set('scope',localName?'Wi-Fi · Mac model available':'Wi-Fi · Phone controls')
@@ -73,7 +75,7 @@ function halt(reason){
   if(latest&&!latest.activated&&!latest.error)latest.canceled=true
   controls(false);set('status',reason)
 }
-async function submit(text,source='text'){
+async function submit(text,source='text',timing={}){
   cancelVoice()
   text=text.trim().replace(/[.!?]+$/,'')
   if(!text)return
@@ -88,7 +90,7 @@ async function submit(text,source='text'){
   if(run.changes.length>=100){halt('Update budget reached');return}
   if(latest&&!latest.activated&&!latest.error)latest.superseded=true
   abort?.abort();abort=new AbortController()
-  const change={at,source,engine:$('engine').value,prior:plan,continued:0}
+  const change={at,source,...timing,engine:$('engine').value,prior:plan,continued:0}
   latest=change;run.changes.push(change)
   set('status','Preparing update · previous rules still active')
   change.ack=now()-at
