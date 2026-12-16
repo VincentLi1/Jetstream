@@ -27,3 +27,11 @@ node --test tests.js options.test.cjs
 [Compilation](compile-options.cjs) and [selection](choose.cjs) take caller-supplied observations, questions and IDs. The [test fixture](say-color.cjs) owns the palette, screen sample, prompt, speech files and scoring. It supplies a five-word vocabulary containing three requested labels and two distractors. It never supplies the trial sequence to the model. A tie abstains. Report missing labels, abstentions and errors over all 30 trials.
 
 The clock starts in the animation callback before drawing. Decision time ends when the browser receives the answer. Audio onset is the first Web Audio analyser sample above 1% amplitude, measured by polling. It excludes physical display and speaker delays. Recordings use Kokoro Heart at 24 kHz. This tests cached speech playback. For a fair external comparison, use identical choices, stimuli, speech conditions and a shared capture clock on both systems.
+
+## Screen sampling
+
+In the [recorded JevOS experiment](results/reaction-jevos.json), the two fixed-target blocks contained 518 and 548 screenshots. We approximate each block’s duration from its start to the last green cue plus the [one-second response window](Probes.html). That gives 18.263 and 19.196 seconds, or 1,066 captures in about 37.46 seconds. The estimated rate is **28.5 screenshots per second**. The capture loop and page timers start and stop slightly apart.
+
+The [browser runner](reaction.cjs) skips model calls on unchanged colors. Those 1,066 samples triggered 40 model requests, including waits. The 1 Hz setting controls the green window. Neither it nor the capture rate gives the time to act. The 55.7 ms median measures the interval from the green animation callback to the synthetic click handler over 20 hits.
+
+[OpenAI’s Skydive announcement](https://openai.com/index/meet-skydive/) reports relative response speeds against earlier ChatGPT computer use. It gives no screen sampling frequency or absolute median for this task. A head-to-head test would need the same target schedule, timing endpoints and input path.

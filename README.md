@@ -1,22 +1,41 @@
 # Slipstream
 
-**Change the goal by voice while the agent keeps playing.** Watch two scouts start in the same maze. Only one gets new instructions. It reverses twice and leaves the key behind.
+A local, open-source alternative to OpenAI Skydive for real-time visual control. **Research preview · Tested on a 16 GB M1 Pro Mac.**
 
-**$0 in cloud inference fees · 55.7 ms median visual reaction across 20 fixed targets**
+**$0 cloud inference fees · 55.7 ms median visual reaction · 20/20 fixed targets hit**
 
-[![Watch the two maze runs diverge on the first voice command](demos/maze-compare.jpg)](demos/Slipstream-Visual.mp4)
+## Think slowly. React quickly.
 
-**[Watch the one-minute demo](demos/Slipstream-Visual.mp4)** · [Download the private preview](https://github.com/VincentLi1/Slipstream/archive/refs/heads/preview/voice-readme.zip) · [Paired maze traces](results/maze-paired.json) · [What transfers](#what-transfers)
+The slow layer turns a spoken or typed instruction into rules. The fast layer keeps reading pixels and choosing moves while those rules change. In the maze, say “Collect the key,” then “Now seek the exit.” The scout reverses twice and leaves the key behind.
 
-Snake and the maze use local Whisper, a command grammar and the same grid controller. Each simulation supplies its own object labels, colors and controls. In the [maze comparison](results/maze-paired.json), both runs made the same first 12 moves. After the two voice clips ended, the controller changed its decisions in 225 ms and 136 ms.
+[![Watch the 49-second Slipstream demo with Snake, a voice-controlled maze and a silent click test](demos/preview-click.jpg)](demos/Slipstream-Preview.mp4)
 
-The silent chapter replays the first four [fixed-target trials](results/reaction-jevos.json) at their original timing. The browser located the target and JevOS chose click or wait from RGB values. It hit 20/20 with zero false clicks. The [Human Benchmark median](https://humanbenchmark.com/tests/reactiontime?sfns=mo) of 273 ms is 4.9 times the 55.7 ms median here. The setups differ. Synthetic clicks skip physical display and mouse delays.
+**[Watch the 49-second demo](demos/Slipstream-Preview.mp4)** · [Download the private preview](https://github.com/VincentLi1/Slipstream/archive/refs/heads/preview/voice-readme.zip) · [Quickstart](#try-it-in-a-minute) · [How it works](#what-transfers)
 
-### Separate voice benchmark
+## Preview results
 
-In the [nine-command run](VOICE.md), the median time from playback end to first decision was **283 ms**. On a 16 GB M1 Pro Mac, local Whisper and JevOS produced the intended rules for **9 of 9 scripted voice commands**. Whisper got 8 transcripts exactly right. The first decision can repeat the previous move. A decision that differed from the old rule took **320 ms** at the median and up to **1.46 s**. These numbers come from one run with synthetic speech. Hardware and electricity costs are excluded.
+| Test | Median time | Performance |
+|---|---:|---|
+| [Green cue to synthetic click](results/reaction-jevos.json) | **55.7 ms** | 20/20 fixed targets, zero false clicks |
+| [Voice clip end to first decision](VOICE.md) | **283 ms** | 9/9 scripted commands produced the intended rule |
+| [Text to validated rules](SLOW.md) | **113.5 ms** | 48/54 JevOS plans matched |
 
-[Watch the shorter Snake cut with Kokoro](demos/Snake-Kokoro.mp4) · [How fast does the controller run?](FAST.md)
+The video uses local Whisper and a grammar for Snake and the maze. The [two maze commands](results/maze-paired.json) changed decisions in 225 ms and 136 ms. The separate nine-command voice test used Whisper and JevOS. The games and click test use manually configured visual inputs. Automatic setup for unfamiliar games is future work.
+
+For the silent test, the browser locates the target and sends its RGB values to JevOS when the color changes. The video replays the first four fixed trials. Each multiplier divides [Human Benchmark’s 273 ms median](https://humanbenchmark.com/tests/reactiontime?sfns=mo) by that click’s latency. Across all 20 trials the ratio of medians is **4.9×**. Synthetic clicks bypass physical display and mouse delays.
+
+## How does it compare with Skydive?
+
+| | Slipstream preview | OpenAI Skydive |
+|---|---|---|
+| Cost | Local inference, no API fees. Hardware and electricity excluded. | Shared plan allowance, then optional purchased credits. Default uses 3,000 credits/hour and Fastest uses 30,000. |
+| Visual latency | 55.7 ms median in the fixed-target experiment | OpenAI reports 17× and 26× faster responses than earlier ChatGPT computer use on Default and Fastest respectively. No matching millisecond result was published in the announcement. |
+| Screen sampling | About 28.5 captures/sec in the fixed-target experiment | No sampling rate found in OpenAI’s public documentation. |
+| Scope | Configured simulations and controlled tests | General macOS desktop interaction |
+
+[OpenAI’s rate card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-plus-and-pro-plans) lists 50 and 500 credits per minute after included usage. At an **assumed $0.04 per purchased credit**, that works out to $120/hour on Default and $1,200/hour on Fastest. Actual credit prices can vary. These examples do not price the hours included with a subscription.
+
+[OpenAI’s launch figures](https://openai.com/index/meet-skydive/) use a different baseline. A direct speed comparison requires running both systems on the same task. [Sampling calculations and limitations](FAST.md#screen-sampling) explain why frame rate alone cannot establish reaction time.
 
 ## Try it in a minute
 
@@ -33,7 +52,6 @@ In [54 policy rewrites](SLOW.md#results), JevOS matched 48 expected plans with a
 | Explore | What to open after downloading |
 |---|---|
 | Compare your reaction time | [Reaction.html](Reaction.html) |
-| Replay nine scored hand-gesture rounds | [Match.html](Match.html) · [Video](demos/Slipstream-RPS.mp4) |
 | Inspect the original Snake prototype | [Snake.html](Snake.html) · [Video](demos/Slipstream-Snake.mp4) |
 | Compare decision models | [JevOS and Qwen](DECISIONS.md) · [Raw data](results/) |
 | Review the evidence | [Gesture tests](VISION.md) · [Held-out evaluator](holdout/evaluate.py) · [Six alternatives](COMPARISON.md) · [Roadmap](PLAN.md) |
@@ -44,7 +62,7 @@ Open **Pair iPhone.command** on the Mac, scan the code on trusted Wi-Fi and tap 
 
 ## What transfers
 
-The shared engine reads grid-cell colors and scores arrow moves using distance, reachability, obstacles, regions and recent motion. It ran on Snake, Prism rally and Courier. In a separate Gymnasium FrozenLake test it won 40/40 deterministic trials **after manual calibration**, 4/40 slippery trials and 0/80 with the prior game's calibration.
+The shared engine reads grid-cell colors and scores arrow moves using distance, reachability, obstacles, regions and recent motion. It ran on Snake, Key maze, Prism rally and Courier. In a separate Gymnasium FrozenLake test it won 40/40 deterministic trials **after manual calibration**, 4/40 slippery trials and 0/80 with the prior game's calibration.
 
 The engine is bounded to visual grid tasks. It does not discover arbitrary controls or understand unfamiliar software on its own. The simulations, palette definitions and scoring adapters are task-specific. The original [Snake controller](src/agent.js) is retained for comparison and is absent from the Lab worker.
 
