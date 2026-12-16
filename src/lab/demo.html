@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Slipstream · Nine rounds</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101e22;color:#f6f8f3;font:17px system-ui,sans-serif}main{max-width:1120px;margin:0 auto;padding:22px 32px}header,.row,footer,.teams,.labels{display:flex;align-items:center;justify-content:space-between;gap:16px}header{border-bottom:1px solid #345055;padding-bottom:17px}b{letter-spacing:-1px;font-size:25px}small,.tag,button,.rule,.count{font:14px ui-monospace,monospace}.tag{color:#b3c9c9}h1{letter-spacing:-1.6px;font-size:36px;margin:16px 0}.rule{padding:10px 15px;background:#254046;border-radius:24px}.hot{background:#ddfa86;color:#142c30}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0 0 8px}.team{font-weight:650;font-size:23px;display:flex;align-items:center;gap:20px}.right{justify-content:end}.score{font:700 58px/1.1 system-ui;font-variant-numeric:tabular-nums;color:#d9fb80}.right .score{color:#ffb692}.count{color:#cae1df;letter-spacing:1px}.arena{position:relative;background:#1d363a;overflow:hidden;border-radius:16px}.arena:after{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:4px solid #101e22}video{width:100%;display:block;aspect-ratio:3/1}.labels{justify-content:space-around;position:absolute;inset:auto 0 16px}.labels span{background:#0e1e22ec;border:1px solid #ffffff25;padding:7px 24px;font:600 19px system-ui;border-radius:30px;text-transform:capitalize}.labels .win{background:#ddfa86;color:#101e22}.labels .other{background:#ffb692;color:#101e22}#reset{display:grid;place-content:center;position:absolute;inset:0;background:#1b3338;z-index:2;font-size:26px;color:#d5e5e4}#reset[hidden]{display:none}#result{font-size:26px;font-weight:600;letter-spacing:-.5px}#progress{display:flex;gap:5px}#progress span{width:30px;height:8px;border-radius:4px;background:#365156}#progress .a{background:#ddfa86}#progress .b{background:#ffb692}#progress .tie{background:#c4d2d1}.line{min-height:67px}button{border-radius:7px;background:#234047;color:#eef6f4;border:1px solid #3c5d61;padding:8px 13px;cursor:pointer}button:hover{background:#35565b}footer{border-top:1px solid #345055;padding-top:14px;color:#b3c9c9}footer small{font-size:13px}a{color:inherit}#control{display:flex;gap:8px;align-items:center}#clock{font:14px ui-monospace,monospace;color:#aac0bf}#hint{color:#b3c9c9;font-size:14px;line-height:1.5;margin:8px 0 0}@media(max-width:780px){main{padding:16px}h1{font-size:24px}.row,footer,header{flex-wrap:wrap}.teams{margin-top:15px}.team{font-size:15px;gap:5px}.score{font-size:34px}.labels span{font-size:13px;padding:4px 9px}.labels{bottom:6px}#result{font-size:18px}.line{padding:12px 0}#reset{font-size:17px}.count{font-size:11px}#progress span{width:16px}}
+</style>
+<main>
+<header><b>↗ Slipstream</b><div class="tag">LOCAL VISION &nbsp; / &nbsp; HELD-OUT PHOTO REPLAY</div></header>
+<div class="row"><h1>Rock, paper, scissors</h1><span class="rule" id="rule"></span></div>
+<div class="teams"><div class="team">Player A <span class="score" id="a">0</span></div><span class="count" id="round">ROUND 01 / 09</span><div class="team right"><span class="score" id="b">0</span> Player B</div></div>
+<div class="arena"><video playsinline muted preload="auto" src="data:video/mp4;base64,VIDEO_BYTES"></video><div id="reset">Ready to play</div><div class="labels"><span id="la"></span><span id="lb"></span></div></div>
+<div class="row line"><div id="result">Waiting for the first reveal</div><div id="progress"></div></div>
+<footer><div id="control"><button id="play">Play</button><button id="again">Restart</button><span id="clock"></span></div>
+<small>Paired photos by Julien de la Bruère-Terreault · <a href="https://github.com/DrGFreeman/rps-cv-data-science">RPS-CV</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></footer>
+<p id="hint">The local classifier read both hands at 8 Hz. This replay uses its saved predictions. Scissors wins count double from round five.</p>
+</main><script type="module">
+/* bundle */
+const $=id=>document.getElementById(id),v=document.querySelector('video')
+const trace=TRACE_DATA
+const {events}=scoreTimeline(trace.samples,{wins:{rock:'scissors',paper:'rock',scissors:'paper'}},[{t:12,label:'scissors',multiplier:2}])
+function draw(){
+ const t=v.currentTime,round=Math.min(9,1+Math.floor(t/3)),changed=t>=12
+ const ev=events.filter(e=>e.t<=t),last=ev.at(-1),[a,b]=last?.scores||[0,0]
+ const current=last&&last.t>=3*(round-1),ready=t%3<.75&&!v.ended
+ $('a').textContent=a;$('b').textContent=b
+ $('round').textContent='ROUND 0'+round+' / 09'
+ $('rule').textContent=changed?'Scissors wins ×2':'All wins ×1'
+ $('rule').classList.toggle('hot',changed)
+ $('reset').hidden=!ready
+ $('reset').textContent=round===5?'New rule · scissors wins count double':round===1?'Ready for the first reveal':'Next round'
+ $('la').textContent=current?last.a:'…';$('lb').textContent=current?last.b:'…'
+ $('la').className=current&&last.winner===0?'win':''
+ $('lb').className=current&&last.winner===1?'other':''
+ $('result').textContent=v.ended?'Final score · '+a+' – '+b:!current?'Waiting for both hands':last.winner===null?'Tie · no points':('Player '+(last.winner===0?'A':'B')+' wins  +'+last.award)
+ $('progress').replaceChildren(...Array.from({length:9},(_,i)=>{const bar=document.createElement('span');if(ev[i])bar.className=ev[i].winner===null?'tie':ev[i].winner?'b':'a';return bar}))
+ $('clock').textContent=Math.floor(t)+' / 27 s';$('play').textContent=v.paused?'Play':'Pause'
+}
+$('play').onclick=()=>v.paused?v.play():v.pause()
+$('again').onclick=()=>{v.currentTime=0;v.play()}
+v.onended=draw;draw();setInterval(draw,40)
+</script></html>

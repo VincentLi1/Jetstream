@@ -1,0 +1,5 @@
+[
+ [["Give the food a wide berth","avoid food"],["Close the gap to the tail","seek tail"],["Head to the northern half","stay upper"],["Steer clear of the tail","avoid tail"],["Go after food but keep to the east","seek food and stay right"],["Don't approach the body","avoid body"]],
+ [["Put yourself underneath the orb","align orb"],["Get ahead of the orb to catch it","intercept orb"],["Retreat from the orb","avoid orb"],["Shift toward the left edge","stay left"],["Stay halfway across","stay center"],["Match the current x coordinate of the orb","align orb"]],
+ [["Don't get close to the dock","avoid dock"],["Collect the parcel while staying south","seek parcel and stay lower"],["Navigate to the dock","seek dock"],["Keep away from the shelf","avoid shelf"],["Stay near the outer boundary","stay perimeter"],["Put more distance between the parcel and yourself","avoid parcel"]]
+]

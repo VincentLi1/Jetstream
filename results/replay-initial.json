@@ -1,0 +1,1116 @@
+{
+  "node": "v24.10.0",
+  "runs": [
+    {
+      "task": "Snake",
+      "instruction": "Seek food",
+      "seed": 1,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 18,
+      "tailDistance": 11,
+      "perimeter": 0,
+      "upper": 1,
+      "means": {
+        "score": 8.725,
+        "tailDistance": 7.835,
+        "perimeter": 0.15,
+        "upper": 0.66
+      },
+      "p95": 0.32579199999999986
+    },
+    {
+      "task": "Snake",
+      "instruction": "Seek food",
+      "seed": 2,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 20,
+      "tailDistance": 11,
+      "perimeter": 0,
+      "upper": 1,
+      "means": {
+        "score": 10.56,
+        "tailDistance": 8.54,
+        "perimeter": 0.11,
+        "upper": 0.64
+      },
+      "p95": 0.15312500000000284
+    },
+    {
+      "task": "Snake",
+      "instruction": "Seek food",
+      "seed": 3,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 15,
+      "tailDistance": 2,
+      "perimeter": 0,
+      "upper": 0,
+      "means": {
+        "score": 7.395,
+        "tailDistance": 8.195,
+        "perimeter": 0.215,
+        "upper": 0.455
+      },
+      "p95": 0.10841699999997445
+    },
+    {
+      "task": "Snake",
+      "instruction": "Seek food",
+      "seed": 42,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 19,
+      "tailDistance": 8,
+      "perimeter": 0,
+      "upper": 0,
+      "means": {
+        "score": 9.15,
+        "tailDistance": 8.97,
+        "perimeter": 0.19,
+        "upper": 0.58
+      },
+      "p95": 0.19000000000002615
+    },
+    {
+      "task": "Snake",
+      "instruction": "Seek food",
+      "seed": 99,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 16,
+      "tailDistance": 13,
+      "perimeter": 0,
+      "upper": 0,
+      "means": {
+        "score": 8.43,
+        "tailDistance": 8.15,
+        "perimeter": 0.095,
+        "upper": 0.545
+      },
+      "p95": 0.10862500000001774
+    },
+    {
+      "task": "Snake",
+      "instruction": "idle",
+      "seed": 1,
+      "frames": 8,
+      "actions": 0,
+      "end": "collision",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 0,
+      "means": {
+        "score": 0,
+        "tailDistance": 3,
+        "perimeter": 0.125,
+        "upper": 0
+      },
+      "p95": 0.001082999999994172
+    },
+    {
+      "task": "Snake",
+      "instruction": "idle",
+      "seed": 2,
+      "frames": 8,
+      "actions": 0,
+      "end": "collision",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 0,
+      "means": {
+        "score": 0,
+        "tailDistance": 3,
+        "perimeter": 0.125,
+        "upper": 0
+      },
+      "p95": 0.0003329999999550637
+    },
+    {
+      "task": "Snake",
+      "instruction": "idle",
+      "seed": 3,
+      "frames": 8,
+      "actions": 0,
+      "end": "collision",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 0,
+      "means": {
+        "score": 0,
+        "tailDistance": 3,
+        "perimeter": 0.125,
+        "upper": 0
+      },
+      "p95": 0.00016599999997879422
+    },
+    {
+      "task": "Snake",
+      "instruction": "idle",
+      "seed": 42,
+      "frames": 8,
+      "actions": 0,
+      "end": "collision",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 0,
+      "means": {
+        "score": 0,
+        "tailDistance": 3,
+        "perimeter": 0.125,
+        "upper": 0
+      },
+      "p95": 0.00016599999997879422
+    },
+    {
+      "task": "Snake",
+      "instruction": "idle",
+      "seed": 99,
+      "frames": 8,
+      "actions": 0,
+      "end": "collision",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 0,
+      "means": {
+        "score": 0,
+        "tailDistance": 3,
+        "perimeter": 0.125,
+        "upper": 0
+      },
+      "p95": 0.00012499999996862243
+    },
+    {
+      "task": "Snake",
+      "instruction": "legacy",
+      "seed": 1,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 18,
+      "tailDistance": 9,
+      "perimeter": 0,
+      "upper": 0,
+      "means": {
+        "score": 8.99,
+        "tailDistance": 7.74,
+        "perimeter": 0.16,
+        "upper": 0.55
+      },
+      "p95": 0.22016700000000355
+    },
+    {
+      "task": "Snake",
+      "instruction": "legacy",
+      "seed": 2,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 19,
+      "tailDistance": 18,
+      "perimeter": 0,
+      "upper": 0,
+      "means": {
+        "score": 9.365,
+        "tailDistance": 8.455,
+        "perimeter": 0.125,
+        "upper": 0.595
+      },
+      "p95": 0.10504200000002584
+    },
+    {
+      "task": "Snake",
+      "instruction": "legacy",
+      "seed": 3,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 15,
+      "tailDistance": 2,
+      "perimeter": 0,
+      "upper": 0,
+      "means": {
+        "score": 7.375,
+        "tailDistance": 8.025,
+        "perimeter": 0.23,
+        "upper": 0.47
+      },
+      "p95": 0.10591700000003357
+    },
+    {
+      "task": "Snake",
+      "instruction": "legacy",
+      "seed": 42,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 18,
+      "tailDistance": 19,
+      "perimeter": 0,
+      "upper": 0,
+      "means": {
+        "score": 9.175,
+        "tailDistance": 9.055,
+        "perimeter": 0.17,
+        "upper": 0.615
+      },
+      "p95": 0.10512499999992997
+    },
+    {
+      "task": "Snake",
+      "instruction": "legacy",
+      "seed": 99,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 18,
+      "tailDistance": 3,
+      "perimeter": 0,
+      "upper": 0,
+      "means": {
+        "score": 9.055,
+        "tailDistance": 7.435,
+        "perimeter": 0.05,
+        "upper": 0.43
+      },
+      "p95": 0.11758400000007896
+    },
+    {
+      "task": "Snake",
+      "instruction": "Chase tail",
+      "seed": 1,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 0,
+      "means": {
+        "score": 0,
+        "tailDistance": 2.06,
+        "perimeter": 0.33,
+        "upper": 0.615
+      },
+      "p95": 0.14070800000001782
+    },
+    {
+      "task": "Snake",
+      "instruction": "Chase tail",
+      "seed": 2,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 0,
+      "means": {
+        "score": 0,
+        "tailDistance": 2.06,
+        "perimeter": 0.33,
+        "upper": 0.615
+      },
+      "p95": 0.11266699999998764
+    },
+    {
+      "task": "Snake",
+      "instruction": "Chase tail",
+      "seed": 3,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 0,
+      "means": {
+        "score": 0,
+        "tailDistance": 2.06,
+        "perimeter": 0.33,
+        "upper": 0.615
+      },
+      "p95": 0.10625000000004547
+    },
+    {
+      "task": "Snake",
+      "instruction": "Chase tail",
+      "seed": 42,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 1,
+      "tailDistance": 2,
+      "perimeter": 0,
+      "upper": 1,
+      "means": {
+        "score": 0.74,
+        "tailDistance": 2.05,
+        "perimeter": 0.44,
+        "upper": 0.995
+      },
+      "p95": 0.108916000000022
+    },
+    {
+      "task": "Snake",
+      "instruction": "Chase tail",
+      "seed": 99,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 0,
+      "means": {
+        "score": 0,
+        "tailDistance": 2.06,
+        "perimeter": 0.33,
+        "upper": 0.615
+      },
+      "p95": 0.10808299999996507
+    },
+    {
+      "task": "Snake",
+      "instruction": "Stay perimeter",
+      "seed": 1,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "tailDistance": 3,
+        "perimeter": 0.965,
+        "upper": 0.51
+      },
+      "p95": 0.15108299999997143
+    },
+    {
+      "task": "Snake",
+      "instruction": "Stay perimeter",
+      "seed": 2,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "tailDistance": 3,
+        "perimeter": 0.965,
+        "upper": 0.51
+      },
+      "p95": 0.10629099999994196
+    },
+    {
+      "task": "Snake",
+      "instruction": "Stay perimeter",
+      "seed": 3,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "tailDistance": 3,
+        "perimeter": 0.965,
+        "upper": 0.51
+      },
+      "p95": 0.10362499999996544
+    },
+    {
+      "task": "Snake",
+      "instruction": "Stay perimeter",
+      "seed": 42,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 1,
+      "tailDistance": 4,
+      "perimeter": 1,
+      "upper": 1,
+      "means": {
+        "score": 0.94,
+        "tailDistance": 3.94,
+        "perimeter": 0.965,
+        "upper": 0.51
+      },
+      "p95": 0.10462500000016917
+    },
+    {
+      "task": "Snake",
+      "instruction": "Stay perimeter",
+      "seed": 99,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 0,
+      "tailDistance": 3,
+      "perimeter": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "tailDistance": 3,
+        "perimeter": 0.965,
+        "upper": 0.51
+      },
+      "p95": 0.10695799999984956
+    },
+    {
+      "task": "Snake",
+      "instruction": "Seek food and stay upper",
+      "seed": 1,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 2,
+      "tailDistance": 3,
+      "perimeter": 0,
+      "upper": 1,
+      "means": {
+        "score": 1.855,
+        "tailDistance": 3.335,
+        "perimeter": 0.09,
+        "upper": 0.995
+      },
+      "p95": 0.15991699999995035
+    },
+    {
+      "task": "Snake",
+      "instruction": "Seek food and stay upper",
+      "seed": 2,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 3,
+      "tailDistance": 4,
+      "perimeter": 0,
+      "upper": 1,
+      "means": {
+        "score": 2.75,
+        "tailDistance": 4.08,
+        "perimeter": 0.165,
+        "upper": 0.995
+      },
+      "p95": 0.11591700000008132
+    },
+    {
+      "task": "Snake",
+      "instruction": "Seek food and stay upper",
+      "seed": 3,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 1,
+      "tailDistance": 2,
+      "perimeter": 0,
+      "upper": 1,
+      "means": {
+        "score": 0.96,
+        "tailDistance": 2.74,
+        "perimeter": 0.25,
+        "upper": 0.995
+      },
+      "p95": 0.10400000000004184
+    },
+    {
+      "task": "Snake",
+      "instruction": "Seek food and stay upper",
+      "seed": 42,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 2,
+      "tailDistance": 3,
+      "perimeter": 0,
+      "upper": 1,
+      "means": {
+        "score": 1.825,
+        "tailDistance": 3.365,
+        "perimeter": 0.015,
+        "upper": 0.995
+      },
+      "p95": 0.11312500000008185
+    },
+    {
+      "task": "Snake",
+      "instruction": "Seek food and stay upper",
+      "seed": 99,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 2,
+      "tailDistance": 3,
+      "perimeter": 0,
+      "upper": 1,
+      "means": {
+        "score": 1.905,
+        "tailDistance": 3.415,
+        "perimeter": 0.145,
+        "upper": 0.86
+      },
+      "p95": 0.11566599999991922
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "Intercept orb",
+      "seed": 1,
+      "frames": 600,
+      "actions": 458,
+      "end": "limit",
+      "score": 19,
+      "hits": 12,
+      "misses": 0,
+      "alignment": 0,
+      "means": {
+        "score": 12.12,
+        "hits": 6.11,
+        "misses": 0,
+        "alignment": 2.5533333333333332
+      },
+      "p95": 0.12016700000003766
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "Intercept orb",
+      "seed": 2,
+      "frames": 600,
+      "actions": 458,
+      "end": "limit",
+      "score": 19,
+      "hits": 12,
+      "misses": 0,
+      "alignment": 0,
+      "means": {
+        "score": 12.12,
+        "hits": 6.11,
+        "misses": 0,
+        "alignment": 2.5533333333333332
+      },
+      "p95": 0.10791599999993196
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "Intercept orb",
+      "seed": 3,
+      "frames": 600,
+      "actions": 460,
+      "end": "limit",
+      "score": 23,
+      "hits": 12,
+      "misses": 0,
+      "alignment": 1,
+      "means": {
+        "score": 11.746666666666666,
+        "hits": 6.24,
+        "misses": 0,
+        "alignment": 2.205
+      },
+      "p95": 0.11816599999997379
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "Intercept orb",
+      "seed": 42,
+      "frames": 600,
+      "actions": 458,
+      "end": "limit",
+      "score": 19,
+      "hits": 12,
+      "misses": 0,
+      "alignment": 0,
+      "means": {
+        "score": 12.12,
+        "hits": 6.11,
+        "misses": 0,
+        "alignment": 2.5533333333333332
+      },
+      "p95": 0.10687499999994543
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "Intercept orb",
+      "seed": 99,
+      "frames": 600,
+      "actions": 483,
+      "end": "limit",
+      "score": 17,
+      "hits": 12,
+      "misses": 0,
+      "alignment": 13,
+      "means": {
+        "score": 9.786666666666667,
+        "hits": 6.323333333333333,
+        "misses": 0,
+        "alignment": 2.2183333333333333
+      },
+      "p95": 0.11812499999996362
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "idle",
+      "seed": 1,
+      "frames": 600,
+      "actions": 0,
+      "end": "limit",
+      "score": 0,
+      "hits": 0,
+      "misses": 40,
+      "alignment": 10,
+      "means": {
+        "score": 0,
+        "hits": 0,
+        "misses": 19.566666666666666,
+        "alignment": 7.911666666666667
+      },
+      "p95": 0.00004200000012133387
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "idle",
+      "seed": 2,
+      "frames": 600,
+      "actions": 0,
+      "end": "limit",
+      "score": 0,
+      "hits": 0,
+      "misses": 40,
+      "alignment": 7,
+      "means": {
+        "score": 0,
+        "hits": 0,
+        "misses": 19.566666666666666,
+        "alignment": 6.53
+      },
+      "p95": 0.00004200000012133387
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "idle",
+      "seed": 3,
+      "frames": 600,
+      "actions": 0,
+      "end": "limit",
+      "score": 0,
+      "hits": 0,
+      "misses": 40,
+      "alignment": 7,
+      "means": {
+        "score": 0,
+        "hits": 0,
+        "misses": 19.566666666666666,
+        "alignment": 6.736666666666666
+      },
+      "p95": 0.00004200000012133387
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "idle",
+      "seed": 42,
+      "frames": 600,
+      "actions": 0,
+      "end": "limit",
+      "score": 0,
+      "hits": 0,
+      "misses": 40,
+      "alignment": 2,
+      "means": {
+        "score": 0,
+        "hits": 0,
+        "misses": 19.566666666666666,
+        "alignment": 6.923333333333333
+      },
+      "p95": 0.00004200000012133387
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "idle",
+      "seed": 99,
+      "frames": 600,
+      "actions": 0,
+      "end": "limit",
+      "score": 0,
+      "hits": 0,
+      "misses": 40,
+      "alignment": 9,
+      "means": {
+        "score": 0,
+        "hits": 0,
+        "misses": 19.566666666666666,
+        "alignment": 8.661666666666667
+      },
+      "p95": 0.00004200000012133387
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "Align orb",
+      "seed": 1,
+      "frames": 600,
+      "actions": 526,
+      "end": "limit",
+      "score": 19,
+      "hits": 12,
+      "misses": 0,
+      "alignment": 0,
+      "means": {
+        "score": 12.12,
+        "hits": 6.11,
+        "misses": 0,
+        "alignment": 1.09
+      },
+      "p95": 0.1063329999999496
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "Align orb",
+      "seed": 2,
+      "frames": 600,
+      "actions": 526,
+      "end": "limit",
+      "score": 19,
+      "hits": 12,
+      "misses": 0,
+      "alignment": 0,
+      "means": {
+        "score": 12.12,
+        "hits": 6.11,
+        "misses": 0,
+        "alignment": 1.09
+      },
+      "p95": 0.10291700000016135
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "Align orb",
+      "seed": 3,
+      "frames": 600,
+      "actions": 524,
+      "end": "limit",
+      "score": 23,
+      "hits": 12,
+      "misses": 0,
+      "alignment": 1,
+      "means": {
+        "score": 11.746666666666666,
+        "hits": 6.24,
+        "misses": 0,
+        "alignment": 1.0133333333333334
+      },
+      "p95": 0.10383300000012241
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "Align orb",
+      "seed": 42,
+      "frames": 600,
+      "actions": 526,
+      "end": "limit",
+      "score": 19,
+      "hits": 12,
+      "misses": 0,
+      "alignment": 0,
+      "means": {
+        "score": 12.12,
+        "hits": 6.11,
+        "misses": 0,
+        "alignment": 1.09
+      },
+      "p95": 0.10375000000021828
+    },
+    {
+      "task": "Prism rally",
+      "instruction": "Align orb",
+      "seed": 99,
+      "frames": 600,
+      "actions": 527,
+      "end": "limit",
+      "score": 17,
+      "hits": 12,
+      "misses": 0,
+      "alignment": 1,
+      "means": {
+        "score": 9.786666666666667,
+        "hits": 6.323333333333333,
+        "misses": 0,
+        "alignment": 1.0783333333333334
+      },
+      "p95": 0.10483299999987139
+    },
+    {
+      "task": "Courier",
+      "instruction": "Seek parcel",
+      "seed": 1,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 11,
+      "left": 0,
+      "upper": 0,
+      "means": {
+        "score": 4.585,
+        "left": 0.51,
+        "upper": 0.5
+      },
+      "p95": 0.22383300000001327
+    },
+    {
+      "task": "Courier",
+      "instruction": "Seek parcel",
+      "seed": 2,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 9,
+      "left": 0,
+      "upper": 1,
+      "means": {
+        "score": 4.57,
+        "left": 0.27,
+        "upper": 0.51
+      },
+      "p95": 0.22295800000028976
+    },
+    {
+      "task": "Courier",
+      "instruction": "Seek parcel",
+      "seed": 3,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 5,
+      "left": 1,
+      "upper": 0,
+      "means": {
+        "score": 2.455,
+        "left": 0.61,
+        "upper": 0.74
+      },
+      "p95": 0.23075000000017099
+    },
+    {
+      "task": "Courier",
+      "instruction": "Seek parcel",
+      "seed": 42,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 9,
+      "left": 1,
+      "upper": 1,
+      "means": {
+        "score": 4.195,
+        "left": 0.22,
+        "upper": 0.61
+      },
+      "p95": 0.2528339999998934
+    },
+    {
+      "task": "Courier",
+      "instruction": "Seek parcel",
+      "seed": 99,
+      "frames": 200,
+      "actions": 200,
+      "end": "limit",
+      "score": 10,
+      "left": 1,
+      "upper": 0,
+      "means": {
+        "score": 4.3,
+        "left": 0.445,
+        "upper": 0.48
+      },
+      "p95": 0.23112500000024738
+    },
+    {
+      "task": "Courier",
+      "instruction": "idle",
+      "seed": 1,
+      "frames": 200,
+      "actions": 0,
+      "end": "limit",
+      "score": 0,
+      "left": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "left": 1,
+        "upper": 1
+      },
+      "p95": 0.00008400000024266774
+    },
+    {
+      "task": "Courier",
+      "instruction": "idle",
+      "seed": 2,
+      "frames": 200,
+      "actions": 0,
+      "end": "limit",
+      "score": 0,
+      "left": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "left": 1,
+        "upper": 1
+      },
+      "p95": 0.00008400000024266774
+    },
+    {
+      "task": "Courier",
+      "instruction": "idle",
+      "seed": 3,
+      "frames": 200,
+      "actions": 0,
+      "end": "limit",
+      "score": 0,
+      "left": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "left": 1,
+        "upper": 1
+      },
+      "p95": 0.00008400000024266774
+    },
+    {
+      "task": "Courier",
+      "instruction": "idle",
+      "seed": 42,
+      "frames": 200,
+      "actions": 0,
+      "end": "limit",
+      "score": 0,
+      "left": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "left": 1,
+        "upper": 1
+      },
+      "p95": 0.00008400000024266774
+    },
+    {
+      "task": "Courier",
+      "instruction": "idle",
+      "seed": 99,
+      "frames": 200,
+      "actions": 0,
+      "end": "limit",
+      "score": 0,
+      "left": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "left": 1,
+        "upper": 1
+      },
+      "p95": 0.00008400000024266774
+    },
+    {
+      "task": "Courier",
+      "instruction": "Seek parcel and stay left",
+      "seed": 1,
+      "frames": 200,
+      "actions": 11,
+      "end": "limit",
+      "score": 0,
+      "left": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "left": 1,
+        "upper": 1
+      },
+      "p95": 0.20691600000009203
+    },
+    {
+      "task": "Courier",
+      "instruction": "Seek parcel and stay left",
+      "seed": 2,
+      "frames": 200,
+      "actions": 11,
+      "end": "limit",
+      "score": 0,
+      "left": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "left": 1,
+        "upper": 1
+      },
+      "p95": 0.1885419999998703
+    },
+    {
+      "task": "Courier",
+      "instruction": "Seek parcel and stay left",
+      "seed": 3,
+      "frames": 200,
+      "actions": 11,
+      "end": "limit",
+      "score": 0,
+      "left": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "left": 1,
+        "upper": 1
+      },
+      "p95": 0.19787499999983993
+    },
+    {
+      "task": "Courier",
+      "instruction": "Seek parcel and stay left",
+      "seed": 42,
+      "frames": 200,
+      "actions": 11,
+      "end": "limit",
+      "score": 0,
+      "left": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "left": 1,
+        "upper": 1
+      },
+      "p95": 0.18641600000000835
+    },
+    {
+      "task": "Courier",
+      "instruction": "Seek parcel and stay left",
+      "seed": 99,
+      "frames": 200,
+      "actions": 11,
+      "end": "limit",
+      "score": 0,
+      "left": 1,
+      "upper": 1,
+      "means": {
+        "score": 0,
+        "left": 1,
+        "upper": 1
+      },
+      "p95": 0.20745799999986048
+    }
+  ],
+  "peakKiB": 119856
+}

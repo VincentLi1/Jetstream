@@ -1,0 +1,499 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; connect-src 'self'">
+<title>Slipstream · Visual policy lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#162b30;font:15px system-ui,sans-serif}main{max-width:1040px;padding:22px 28px;margin:auto}header,.row,form,nav,footer{display:flex;gap:9px;align-items:center;justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid #c4cec6}b{font-size:22px;letter-spacing:-.8px}small,label,output,code{font:13px ui-monospace,monospace}#badge{background:#e1e8df;border-radius:18px;padding:7px 12px}h1{margin:22px 0;font-size:38px;letter-spacing:-1.6px}section{display:grid;grid-template-columns:1.04fr 1fr;gap:32px}canvas{width:100%;background:#101e24;padding:9px;border-radius:16px;display:block}button,select,input,textarea{border:1px solid #b8c4bd;border-radius:9px;padding:10px;font:inherit;background:white;color:inherit;min-width:0}button{cursor:pointer;font-weight:600}button:disabled{opacity:.48;cursor:default}button:hover{border-color:#132c32}#start,.selected{background:#dbf77b;border-color:#abc651}#stop{color:#9e342b}#start,#stop,label,input{flex:1}select{display:block;width:100%;margin-top:7px}#modes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}#modes button{font-size:14px}form button{background:#142c32;color:white}p{line-height:1.5;color:#455c60;font-size:14px;margin:12px 0}aside{min-width:0}h2{font-size:18px;margin:17px 0 7px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.numbers strong{display:block;font:23px ui-monospace,monospace;letter-spacing:-1px;margin-top:5px}output{display:block;min-height:51px;line-height:1.6;background:#e6eadf;padding:10px;border-radius:8px;overflow-wrap:anywhere}#status{display:block;line-height:1.45;margin:10px 0;min-height:20px}footer{border-top:1px solid #c4cec6;padding-top:13px;margin-top:14px}#legend{display:flex;gap:12px;flex-wrap:wrap;margin:11px 0}i{display:inline-block;width:11px;height:11px;border:1px solid #0003;border-radius:50%;margin-right:5px}details{margin:15px 0}summary{cursor:pointer}textarea{width:100%;height:180px;font:13px monospace}#seed{display:block;margin-top:7px;width:100%}label{min-width:0}nav{flex-wrap:wrap}#hint{min-height:20px}#stats{line-height:1.5}#engine{width:auto;margin:0}@media(max-width:780px){section{grid-template-columns:1fr;gap:8px}main{padding:16px}h1{font-size:30px}.row{flex-wrap:wrap}canvas{max-width:430px;margin:auto}header,.row,footer{flex-wrap:wrap}}
+</style>
+<main><header><b>↗ Slipstream</b><small id="badge">Local · Idle</small></header>
+<div class="row"><h1>Visual policy lab</h1><nav id="tabs"></nav></div>
+<section><div><canvas width="384" height="384" aria-label="Isolated simulation"></canvas>
+<div class="numbers"><small>Score<strong id="score">0</strong></small><small>Ticks<strong id="ticks">0</strong></small><small>Fast p95<strong id="fast">—</strong></small></div>
+<small id="stats">No frames captured</small></div>
+<aside><div class="row"><label>Speed<select id="hz"><option>1</option><option>2</option><option>5</option><option selected>10</option><option>15</option><option>30</option></select></label><label>Seed<input type="number" id="seed" required min="0" max="4294967295" value="42"></label><label>Input<select id="mode"><option>Agent</option><option>Dry run</option><option>Manual</option></select></label></div>
+<h2>Instructions</h2><div id="legend"></div><div id="modes"></div>
+<form><input id="text" maxlength="160" required placeholder="Seek food and stay left" aria-label="Instruction"><button>Apply</button></form>
+<div class="row"><h2>Active rules</h2><select id="engine" aria-label="Compiler"><option>Local grammar</option><option disabled>MLX grounded</option><option disabled>MLX generative</option><option disabled>MLX original</option></select></div>
+<output id="rules"></output><small id="status" aria-live="polite"></small>
+<div class="row"><button id="start">Start run</button><button id="stop" disabled>Stop · Esc</button></div>
+<div class="numbers"><small>Rewrite<strong id="rewrite">—</strong></small><small>Activated<strong id="active">—</strong></small><small>First decision<strong id="first">—</strong></small></div>
+<p id="hint">Type a new objective during play. Arrow keys take over.</p></aside></section>
+<footer><small>Local only · Canvas input · $0 cloud fees</small><button id="export" disabled>Export trace ↓</button></footer>
+<details><summary>How to write rules and read the clocks</summary>
+<p>Choose seek, avoid, align (horizontal) or intercept (predictive) followed by a colored object. Use stay with left, right, upper, lower, center or perimeter. Join up to four rules with “and”. In grammar mode add “weight 5” to change a priority. Example: seek food and stay left weight 2. Avoid contradictions. Only the selected canvas receives arrow events.</p>
+<p>Rewrite includes routing and validation. Activated includes waiting for the next tick. First decision includes a possible wait. The exported trace also records the first actual key and the first decision that diverges from the old policy on the same frame. No artificial delays. The optional MLX server receives text and object names. Grounded mode binds exact labels and uses the model to interpret each clause. Generative and original are experimental token decoders. A valid program can still misunderstand you.</p></details>
+<details><summary>Visual calibration · edit while stopped</summary><p>Change label names, colors or the grid here. Only arrow keys and waiting are allowed. Provide a compatible instruction before applying. No code is accepted.</p><textarea id="config" aria-label="Visual calibration"></textarea><button id="calibrate">Apply calibration</button></details>
+</main><script type="module">
+// Data-only visual control. No DOM, game objects, file or network APIs.
+const directions=Object.freeze({ArrowUp:[0,-1],ArrowRight:[1,0],ArrowDown:[0,1],ArrowLeft:[-1,0],Wait:[0,0]})
+const zones=['upper','lower','left','right','center','perimeter']
+function check(ok,msg){if(!ok)throw Error(msg)}
+function fields(value,names){
+  check(value&&Object.getPrototypeOf(value)===Object.prototype&&
+    Object.keys(value).every(k=>names.includes(k)),'Unexpected fields')
+}
+function validateScene(input){
+  const s=structuredClone(input)
+  fields(s,['cols','rows','colors','actor','walls','keys','defaultTarget'])
+  for(const n of [s.cols,s.rows])check(Number.isInteger(n)&&n>=4&&n<=64,'Invalid grid')
+  fields(s.colors,Object.keys(s.colors))
+  const names=Object.keys(s.colors)
+  check(names.length>1&&names.length<=12,'Need 2–12 labels')
+  for(const n of names){
+    check(/^[a-z][a-z0-9]{0,15}$/.test(n)&&!zones.includes(n)&&!Object.hasOwn(Object.prototype,n),'Invalid label')
+    check(/^#[a-f0-9]{6}$/i.test(s.colors[n]),'Use RGB hex')
+  }
+  check(new Set(Object.values(s.colors).map(v=>v.toLowerCase())).size===names.length,'Repeated colors')
+  check(Array.isArray(s.walls)&&s.walls.length<=12&&s.walls.every(n=>names.includes(n)),'Unknown obstacle')
+  check(names.includes(s.actor)&&!s.walls.includes(s.actor)&&names.includes(s.defaultTarget)&&s.defaultTarget!==s.actor,'Invalid roles')
+  check(Array.isArray(s.keys)&&s.keys.length>0&&s.keys.length<=5&&s.keys.every(k=>Object.hasOwn(directions,k))&&new Set(s.keys).size===s.keys.length,'Invalid controls')
+  return s
+}
+function validatePlan(s,plan){
+  fields(plan,['version','rules'])
+  check(plan.version===1&&Array.isArray(plan.rules)&&plan.rules.length>=1&&plan.rules.length<=4,'Use 1–4 rules')
+  const rules=plan.rules.map(r=>{
+    fields(r,['op','target','weight'])
+    check(['seek','avoid','align','intercept','stay'].includes(r.op),'Unknown operation')
+    check(r.op==='stay'?zones.includes(r.target):Object.hasOwn(s.colors,r.target)&&r.target!==s.actor,'Unknown target')
+    if(['align','intercept'].includes(r.op))check(!s.keys.includes('ArrowUp')&&!s.keys.includes('ArrowDown'),'Horizontal actuator required')
+    check(Number.isInteger(r.weight)&&r.weight>=1&&r.weight<=100,'Invalid weight')
+    return Object.freeze({...r})
+  })
+  return Object.freeze({version:1,rules:Object.freeze(rules)})
+}
+function compile(s,instruction){
+  check(typeof instruction==='string'&&instruction.length<=160,'Instruction too long')
+  const clauses=instruction.toLowerCase().replace(/[.!]$/,'').split(/\s*(?:,|;|\band\b|\bwhile\b|\bbut\b)\s*/)
+  const rules=clauses.map(part=>{
+    const words=part.replace(/\b(?:please|now|your|own|the|to|in|near|of|a|outer|half|side|board|my|from|on)\b/g,' ').trim().replace(/\s+/g,' ')
+    const [phrase,num]=words.split(/\s+weight\s+/)
+    check(words===phrase||words===phrase+' weight '+num,'One weight per rule')
+    const match=/^(seek|chase|follow|collect|eat|approach|avoid|align|track|intercept|stay|patrol|prefer|keep) ([a-z][a-z0-9]*)$/.exec(phrase)
+    let op,target
+    if(/^(resume normal play|play normally|maximize score|resume)$/.test(phrase)){
+      op='seek';target=s.defaultTarget
+    }else{
+      check(match,'Use a verb and a visible label or zone')
+      target=match[2]
+      op=({chase:'seek',follow:'seek',collect:'seek',eat:'seek',approach:'seek',patrol:'stay',keep:'stay',prefer:'stay',track:'align'})[match[1]]||match[1]
+    }
+    return {op,target,weight:num===undefined?(op==='stay'?40:1):Number(num)}
+  })
+  return validatePlan(s,{version:1,rules})
+}
+function describe(plan){
+  return plan.rules.map(r=>r.op+' '+r.target+' ×'+r.weight).join(' + ')
+}
+function observeGrid(s,rgba,width,height){
+  check(rgba instanceof Uint8ClampedArray&&rgba.length===width*height*4&&width>=s.cols&&height>=s.rows&&width*height<=4194304,'Invalid frame')
+  const labels=Object.keys(s.colors),palette=labels.map(k=>s.colors[k].slice(1).match(/../g).map(c=>parseInt(c,16)))
+  const found=Object.fromEntries(labels.map(k=>[k,[]])),blocked=new Set()
+  for(let y=0;y<s.rows;y++)for(let x=0;x<s.cols;x++){
+    const i=4*(Math.floor((y+.5)*height/s.rows)*width+Math.floor((x+.5)*width/s.cols))
+    if(rgba[i+3]<220)continue
+    let best=34**2,win=-1
+    for(let k=0;k<labels.length;k++){
+      const [r,g,b]=palette[k],d=(r-rgba[i])**2+(g-rgba[i+1])**2+(b-rgba[i+2])**2
+      if(d<best){best=d;win=k}
+    }
+    if(win<0)continue
+    const key=labels[win]
+    found[key].push([x,y])
+    if(s.walls.includes(key))blocked.add(y*s.cols+x)
+  }
+  const centers={}
+  for(const [name,ps] of Object.entries(found))if(ps.length){
+    centers[name]=[0,1].map(i=>ps.reduce((acc,p)=>acc+p[i],0)/ps.length)
+  }
+  check(centers[s.actor],'Actor lost')
+  return {centers,blocked,found}
+}
+function region(z,x,y,w,h){
+  return {upper:Math.max(0,y-Math.floor((h-1)/2)),lower:Math.max(0,Math.floor(h/2)-y),
+    left:Math.max(0,x-Math.floor((w-1)/2)),right:Math.max(0,Math.floor(w/2)-x),
+    center:Math.abs(x-(w-1)/2)+Math.abs(y-(h-1)/2),perimeter:Math.min(x,w-1-x,y,h-1-y)}[z]
+}
+function fold(x,max){const t=((x%(2*max))+2*max)%(2*max);return Math.min(t,2*max-t)}
+function rankMoves(s,plan,view,previous){
+  const {cols:w,rows:h,actor}=s,{centers,found,blocked}=view
+  const [ax,ay]=centers[actor],options=[]
+  // For continuously moving actors, do not count reversing through the current
+  // footprint as an escape route. It otherwise hides one-cell dead ends.
+  const excluded=new Set(blocked)
+  if(!s.keys.includes('Wait'))for(const [a,b] of found[actor])excluded.add(b*w+a)
+  for(const rule of plan.rules)check(rule.op==='stay'||centers[rule.target],'Target lost')
+  // Manhattan shortest paths and reachable area share a single flood per candidate.
+  for(const key of s.keys){
+    const [dx,dy]=directions[key],x=ax+dx,y=ay+dy
+    if(found[actor].some(([a,b])=>a+dx<0||a+dx>=w||b+dy<0||b+dy>=h||blocked.has((b+dy)*w+a+dx)))continue
+    const start=Math.floor(y)*w+Math.floor(x),dist=new Int16Array(w*h).fill(-1)
+    const queue=[start];dist[start]=0
+    if(blocked.size){
+      for(let j=0;j<queue.length;j++){
+        const p=queue[j]
+        for(const n of [p-w,p+w,p+1,p-1]){
+          if(n<0||n>=w*h||dist[n]>=0||excluded.has(n)||Math.abs(n%w-p%w)>1)continue
+          dist[n]=dist[p]+1;queue.push(n)
+        }
+      }
+    }
+    let cost=blocked.size&&queue.length<=blocked.size?1000000:0
+    for(const {op,target,weight} of plan.rules){
+      if(op==='stay'){cost+=weight*region(target,x,y,w,h);continue}
+      let [tx,ty]=centers[target]
+      if(op==='intercept'&&previous?.[target]){
+        const [ox,oy]=previous[target],vy=ty-oy
+        if(vy&&(ay-ty)/vy>0)tx=fold(tx+(tx-ox)*(ay-ty)/vy,w-1)
+      }
+      const direct=Math.abs(tx-x)+Math.abs(ty-y)
+      const steps=dist[Math.floor(ty)*w+Math.floor(tx)]
+      if(op==='seek')cost+=weight*(blocked.size&&!s.walls.includes(target)?(steps<0?4*w*h:steps)+direct*.01:direct)
+      if(op==='avoid')cost-=weight*direct
+      if(op==='align'||op==='intercept')cost+=weight*Math.abs(tx-x)
+    }
+    options.push({key,cost})
+  }
+  return options.sort((a,b)=>a.cost-b.cost)
+}
+function makeController(input){
+  const scene=validateScene(input)
+  let prev=null
+  return function decideFrame(frame,plan){
+    plan=validatePlan(scene,plan)
+    const t=performance.now(),view=observeGrid(scene,frame.pixels,frame.width,frame.height)
+    const u=performance.now(),options=rankMoves(scene,plan,view,prev)
+    prev=view.centers
+    return {key:options[0]?.key??null,extract:u-t,rank:performance.now()-u,options}
+  }
+}
+
+class Runtime{
+  constructor(options,keys,validate=null){this.validate=validate||((g)=>{if(!this.options.includes(g))throw Error("Invalid objective");return g});this.options=[...options];this.keys=[...keys];this.version=0;this.stop()}
+  stop(){this.running=false;this.request=(this.request||0)+1;this.pending=null;this.ready=null;this.version++}
+  start(goal){this.stop();this.running=true;this.activate(goal)}
+  activate(goal){
+    goal=this.validate(goal)
+    this.policy=Object.freeze({version:++this.version,goal})
+  }
+  async update(compile){
+    if(!this.running)return
+    const id=++this.request
+    this.pending=id;this.ready=null
+    try{
+      let goal=await compile()
+      if(this.pending!==id)return
+      goal=this.validate(goal)
+      this.ready=goal
+    }catch(e){if(this.pending===id){this.pending=null;throw e}}
+  }
+  boundary(){
+    if(this.running&&this.ready){this.activate(this.ready);this.ready=null;this.pending=null}
+  }
+  accept(ticket,key,now,emit){
+    if(!this.running||ticket.version!==this.version||ticket.used||!(ticket.at<=now&&now<ticket.deadline)||!this.keys.includes(key))return false
+    ticket.used=true;emit(key);return true
+  }
+}
+
+function game(seed){
+  let state=seed>>>0
+  const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296)
+  const body=[136,135,134,133]
+  function spawn(){
+    const free=Array.from({length:256},(_,i)=>i).filter(i=>!body.includes(i))
+    return free[Math.floor(random()*free.length)]
+  }
+  let food=spawn(),dir=1,next=1
+  return {
+    key(key){
+      const d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(key)
+      if(d>=0&&(d+2)%4!==dir)next=d
+    },
+    step(){
+      dir=next
+      const p=body[0]+[-16,1,16,-1][dir]
+      if(p<0||p>=256||Math.abs(p%16-body[0]%16)>1||body.slice(0,-1).includes(p))return 'collision'
+      body.unshift(p)
+      if(p!==food)body.pop()
+      else if(body.length===256)return 'won'
+      else food=spawn()
+      return ''
+    },
+    metrics(){
+      const p=body[0],t=body.at(-1),x=p%16,y=p>>4
+      return {score:body.length-4,tailDistance:Math.abs(x-t%16)+Math.abs(y-(t>>4)),
+        perimeter:+(x===0||x===15||y===0||y===15),upper:+(y<8)}
+    },
+    draw(ctx){
+      ctx.fillStyle='#101e24';ctx.fillRect(0,0,384,384)
+      const tile=(p,color,r=5)=>{
+        ctx.fillStyle=color;ctx.beginPath()
+        ctx.roundRect(p%16*24+2,(p>>4)*24+2,20,20,r);ctx.fill()
+      }
+      for(let p=0;p<256;p++)tile(p,'#192a30',3)
+      tile(food,'#ff765b',10)
+      body.forEach((p,i)=>tile(p,i===0?'#dffc76':i===body.length-1?'#4bbda0':'#85df72'))
+      ctx.fillStyle='#102029'
+      for(const offset of [8,16])ctx.fillRect(body[0]%16*24+offset-1,(body[0]>>4)*24+8,3,4)
+    }
+  }
+}
+
+
+// The harness owns scoring, seeds, and rendering. Scene definitions contain only
+// visual calibration, authorized input keys and a dictionary of visible roles.
+const fourKeys=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft']
+const environments=[
+ {title:'Snake',make:game,scene:{cols:16,rows:16,colors:{head:'#dffc76',food:'#ff765b',body:'#85df72',tail:'#4bbda0'},actor:'head',walls:['body','tail'],keys:fourKeys,defaultTarget:'food'},
+ instructions:['Seek food','Chase tail','Stay perimeter','Seek food and stay upper']},
+ {title:'Prism rally',make:rally,scene:{cols:32,rows:32,colors:{paddle:'#85df72',orb:'#ffe473'},actor:'paddle',walls:[],keys:['Wait','ArrowLeft','ArrowRight'],defaultTarget:'orb'},
+ instructions:['Intercept orb','Align orb','Stay center','Stay left']},
+ {title:'Courier',make:courier,scene:{cols:24,rows:24,colors:{rover:'#75dcff',parcel:'#ff9759',shelf:'#786b9d',dock:'#dcf779'},actor:'rover',walls:['shelf'],keys:[...fourKeys,'Wait'],defaultTarget:'parcel'},
+ instructions:['Seek parcel','Seek dock','Seek parcel and stay left','Avoid dock and stay upper']}
+]
+function generator(seed){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
+function block(ctx,x,y,w,h,color,r=3){
+  ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()
+}
+function rally(seed){
+  const random=generator(seed)
+  let px=15,x=4+Math.floor(random()*23),y=15,vx=random()<.5?-1:1,vy=1,dir=0,hits=0,misses=0
+  const tiles=new Set(Array.from({length:24},(_,i)=>i))
+  return {
+    key(k){dir=k==='ArrowLeft'?-1:k==='ArrowRight'?1:0},
+    step(){
+      px=Math.min(29,Math.max(2,px+dir));dir=0
+      if(x+vx<0||x+vx>31)vx=-vx
+      if(y+vy<0)vy=1
+      x+=vx;y+=vy
+      if(y>=3&&y<=8&&y%2===1&&tiles.delete((y-3)*4+Math.floor(x/4)))vy=-vy
+      if(y===29&&vy>0){
+        if(Math.abs(px-x)<=2){hits++;vy=-1}
+        else{misses++;y=14;x=4+Math.floor(random()*23)}
+      }
+      if(!tiles.size)return 'Cleared'
+      return ''
+    },
+    metrics(){return {score:24-tiles.size,hits,misses,alignment:Math.abs(px-x)}},
+    draw(c){
+      c.fillStyle='#101e24';c.fillRect(0,0,384,384)
+      for(const p of tiles)block(c,(p%8)*48+2,(3+2*Math.floor(p/8))*12,44,13,['#987afa','#ed7192','#4eb7de'][Math.floor(p/8)])
+      block(c,(px-2)*12+1,348,58,12,'#85df72',6)
+      block(c,x*12,y*12,12,12,'#ffe473',6)
+    }
+  }
+}
+function courier(seed){
+  const random=generator(seed),walls=new Set()
+  for(let x=3;x<23;x+=4){
+    const gap=Math.floor(random()*20)
+    for(let y=1;y<23;y++)if(y<gap||y>gap+2)walls.add(y*24+x)
+  }
+  let pos=25,parcel=502,dock=22,score=0,dir=0
+  function place(){
+    let p
+    do{p=Math.floor(random()*576)}while(walls.has(p)||[pos,dock,parcel].includes(p))
+    return p
+  }
+  return {
+    key(k){dir=({ArrowRight:1,ArrowLeft:-1,ArrowUp:-24,ArrowDown:24})[k]||0},
+    step(){
+      const n=pos+dir;dir=0
+      if(!walls.has(n)&&n>=0&&n<576&&Math.abs(n%24-pos%24)<=1)pos=n
+      if(pos===parcel){score++;parcel=place()}
+      if(pos===dock)dock=place()
+      return ''
+    },
+    metrics(){return {score,left:+(pos%24<12),upper:+(pos<288)}},
+    draw(c){
+      c.fillStyle='#102431';c.fillRect(0,0,384,384)
+      const tile=(p,color,r)=>block(c,p%24*16+1,Math.floor(p/24)*16+1,14,14,color,r)
+      for(const p of walls)tile(p,'#786b9d',2)
+      tile(parcel,'#ff9759',2);tile(dock,'#dcf779',7);tile(pos,'#75dcff',4)
+    }
+  }
+}
+
+const workerCode="// Data-only visual control. No DOM, game objects, file or network APIs.\nconst directions=Object.freeze({ArrowUp:[0,-1],ArrowRight:[1,0],ArrowDown:[0,1],ArrowLeft:[-1,0],Wait:[0,0]})\nconst zones=['upper','lower','left','right','center','perimeter']\nfunction check(ok,msg){if(!ok)throw Error(msg)}\nfunction fields(value,names){\n  check(value&&Object.getPrototypeOf(value)===Object.prototype&&\n    Object.keys(value).every(k=>names.includes(k)),'Unexpected fields')\n}\nfunction validateScene(input){\n  const s=structuredClone(input)\n  fields(s,['cols','rows','colors','actor','walls','keys','defaultTarget'])\n  for(const n of [s.cols,s.rows])check(Number.isInteger(n)&&n>=4&&n<=64,'Invalid grid')\n  fields(s.colors,Object.keys(s.colors))\n  const names=Object.keys(s.colors)\n  check(names.length>1&&names.length<=12,'Need 2–12 labels')\n  for(const n of names){\n    check(/^[a-z][a-z0-9]{0,15}$/.test(n)&&!zones.includes(n)&&!Object.hasOwn(Object.prototype,n),'Invalid label')\n    check(/^#[a-f0-9]{6}$/i.test(s.colors[n]),'Use RGB hex')\n  }\n  check(new Set(Object.values(s.colors).map(v=>v.toLowerCase())).size===names.length,'Repeated colors')\n  check(Array.isArray(s.walls)&&s.walls.length<=12&&s.walls.every(n=>names.includes(n)),'Unknown obstacle')\n  check(names.includes(s.actor)&&!s.walls.includes(s.actor)&&names.includes(s.defaultTarget)&&s.defaultTarget!==s.actor,'Invalid roles')\n  check(Array.isArray(s.keys)&&s.keys.length>0&&s.keys.length<=5&&s.keys.every(k=>Object.hasOwn(directions,k))&&new Set(s.keys).size===s.keys.length,'Invalid controls')\n  return s\n}\nfunction validatePlan(s,plan){\n  fields(plan,['version','rules'])\n  check(plan.version===1&&Array.isArray(plan.rules)&&plan.rules.length>=1&&plan.rules.length<=4,'Use 1–4 rules')\n  const rules=plan.rules.map(r=>{\n    fields(r,['op','target','weight'])\n    check(['seek','avoid','align','intercept','stay'].includes(r.op),'Unknown operation')\n    check(r.op==='stay'?zones.includes(r.target):Object.hasOwn(s.colors,r.target)&&r.target!==s.actor,'Unknown target')\n    if(['align','intercept'].includes(r.op))check(!s.keys.includes('ArrowUp')&&!s.keys.includes('ArrowDown'),'Horizontal actuator required')\n    check(Number.isInteger(r.weight)&&r.weight>=1&&r.weight<=100,'Invalid weight')\n    return Object.freeze({...r})\n  })\n  return Object.freeze({version:1,rules:Object.freeze(rules)})\n}\nfunction compile(s,instruction){\n  check(typeof instruction==='string'&&instruction.length<=160,'Instruction too long')\n  const clauses=instruction.toLowerCase().replace(/[.!]$/,'').split(/\\s*(?:,|;|\\band\\b|\\bwhile\\b|\\bbut\\b)\\s*/)\n  const rules=clauses.map(part=>{\n    const words=part.replace(/\\b(?:please|now|your|own|the|to|in|near|of|a|outer|half|side|board|my|from|on)\\b/g,' ').trim().replace(/\\s+/g,' ')\n    const [phrase,num]=words.split(/\\s+weight\\s+/)\n    check(words===phrase||words===phrase+' weight '+num,'One weight per rule')\n    const match=/^(seek|chase|follow|collect|eat|approach|avoid|align|track|intercept|stay|patrol|prefer|keep) ([a-z][a-z0-9]*)$/.exec(phrase)\n    let op,target\n    if(/^(resume normal play|play normally|maximize score|resume)$/.test(phrase)){\n      op='seek';target=s.defaultTarget\n    }else{\n      check(match,'Use a verb and a visible label or zone')\n      target=match[2]\n      op=({chase:'seek',follow:'seek',collect:'seek',eat:'seek',approach:'seek',patrol:'stay',keep:'stay',prefer:'stay',track:'align'})[match[1]]||match[1]\n    }\n    return {op,target,weight:num===undefined?(op==='stay'?40:1):Number(num)}\n  })\n  return validatePlan(s,{version:1,rules})\n}\nfunction describe(plan){\n  return plan.rules.map(r=>r.op+' '+r.target+' ×'+r.weight).join(' + ')\n}\nfunction observeGrid(s,rgba,width,height){\n  check(rgba instanceof Uint8ClampedArray&&rgba.length===width*height*4&&width>=s.cols&&height>=s.rows&&width*height<=4194304,'Invalid frame')\n  const labels=Object.keys(s.colors),palette=labels.map(k=>s.colors[k].slice(1).match(/../g).map(c=>parseInt(c,16)))\n  const found=Object.fromEntries(labels.map(k=>[k,[]])),blocked=new Set()\n  for(let y=0;y<s.rows;y++)for(let x=0;x<s.cols;x++){\n    const i=4*(Math.floor((y+.5)*height/s.rows)*width+Math.floor((x+.5)*width/s.cols))\n    if(rgba[i+3]<220)continue\n    let best=34**2,win=-1\n    for(let k=0;k<labels.length;k++){\n      const [r,g,b]=palette[k],d=(r-rgba[i])**2+(g-rgba[i+1])**2+(b-rgba[i+2])**2\n      if(d<best){best=d;win=k}\n    }\n    if(win<0)continue\n    const key=labels[win]\n    found[key].push([x,y])\n    if(s.walls.includes(key))blocked.add(y*s.cols+x)\n  }\n  const centers={}\n  for(const [name,ps] of Object.entries(found))if(ps.length){\n    centers[name]=[0,1].map(i=>ps.reduce((acc,p)=>acc+p[i],0)/ps.length)\n  }\n  check(centers[s.actor],'Actor lost')\n  return {centers,blocked,found}\n}\nfunction region(z,x,y,w,h){\n  return {upper:Math.max(0,y-Math.floor((h-1)/2)),lower:Math.max(0,Math.floor(h/2)-y),\n    left:Math.max(0,x-Math.floor((w-1)/2)),right:Math.max(0,Math.floor(w/2)-x),\n    center:Math.abs(x-(w-1)/2)+Math.abs(y-(h-1)/2),perimeter:Math.min(x,w-1-x,y,h-1-y)}[z]\n}\nfunction fold(x,max){const t=((x%(2*max))+2*max)%(2*max);return Math.min(t,2*max-t)}\nfunction rankMoves(s,plan,view,previous){\n  const {cols:w,rows:h,actor}=s,{centers,found,blocked}=view\n  const [ax,ay]=centers[actor],options=[]\n  // For continuously moving actors, do not count reversing through the current\n  // footprint as an escape route. It otherwise hides one-cell dead ends.\n  const excluded=new Set(blocked)\n  if(!s.keys.includes('Wait'))for(const [a,b] of found[actor])excluded.add(b*w+a)\n  for(const rule of plan.rules)check(rule.op==='stay'||centers[rule.target],'Target lost')\n  // Manhattan shortest paths and reachable area share a single flood per candidate.\n  for(const key of s.keys){\n    const [dx,dy]=directions[key],x=ax+dx,y=ay+dy\n    if(found[actor].some(([a,b])=>a+dx<0||a+dx>=w||b+dy<0||b+dy>=h||blocked.has((b+dy)*w+a+dx)))continue\n    const start=Math.floor(y)*w+Math.floor(x),dist=new Int16Array(w*h).fill(-1)\n    const queue=[start];dist[start]=0\n    if(blocked.size){\n      for(let j=0;j<queue.length;j++){\n        const p=queue[j]\n        for(const n of [p-w,p+w,p+1,p-1]){\n          if(n<0||n>=w*h||dist[n]>=0||excluded.has(n)||Math.abs(n%w-p%w)>1)continue\n          dist[n]=dist[p]+1;queue.push(n)\n        }\n      }\n    }\n    let cost=blocked.size&&queue.length<=blocked.size?1000000:0\n    for(const {op,target,weight} of plan.rules){\n      if(op==='stay'){cost+=weight*region(target,x,y,w,h);continue}\n      let [tx,ty]=centers[target]\n      if(op==='intercept'&&previous?.[target]){\n        const [ox,oy]=previous[target],vy=ty-oy\n        if(vy&&(ay-ty)/vy>0)tx=fold(tx+(tx-ox)*(ay-ty)/vy,w-1)\n      }\n      const direct=Math.abs(tx-x)+Math.abs(ty-y)\n      const steps=dist[Math.floor(ty)*w+Math.floor(tx)]\n      if(op==='seek')cost+=weight*(blocked.size&&!s.walls.includes(target)?(steps<0?4*w*h:steps)+direct*.01:direct)\n      if(op==='avoid')cost-=weight*direct\n      if(op==='align'||op==='intercept')cost+=weight*Math.abs(tx-x)\n    }\n    options.push({key,cost})\n  }\n  return options.sort((a,b)=>a.cost-b.cost)\n}\nfunction makeController(input){\n  const scene=validateScene(input)\n  let prev=null\n  return function decideFrame(frame,plan){\n    plan=validatePlan(scene,plan)\n    const t=performance.now(),view=observeGrid(scene,frame.pixels,frame.width,frame.height)\n    const u=performance.now(),options=rankMoves(scene,plan,view,prev)\n    prev=view.centers\n    return {key:options[0]?.key??null,extract:u-t,rank:performance.now()-u,options}\n  }\n}\n\nlet decide, scene, previous\nonmessage=({data})=>{\n  try{\n    if(data.scene){\n      scene=validateScene(data.scene)\n      previous=undefined\n      return\n    }\n    const {id,pixels,width,height,plan,old}=data\n    const t=performance.now(),view=observeGrid(scene,pixels,width,height),u=performance.now()\n    const key=rankMoves(scene,validatePlan(scene,plan),view,previous)[0]?.key??null\n    const end=performance.now()\n    const before=old?(rankMoves(scene,validatePlan(scene,old),view,previous)[0]?.key??null):undefined\n    previous=view.centers\n    postMessage({id,key,before,extract:u-t,rank:end-u})\n  }catch(e){postMessage({id:data.id,error:e.message})}\n}\n"
+const $=id=>document.getElementById(id), canvas=document.querySelector('canvas')
+const ctx=canvas.getContext('2d',{willReadFrequently:true}),now=()=>performance.now()
+const blob=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}))
+const ms=n=>n===undefined?'—':n.toFixed(n<10?1:0)+' ms'
+const set=(id,value)=>$(id).textContent=value
+const mlx=location.protocol==='http:'&&location.pathname.endsWith('/lab')
+if(mlx){
+  for(const opt of $('engine').options)opt.disabled=false
+  if(location.hash==='#grounded')$('engine').value='MLX grounded'
+}
+let env,scene,board,runtime,plan,run,timer,worker,busy,frame,period,latest,active,abort,seq=0
+function display(){
+  set('rules',describe(plan))
+  for(const b of $('modes').children){
+    try{b.classList.toggle('selected',describe(compile(scene,b.textContent))===describe(plan))}
+    catch{b.classList.remove('selected')}
+  }
+}
+function configure(input,instruction){
+  const s=validateScene(input),p=compile(s,instruction)
+  scene=s;plan=p;runtime=new Runtime([],scene.keys,value=>validatePlan(s,value))
+  $('config').value=JSON.stringify(scene,null,2)
+  $('legend').replaceChildren()
+  for(const [name,color] of Object.entries(s.colors)){
+    const label=document.createElement('small'),spot=document.createElement('i')
+    spot.style.background=color;label.append(spot,name);$('legend').append(label)
+  }
+  display();set('status','Ready · '+s.cols+' × '+s.rows+' cells')
+}
+function select(item){
+  if(runtime?.running)return
+  env=item;board=item.make(+$('seed').value);board.draw(ctx)
+  for(const b of $('tabs').children)b.classList.toggle('selected',b.textContent===item.title)
+  $('modes').replaceChildren()
+  for(const str of item.instructions){
+    const b=document.createElement('button');b.textContent=str;b.onclick=()=>submit(str);$('modes').append(b)
+  }
+  $('text').value='';$('text').placeholder=item.instructions.at(-1)
+  configure(item.scene,item.instructions[0])
+  for(const id of ['rewrite','active','first','fast'])set(id,'—')
+  set('ticks',0);set('score',0);set('stats','No frames captured')
+  $('export').disabled=true
+}
+for(const item of environments){
+  const b=document.createElement('button');b.textContent=item.title;b.onclick=()=>select(item);$('tabs').append(b)
+}
+select(environments[0])
+$('calibrate').onclick=()=>{
+  try{configure(JSON.parse($('config').value),$('text').value||env.instructions[0])}
+  catch(e){set('status',e.message)}
+}
+function controls(running){
+  for(const b of [...$('tabs').children,...['seed','hz','start','mode','config','calibrate'].map($)])b.disabled=running
+  $('stop').disabled=!running
+  set('badge',running?'Local · '+$('mode').value:'Local · Idle')
+}
+function halt(reason){
+  if(!runtime.running)return
+  clearTimeout(timer);abort?.abort();worker?.terminate();busy=null
+  runtime.stop();run.end=reason;run.duration=now()-run.start
+  if(latest&&!latest.activated&&!latest.error)latest.canceled=true
+  controls(false);set('status',reason)
+}
+async function submit(text){
+  const at=now()
+  if(/\b(stop|pause|cancel|halt|quit|freeze|revoke)\b/i.test(text)){halt('Stopped');return}
+  if(!runtime.running){
+    try{plan=compile(scene,text);display();set('status','Ready · initial rules via local grammar')}
+    catch(e){set('status',e.message)}
+    return
+  }
+  if($('mode').value==='Manual')return
+  if(run.changes.length>=100){halt('Update budget reached');return}
+  if(latest&&!latest.activated&&!latest.error)latest.superseded=true
+  abort?.abort();abort=new AbortController()
+  const change={at,engine:$('engine').value,prior:plan,continued:0}
+  latest=change;run.changes.push(change)
+  set('status','Preparing update · previous rules still active')
+  change.ack=now()-at
+  for(const id of ['rewrite','active','first'])set(id,'—')
+  try{
+    await runtime.update(async()=>{
+      if(change.engine==='Local grammar')return compile(scene,text)
+      check(mlx,'No MLX session')
+      const res=await fetch(location.pathname,{method:'POST',body:JSON.stringify({text,format:change.engine.split(' ')[1],axis:scene.keys.includes('ArrowUp')?'xy':'x',labels:Object.keys(scene.colors).filter(k=>k!==scene.actor)}),
+        signal:AbortSignal.any([abort.signal,AbortSignal.timeout(8000)])})
+      check(res.ok,'Model unavailable')
+      const {plan:result,ms:inference,inputTokens,programTokens,passes}=await res.json()
+      Object.assign(change,{inference,inputTokens,programTokens,passes})
+      return result
+    })
+    if(change!==latest||!runtime.running||!runtime.ready)return
+    change.rewrite=now()-at;change.plan=runtime.ready
+    set('rewrite',ms(change.rewrite));set('status','Validated · waiting for next tick')
+  }catch(e){
+    if(change!==latest||!runtime.running)return
+    change.error=e.message;set('status','Kept previous rules · '+e.message)
+  }
+}
+$('start').onclick=()=>{
+  if(!$('seed').checkValidity())return
+  runtime.start(plan);board=env.make(+$('seed').value);frame=busy=latest=active=null
+  period=1000/Number($('hz').value)
+  run={environment:env.title,scene,initial:plan,start:now(),seed:+$('seed').value,hz:+$('hz').value,mode:$('mode').value,frames:[],changes:[],misses:0,cloudUSD:0}
+  worker=new Worker(blob)
+  worker.onerror=()=>halt('Worker failed')
+  worker.onmessage=receive;worker.postMessage({scene})
+  controls(true);$('export').disabled=false
+  for(const id of ['rewrite','active','first','fast'])set(id,'—')
+  set('status','Running · v'+runtime.version);tick()
+}
+function tick(){
+  if(!runtime.running)return
+  if(frame){
+    if(!frame.done&&$('mode').value!=='Manual'){frame.missed=true;run.misses++}
+    const end=board.step()
+    if(end){halt(end);return}
+  }
+  if(run.frames.length>=3000){halt('Tick limit');return}
+  if(runtime.ready){
+    runtime.boundary();plan=runtime.policy.goal
+    active=latest;active.activated=now()-active.at;active.version=runtime.version
+    display();set('active',ms(active.activated));set('status','Running · v'+runtime.version)
+  }
+  const at=now()
+  board.draw(ctx)
+  frame={at,deadline:at+period,id:++seq,version:runtime.version,draw:now()-at,...board.metrics()}
+  run.frames.push(frame);set('score',frame.score);set('ticks',run.frames.length)
+  set('stats',run.misses+' missed deadlines'+(frame.hits===undefined?'':' · '+frame.hits+' returns · '+frame.misses+' drops'))
+  if(busy&&frame.id-busy>=3){halt('Worker timed out');return}
+  if(!busy&&$('mode').value!=='Manual'){
+    busy=frame.id
+    const {width,height}=canvas,t=now(),pixels=ctx.getImageData(0,0,width,height).data
+    frame.capture=now()-t
+    const old=active&&active.diverged===undefined?active.prior:null
+    worker.postMessage({id:busy,pixels,width,height,plan,old},[pixels.buffer])
+  }
+  timer=setTimeout(tick,Math.max(0,frame.deadline-now()))
+}
+function receive({data}){
+  if(!runtime.running||data.id!==busy)return
+  busy=null
+  if(frame.id!==data.id)return
+  if(data.error||!data.key){halt(data.error||'No safe move');return}
+  frame.extract=data.extract;frame.rank=data.rank;frame.key=data.key
+  frame.done=runtime.accept(frame,data.key,now(),key=>{
+    if(key!=='Wait'&&run.mode==='Agent'){
+      canvas.dispatchEvent(new KeyboardEvent('keydown',{key}));frame.sent=true
+    }
+  })
+  if(!frame.done)return
+  const t=now()
+  frame.ms=t-frame.at
+  if(latest&&latest.at<=frame.at&&!latest.activated&&!latest.error)latest.continued++
+  if(active){
+    const elapsed=t-active.at
+    if(active.first===undefined){active.first=elapsed;if(active===latest)set('first',ms(elapsed))}
+    if(frame.sent)active.firstKey??=elapsed
+    if(data.before!==undefined&&data.before!==data.key){
+      active.diverged=elapsed;active.differentKeys=[data.before,data.key]
+    }
+  }
+  const a=run.frames.slice(-100).map(f=>f.ms).filter(Number.isFinite).sort((a,b)=>a-b)
+  set('fast',ms(a[Math.ceil(.95*a.length)-1]))
+}
+canvas.addEventListener('keydown',e=>{if(!e.isTrusted&&runtime.running&&scene.keys.includes(e.key))board.key(e.key)})
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape')halt('Stopped')
+  if(!runtime.running||!e.isTrusted||!scene.keys.includes(e.key)||e.key==='Wait')return
+  e.preventDefault();abort?.abort();runtime.stop();runtime.start(plan);worker.terminate();busy=null;latest=active=null
+  $('mode').value='Manual';run.manualAt??=run.frames.length;board.key(e.key);set('status','Manual takeover');set('badge','Local · Manual')
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt('Tab hidden')})
+$('stop').onclick=()=>halt('Stopped')
+document.querySelector('form').onsubmit=e=>{e.preventDefault();submit($('text').value);$('text').value=''}
+$('export').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(run)],{type:'application/json'}))
+  a.download='slipstream-'+run.seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+
+</script></html>

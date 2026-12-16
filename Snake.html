@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; connect-src 'self'">
+<title>Slipstream · Snake lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#162b30;font:16px system-ui,sans-serif}main{max-width:940px;margin:auto;padding:5vh 24px}header,.row,form{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #c6ccc5;padding-bottom:18px}b{letter-spacing:-.7px;font-size:22px}small,label,output{font:13px ui-monospace,monospace}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;margin:28px 0 20px}section{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:start}canvas{width:100%;display:block;border-radius:16px;background:#101e24;padding:10px}article{min-width:0}button,input,select{border:1px solid #b6c1b8;border-radius:9px;padding:12px;font:inherit;background:#fff;color:inherit}button{cursor:pointer;font-weight:600}button:hover{border-color:#162b30}button:disabled{opacity:.5;cursor:default}button.active,#start{background:#d9f77b;color:#102029;border-color:#aec55e}input{min-width:0;width:100%}select{width:100%}label{flex:1;display:grid;gap:7px}#choices,.numbers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.numbers{grid-template-columns:repeat(3,1fr);margin-top:16px}.numbers strong{font:24px ui-monospace,monospace;display:block;margin-top:5px}p{font-size:14px;line-height:1.55;color:#465c60}#status{min-height:44px;display:block;line-height:1.5;margin:12px 0}#stop{color:#982e20}#start,#stop{flex:1}#save{font-size:13px;padding:8px;background:transparent}#badge{background:#e1e8df;border-radius:20px;padding:7px 12px}h2{font-size:19px;margin:22px 0 0}footer{border-top:1px solid #c6ccc5;margin-top:22px;padding-top:15px}form button{background:#193137;color:white}@media(max-width:720px){section{grid-template-columns:1fr;gap:18px}main{padding:18px}canvas{max-width:390px;margin:auto}small{font-size:11px}}
+</style>
+<main><header><b>↗ Slipstream</b><small id="badge">Local · Idle</small></header>
+<h1>Snake control lab</h1>
+<section><div><canvas width="384" height="384" tabindex="0" aria-label="Snake game"></canvas>
+<div class="numbers"><small>Score<strong id="score">0</strong></small><small>Ticks<strong id="ticks">0</strong></small><small>p95 ms<strong id="latency">—</strong></small></div>
+</div><article>
+<div class="row"><label>Speed<select id="speed"><option>1</option><option>2</option><option selected>5</option><option>10</option><option>15</option></select></label><label>Seed<input type="number" id="seed" value="42" min="0" max="4294967295"></label><label>Mode<select id="mode"><option>Agent</option><option>Manual</option><option>Dry run</option></select></label></div>
+<h2>Objective</h2><div id="choices"></div>
+<form><input maxlength="160" id="instruction" aria-label="Instruction" placeholder="Try “chase your tail”"><button>Apply</button></form>
+<output aria-live="polite" id="status">Ready · Food</output>
+<div class="row"><button id="start">Start run</button><button id="stop" disabled>Stop · Esc</button></div>
+<p id="note"></p><small id="stats">0 missed deadlines · $0 cloud fees</small>
+</article></section>
+<footer class="row"><small>Board pixels only · No desktop access</small><button id="save">Export run ↓</button></footer></main>
+<script type="module">
+// Worker input is RGBA pixels, a validated objective and an opaque request id.
+// The visual calibration is specific to the 16 x 16 benchmark.
+const goals=['Food','Tail','Perimeter','Upper']
+const examples=[
+ 'play normally normal resume maximize score collect food eat apples',
+ 'chase follow tail own track end',
+ 'patrol outside edge edges perimeter outer border wall walls',
+ 'stay upper half top north above middle'
+]
+function words(s){return new Set(s.toLowerCase().match(/[a-z]+/g)??[])}
+const labels=examples.map(words)
+function classify(text){
+  const query=words(text.slice(0,160))
+  const scores=labels.map(label=>[...query].filter(w=>label.has(w)).length/Math.sqrt(query.size*label.size||1))
+  const best=Math.max(...scores)
+  if(!best||scores.filter(x=>x>0).length!==1||/\b(no|not|never|avoid|don't|instead)\b/i.test(text)) throw Error('Choose one supported objective')
+  return goals[scores.indexOf(best)]
+}
+const arrows=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft']
+const x=p=>p%16, y=p=>p>>4
+const distance=(p,q)=>Math.abs(x(p)-x(q))+Math.abs(y(p)-y(q))
+const edge=p=>Math.min(x(p),15-x(p),y(p),15-y(p))
+function neighbors(p){return [p-16,p+1,p+16,p-1].map(q=>q>=0&&q<256&&distance(p,q)===1?q:-1)}
+function observe(pixels){
+  if(pixels.length!==384*384*4) throw Error('Invalid crop')
+  const occupied=new Set()
+  let head,food,tail
+  for(let p=0;p<256;p++){
+    const i=4*((y(p)*24+12)*384+x(p)*24+12)
+    const [r,g,b]=[pixels[i],pixels[i+1],pixels[i+2]]
+    if(r>220&&g<160) food=p
+    if(g>160&&b<200){
+      occupied.add(p)
+      if(r>180) head=p
+      if(b>140) tail=p
+    }
+  }
+  if([head,food,tail].includes(undefined)) throw Error('Unrecognized board')
+  return {head,food,tail,occupied}
+}
+function decide({head,food,tail,occupied},goal){
+  if(!goals.includes(goal)) throw Error('Unknown policy')
+  const target=goal==='Tail'?tail:food
+  let key=null,best=Infinity
+  for(const [i,p] of neighbors(head).entries()){
+    if(p<0||occupied.has(p)) continue
+    // Search the currently visible free space. Avoid small pockets.
+    const queue=[p],seen=new Set(queue)
+    let steps=300
+    for(let j=0;j<queue.length;j++){
+      const q=queue[j]
+      if(q===target) steps=j
+      for(const n of neighbors(q)){
+        if(n<0||seen.has(n)||occupied.has(n)) continue
+        queue.push(n);seen.add(n)
+      }
+    }
+    let cost=distance(p,target)+steps/50+(queue.length<occupied.size?500:0)
+    if(goal==='Perimeter') cost+=50*edge(p)
+    if(goal==='Upper') cost+=50*Math.max(0,y(p)-7)
+    if(cost<best){best=cost;key=arrows[i]}
+  }
+  return key
+}
+
+function game(seed){
+  let state=seed>>>0
+  const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296)
+  const body=[136,135,134,133]
+  function spawn(){
+    const free=Array.from({length:256},(_,i)=>i).filter(i=>!body.includes(i))
+    return free[Math.floor(random()*free.length)]
+  }
+  let food=spawn(),dir=1,next=1
+  return {
+    key(key){
+      const d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(key)
+      if(d>=0&&(d+2)%4!==dir)next=d
+    },
+    step(){
+      dir=next
+      const p=body[0]+[-16,1,16,-1][dir]
+      if(p<0||p>=256||Math.abs(p%16-body[0]%16)>1||body.slice(0,-1).includes(p))return 'collision'
+      body.unshift(p)
+      if(p!==food)body.pop()
+      else if(body.length===256)return 'won'
+      else food=spawn()
+      return ''
+    },
+    metrics(){
+      const p=body[0],t=body.at(-1),x=p%16,y=p>>4
+      return {score:body.length-4,tailDistance:Math.abs(x-t%16)+Math.abs(y-(t>>4)),
+        perimeter:+(x===0||x===15||y===0||y===15),upper:+(y<8)}
+    },
+    draw(ctx){
+      ctx.fillStyle='#101e24';ctx.fillRect(0,0,384,384)
+      const tile=(p,color,r=5)=>{
+        ctx.fillStyle=color;ctx.beginPath()
+        ctx.roundRect(p%16*24+2,(p>>4)*24+2,20,20,r);ctx.fill()
+      }
+      for(let p=0;p<256;p++)tile(p,'#192a30',3)
+      tile(food,'#ff765b',10)
+      body.forEach((p,i)=>tile(p,i===0?'#dffc76':i===body.length-1?'#4bbda0':'#85df72'))
+      ctx.fillStyle='#102029'
+      for(const offset of [8,16])ctx.fillRect(body[0]%16*24+offset-1,(body[0]>>4)*24+8,3,4)
+    }
+  }
+}
+
+class Runtime{
+  constructor(options,keys,validate=null){this.validate=validate||((g)=>{if(!this.options.includes(g))throw Error("Invalid objective");return g});this.options=[...options];this.keys=[...keys];this.version=0;this.stop()}
+  stop(){this.running=false;this.request=(this.request||0)+1;this.pending=null;this.ready=null;this.version++}
+  start(goal){this.stop();this.running=true;this.activate(goal)}
+  activate(goal){
+    goal=this.validate(goal)
+    this.policy=Object.freeze({version:++this.version,goal})
+  }
+  async update(compile){
+    if(!this.running)return
+    const id=++this.request
+    this.pending=id;this.ready=null
+    try{
+      let goal=await compile()
+      if(this.pending!==id)return
+      goal=this.validate(goal)
+      this.ready=goal
+    }catch(e){if(this.pending===id){this.pending=null;throw e}}
+  }
+  boundary(){
+    if(this.running&&this.ready){this.activate(this.ready);this.ready=null;this.pending=null}
+  }
+  accept(ticket,key,now,emit){
+    if(!this.running||ticket.version!==this.version||ticket.used||!(ticket.at<=now&&now<ticket.deadline)||!this.keys.includes(key))return false
+    ticket.used=true;emit(key);return true
+  }
+}
+
+const workerCode="// Worker input is RGBA pixels, a validated objective and an opaque request id.\n// The visual calibration is specific to the 16 x 16 benchmark.\nconst goals=['Food','Tail','Perimeter','Upper']\nconst examples=[\n 'play normally normal resume maximize score collect food eat apples',\n 'chase follow tail own track end',\n 'patrol outside edge edges perimeter outer border wall walls',\n 'stay upper half top north above middle'\n]\nfunction words(s){return new Set(s.toLowerCase().match(/[a-z]+/g)??[])}\nconst labels=examples.map(words)\nfunction classify(text){\n  const query=words(text.slice(0,160))\n  const scores=labels.map(label=>[...query].filter(w=>label.has(w)).length/Math.sqrt(query.size*label.size||1))\n  const best=Math.max(...scores)\n  if(!best||scores.filter(x=>x>0).length!==1||/\\b(no|not|never|avoid|don't|instead)\\b/i.test(text)) throw Error('Choose one supported objective')\n  return goals[scores.indexOf(best)]\n}\nconst arrows=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft']\nconst x=p=>p%16, y=p=>p>>4\nconst distance=(p,q)=>Math.abs(x(p)-x(q))+Math.abs(y(p)-y(q))\nconst edge=p=>Math.min(x(p),15-x(p),y(p),15-y(p))\nfunction neighbors(p){return [p-16,p+1,p+16,p-1].map(q=>q>=0&&q<256&&distance(p,q)===1?q:-1)}\nfunction observe(pixels){\n  if(pixels.length!==384*384*4) throw Error('Invalid crop')\n  const occupied=new Set()\n  let head,food,tail\n  for(let p=0;p<256;p++){\n    const i=4*((y(p)*24+12)*384+x(p)*24+12)\n    const [r,g,b]=[pixels[i],pixels[i+1],pixels[i+2]]\n    if(r>220&&g<160) food=p\n    if(g>160&&b<200){\n      occupied.add(p)\n      if(r>180) head=p\n      if(b>140) tail=p\n    }\n  }\n  if([head,food,tail].includes(undefined)) throw Error('Unrecognized board')\n  return {head,food,tail,occupied}\n}\nfunction decide({head,food,tail,occupied},goal){\n  if(!goals.includes(goal)) throw Error('Unknown policy')\n  const target=goal==='Tail'?tail:food\n  let key=null,best=Infinity\n  for(const [i,p] of neighbors(head).entries()){\n    if(p<0||occupied.has(p)) continue\n    // Search the currently visible free space. Avoid small pockets.\n    const queue=[p],seen=new Set(queue)\n    let steps=300\n    for(let j=0;j<queue.length;j++){\n      const q=queue[j]\n      if(q===target) steps=j\n      for(const n of neighbors(q)){\n        if(n<0||seen.has(n)||occupied.has(n)) continue\n        queue.push(n);seen.add(n)\n      }\n    }\n    let cost=distance(p,target)+steps/50+(queue.length<occupied.size?500:0)\n    if(goal==='Perimeter') cost+=50*edge(p)\n    if(goal==='Upper') cost+=50*Math.max(0,y(p)-7)\n    if(cost<best){best=cost;key=arrows[i]}\n  }\n  return key\n}\n\nonmessage=({data:{id,pixels,goal}})=>{try{const t=performance.now(),board=observe(pixels),u=performance.now(),key=decide(board,goal);postMessage({id,key,extract:u-t,decide:performance.now()-u})}catch{postMessage({id,error:true})}}"
+const $=id=>document.getElementById(id), canvas=document.querySelector('canvas')
+const ctx=canvas.getContext('2d',{willReadFrequently:true}),runtime=new Runtime(goals,arrows)
+const clock=()=>performance.now(),mlx=location.protocol==='http:'&&location.pathname.startsWith('/session/')
+let board=game(42),goal='Food',timer,worker,run,frame,busy=0,seq=0,miss=0,period
+const blob=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}))
+board.draw(ctx)
+$('note').textContent=(mlx?'MLX instruction routing':'Offline word matching · 600 ms simulated compilation')+'. Arrow keys take over. Switching tabs stops play. Timing ends at canvas key dispatch.'
+function show(message=''){
+  for(const b of $('choices').children)b.classList.toggle('active',b.textContent===goal)
+  $('status').textContent=message||(runtime.running?'Active · '+goal+' · v'+runtime.version:'Ready · '+goal)
+}
+function stop(reason='Stopped'){
+  abort?.abort();clearTimeout(timer);worker?.terminate();worker=null;busy=0
+  runtime.stop();if(run&&!run.end){run.end=reason;run.duration=clock()-run.start}
+  for(const id of ['start','seed','mode','speed'])$(id).disabled=false
+  $('stop').disabled=true;$('badge').textContent='Local · Idle';show(reason+' · '+goal)
+}
+let abort
+function delay(signal){
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(resolve,600)
+    signal.addEventListener('abort',()=>{clearTimeout(timer);reject(Error('Canceled'))},{once:true})
+  })
+}
+async function request(text,explicit=false){
+  if(/\b(stop|pause|cancel|halt|revoke|quit|freeze)\b/i.test(text)){stop();return}
+  abort?.abort();abort=new AbortController()
+  const active=runtime.running
+  if(active&&$('mode').value==='Manual'){show('Manual control · stop to change mode');return}
+  const stamp=clock(),entry={at:stamp,ack:0}
+  if(active&&run.updates.length>=100){stop('Update limit');return}
+  if(active){show('Preparing update · '+goal+' continues');run.updates.push(entry)}
+  entry.ack=clock()-stamp
+  try{
+    const compile=async()=>{
+      if(!active||explicit){
+        if(active&&!mlx)await delay(abort.signal)
+        return explicit?text:classify(text)
+      }
+      if(mlx){
+        const res=await fetch(location.pathname,{method:'POST',body:text,signal:AbortSignal.any([abort.signal,AbortSignal.timeout(5000)])})
+        if(!res.ok)throw Error()
+        const data=await res.json();entry.inputTokens=data.inputTokens;return data.prediction
+      }
+      await delay(abort.signal);return classify(text)
+    }
+    if(active){await runtime.update(compile);entry.compile=clock()-stamp}
+    else{goal=await compile();show()}
+  }catch{show('Update declined · '+goal+' retained')}
+}
+for(const g of goals){
+  const b=document.createElement('button');b.textContent=g;b.onclick=()=>request(g,true);$('choices').append(b)
+}
+show()
+document.querySelector('form').onsubmit=e=>{e.preventDefault();request($('instruction').value);$('instruction').value=''}
+canvas.addEventListener('keydown',e=>{if(!e.isTrusted&&runtime.running&&arrows.includes(e.key))board.key(e.key)})
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape')stop()
+  if(!runtime.running||!e.isTrusted||!arrows.includes(e.key))return
+  e.preventDefault();abort?.abort();runtime.stop();runtime.start(goal);$('mode').value='Manual';worker?.terminate();busy=0;board.key(e.key)
+  run.manualAt=run.frames.length;show('Manual control')
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&runtime.running)stop('Tab hidden')})
+function tick(){
+  if(!runtime.running)return
+  if(frame){
+    if(!frame.done&&$('mode').value!=='Manual'){miss++;frame.missed=true}
+    const end=board.step()
+    if(end){stop(end);return}
+  }
+  if(run.frames.length>=3000){stop('Tick limit');return}
+  if(runtime.ready)run.updates.at(-1).activated=clock()-run.updates.at(-1).at
+  runtime.boundary();goal=runtime.policy.goal
+  if(!runtime.pending&&run.manualAt===undefined)show()
+  const at=clock()
+  board.draw(ctx)
+  frame={id:++seq,version:runtime.version,goal,at,deadline:at+period,draw:clock()-at,...board.metrics()}
+  run.frames.push(frame)
+  $('score').textContent=frame.score;$('ticks').textContent=run.frames.length
+  $('stats').textContent=miss+' missed deadlines · $0 cloud fees'
+  if(busy&&frame.id-busy>=3){stop('Worker timeout');return}
+  if(!busy&&$('mode').value!=='Manual'){
+    busy=frame.id
+    const t=clock(),pixels=ctx.getImageData(0,0,384,384).data
+    frame.capture=clock()-t
+    worker.postMessage({id:busy,pixels,goal},[pixels.buffer])
+  }
+  timer=setTimeout(tick,Math.max(0,frame.deadline-clock()))
+}
+$('start').onclick=()=>{
+  if(!$('seed').checkValidity())return
+  board=game(Number($('seed').value));period=1000/Number($('speed').value)
+  runtime.start(goal);frame=null;miss=0
+  run={start:clock(),seed:Number($('seed').value),hz:1000/period,mode:$('mode').value,frames:[],updates:[],mlx}
+  $('latency').textContent='—'
+  worker=new Worker(blob)
+  worker.onerror=()=>stop('Worker error')
+  worker.onmessage=({data})=>{
+    if(data.id!==busy)return
+    busy=0
+    if(data.error){stop('Invalid crop');return}
+    if(data.id!==frame.id)return
+    frame.extract=data.extract;frame.decision=data.decide;frame.key=data.key
+    if(data.key===null){frame.noMove=true;frame.done=clock()<frame.deadline;return}
+    frame.done=runtime.accept(frame,data.key,clock(),key=>{
+      if(run.mode==='Agent')canvas.dispatchEvent(new KeyboardEvent('keydown',{key}))
+    })
+    if(frame.done){
+      frame.ms=clock()-frame.at
+      const a=run.frames.slice(-100).map(f=>f.ms).filter(Number.isFinite).sort((a,b)=>a-b)
+      $('latency').textContent=a[Math.ceil(a.length*.95)-1].toFixed(1)
+    }
+  }
+  for(const id of ['start','seed','mode','speed'])$(id).disabled=true
+  $('stop').disabled=false;$('badge').textContent='Local · '+run.mode;tick()
+}
+$('stop').onclick=()=>stop()
+$('save').onclick=()=>{
+  if(!run)return
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(run)],{type:'application/json'}))
+  a.download='snake-'+run.seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+
+</script></html>

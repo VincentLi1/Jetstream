@@ -1,0 +1,581 @@
+{
+  "format": "grounded",
+  "correct": 16,
+  "rows": [
+    {
+      "task": "Snake",
+      "text": "Eat the food",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "seek",
+            "target": "food",
+            "weight": 1
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "seek",
+            "target": "food",
+            "weight": 1
+          }
+        ]
+      },
+      "ms": 116.30125006195158,
+      "inputTokens": 85,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 144.504333
+    },
+    {
+      "task": "Snake",
+      "text": "Don't go anywhere near the tail",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "avoid",
+            "target": "tail",
+            "weight": 1
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "avoid",
+            "target": "tail",
+            "weight": 1
+          }
+        ]
+      },
+      "ms": 101.27829201519489,
+      "inputTokens": 89,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 105.149
+    },
+    {
+      "task": "Snake",
+      "text": "Move closer to the tail",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "seek",
+            "target": "tail",
+            "weight": 1
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "seek",
+            "target": "tail",
+            "weight": 1
+          }
+        ]
+      },
+      "ms": 101.14899999462068,
+      "inputTokens": 87,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 103.90837499999998
+    },
+    {
+      "task": "Snake",
+      "text": "Travel around the outside",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "perimeter",
+            "weight": 40
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "perimeter",
+            "weight": 40
+          }
+        ]
+      },
+      "ms": 129.81591699644923,
+      "inputTokens": 99,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 132.728
+    },
+    {
+      "task": "Snake",
+      "text": "Keep to the west while collecting food",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "left",
+            "weight": 40
+          },
+          {
+            "op": "seek",
+            "target": "food",
+            "weight": 1
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "left",
+            "weight": 40
+          },
+          {
+            "op": "seek",
+            "target": "food",
+            "weight": 1
+          }
+        ]
+      },
+      "ms": 234.55004103016108,
+      "inputTokens": 184,
+      "programTokens": 0,
+      "passes": 2,
+      "elapsed": 236.94962499999997
+    },
+    {
+      "task": "Snake",
+      "text": "Stay clear of the body and occupy the bottom half",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "avoid",
+            "target": "body",
+            "weight": 1
+          },
+          {
+            "op": "stay",
+            "target": "lower",
+            "weight": 40
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "avoid",
+            "target": "body",
+            "weight": 1
+          },
+          {
+            "op": "stay",
+            "target": "lower",
+            "weight": 40
+          }
+        ]
+      },
+      "ms": 233.898708014749,
+      "inputTokens": 187,
+      "programTokens": 0,
+      "passes": 2,
+      "elapsed": 241.55537500000003
+    },
+    {
+      "task": "Prism rally",
+      "text": "Keep the paddle directly below the orb",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "align",
+            "target": "orb",
+            "weight": 1
+          }
+        ]
+      },
+      "correct": false,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "seek",
+            "target": "orb",
+            "weight": 1
+          }
+        ]
+      },
+      "ms": 104.99954200349748,
+      "inputTokens": 89,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 108.92408299999988
+    },
+    {
+      "task": "Prism rally",
+      "text": "Move to meet the orb at its future position",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "intercept",
+            "target": "orb",
+            "weight": 1
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "intercept",
+            "target": "orb",
+            "weight": 1
+          }
+        ]
+      },
+      "ms": 104.32849999051541,
+      "inputTokens": 91,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 107.93562500000007
+    },
+    {
+      "task": "Prism rally",
+      "text": "Slide all the way west",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "left",
+            "weight": 40
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "left",
+            "weight": 40
+          }
+        ]
+      },
+      "ms": 131.1707500135526,
+      "inputTokens": 100,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 134.5110420000001
+    },
+    {
+      "task": "Prism rally",
+      "text": "Return to midcourt",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "center",
+            "weight": 40
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "center",
+            "weight": 40
+          }
+        ]
+      },
+      "ms": 130.43866609223187,
+      "inputTokens": 99,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 134.4257500000001
+    },
+    {
+      "task": "Prism rally",
+      "text": "Hold position on the eastern side",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "right",
+            "weight": 40
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "right",
+            "weight": 40
+          }
+        ]
+      },
+      "ms": 134.32249997276813,
+      "inputTokens": 101,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 138.779583
+    },
+    {
+      "task": "Prism rally",
+      "text": "Back away from the orb",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "avoid",
+            "target": "orb",
+            "weight": 1
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "avoid",
+            "target": "orb",
+            "weight": 1
+          }
+        ]
+      },
+      "ms": 104.52487505972385,
+      "inputTokens": 87,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 107.83337500000016
+    },
+    {
+      "task": "Courier",
+      "text": "Go nearer to the parcel",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "seek",
+            "target": "parcel",
+            "weight": 1
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "seek",
+            "target": "parcel",
+            "weight": 1
+          }
+        ]
+      },
+      "ms": 101.6201670281589,
+      "inputTokens": 87,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 104.31091600000013
+    },
+    {
+      "task": "Courier",
+      "text": "Stay as far from the parcel as possible",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "avoid",
+            "target": "parcel",
+            "weight": 1
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "avoid",
+            "target": "parcel",
+            "weight": 1
+          }
+        ]
+      },
+      "ms": 103.69916702620685,
+      "inputTokens": 90,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 106.60791700000004
+    },
+    {
+      "task": "Courier",
+      "text": "Approach the dock and remain on the right",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "seek",
+            "target": "dock",
+            "weight": 1
+          },
+          {
+            "op": "stay",
+            "target": "right",
+            "weight": 40
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "seek",
+            "target": "dock",
+            "weight": 1
+          },
+          {
+            "op": "stay",
+            "target": "right",
+            "weight": 40
+          }
+        ]
+      },
+      "ms": 237.11954208556563,
+      "inputTokens": 185,
+      "programTokens": 0,
+      "passes": 2,
+      "elapsed": 248.65233300000023
+    },
+    {
+      "task": "Courier",
+      "text": "Stay in the southern part of the map",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "lower",
+            "weight": 40
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "lower",
+            "weight": 40
+          }
+        ]
+      },
+      "ms": 134.88616701215506,
+      "inputTokens": 103,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 137.4316249999997
+    },
+    {
+      "task": "Courier",
+      "text": "Head for the center of the floor",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "center",
+            "weight": 40
+          }
+        ]
+      },
+      "correct": true,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "center",
+            "weight": 40
+          }
+        ]
+      },
+      "ms": 129.99441695865244,
+      "inputTokens": 102,
+      "programTokens": 0,
+      "passes": 1,
+      "elapsed": 131.92183300000033
+    },
+    {
+      "task": "Courier",
+      "text": "Leave plenty of space between yourself and the dock",
+      "truth": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "avoid",
+            "target": "dock",
+            "weight": 1
+          }
+        ]
+      },
+      "correct": false,
+      "plan": {
+        "version": 1,
+        "rules": [
+          {
+            "op": "stay",
+            "target": "perimeter",
+            "weight": 40
+          },
+          {
+            "op": "seek",
+            "target": "dock",
+            "weight": 1
+          }
+        ]
+      },
+      "ms": 239.92512503173202,
+      "inputTokens": 185,
+      "programTokens": 0,
+      "passes": 2,
+      "elapsed": 243.75999999999976
+    }
+  ]
+}

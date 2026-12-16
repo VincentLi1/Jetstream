@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; connect-src 'self'">
+<title>Slipstream · Snake lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#162b30;font:16px system-ui,sans-serif}main{max-width:940px;margin:auto;padding:5vh 24px}header,.row,form{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #c6ccc5;padding-bottom:18px}b{letter-spacing:-.7px;font-size:22px}small,label,output{font:13px ui-monospace,monospace}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;margin:28px 0 20px}section{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:start}canvas{width:100%;display:block;border-radius:16px;background:#101e24;padding:10px}article{min-width:0}button,input,select{border:1px solid #b6c1b8;border-radius:9px;padding:12px;font:inherit;background:#fff;color:inherit}button{cursor:pointer;font-weight:600}button:hover{border-color:#162b30}button:disabled{opacity:.5;cursor:default}button.active,#start{background:#d9f77b;color:#102029;border-color:#aec55e}input{min-width:0;width:100%}select{width:100%}label{flex:1;display:grid;gap:7px}#choices,.numbers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.numbers{grid-template-columns:repeat(3,1fr);margin-top:16px}.numbers strong{font:24px ui-monospace,monospace;display:block;margin-top:5px}p{font-size:14px;line-height:1.55;color:#465c60}#status{min-height:44px;display:block;line-height:1.5;margin:12px 0}#stop{color:#982e20}#start,#stop{flex:1}#save{font-size:13px;padding:8px;background:transparent}#badge{background:#e1e8df;border-radius:20px;padding:7px 12px}h2{font-size:19px;margin:22px 0 0}footer{border-top:1px solid #c6ccc5;margin-top:22px;padding-top:15px}form button{background:#193137;color:white}@media(max-width:720px){section{grid-template-columns:1fr;gap:18px}main{padding:18px}canvas{max-width:390px;margin:auto}small{font-size:11px}}
+</style>
+<main><header><b>↗ Slipstream</b><small id="badge">Local · Idle</small></header>
+<h1>Snake control lab</h1>
+<section><div><canvas width="384" height="384" tabindex="0" aria-label="Snake game"></canvas>
+<div class="numbers"><small>Score<strong id="score">0</strong></small><small>Ticks<strong id="ticks">0</strong></small><small>p95 ms<strong id="latency">—</strong></small></div>
+</div><article>
+<div class="row"><label>Speed<select id="speed"><option>1</option><option>2</option><option selected>5</option><option>10</option><option>15</option></select></label><label>Seed<input type="number" id="seed" value="42" min="0" max="4294967295"></label><label>Mode<select id="mode"><option>Agent</option><option>Manual</option><option>Dry run</option></select></label></div>
+<h2>Objective</h2><div id="choices"></div>
+<form><input maxlength="160" id="instruction" aria-label="Instruction" placeholder="Try “chase your tail”"><button>Apply</button></form>
+<output aria-live="polite" id="status">Ready · Food</output>
+<div class="row"><button id="start">Start run</button><button id="stop" disabled>Stop · Esc</button></div>
+<p id="note"></p><small id="stats">0 missed deadlines · $0 cloud fees</small>
+</article></section>
+<footer class="row"><small>Board pixels only · No desktop access</small><button id="save">Export run ↓</button></footer></main>
+<script type="module">
+/* bundle */
+</script></html>

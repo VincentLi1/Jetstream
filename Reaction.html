@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Slipstream · Try the reaction test</title>
+<style>
+body{max-width:780px;margin:5vh auto;padding:0 18px;font:16px system-ui;background:#f5f5ee;color:#142930}h1{letter-spacing:-1.6px}button,select,input{border:1px solid #95a7a6;padding:10px;border-radius:8px;font:inherit;background:white}button{background:#d9f77b;cursor:pointer}#field{height:42vh;position:relative;background:#102029;color:white;display:grid;place-items:center;border-radius:16px;margin:20px 0;font:700 clamp(46px,12vw,110px) ui-monospace,monospace}#dot{width:66px;height:66px;border-radius:50%;position:absolute;background:#f16a55;border:0;transform:translate(-50%,-50%)}p{line-height:1.55}pre{white-space:pre-wrap;overflow-wrap:anywhere}input{max-width:90%;width:480px}header{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<b>↗ Slipstream / Compare your reaction time</b><h1>Click when it turns green</h1>
+<header><select hidden id="task" aria-label="Task"><option>Reaction</option><option>Perception</option></select><select hidden id="hz" aria-label="Frequency"><option selected>1</option><option>2</option><option>5</option><option>10</option><option>15</option></select><label hidden><input style="width:auto" type="checkbox" id="move"> Random positions</label><button id="start">Start</button><button id="stop">Stop</button></header>
+<p id="hint"></p><div id="field"><span id="symbol">—</span><button id="dot" aria-label="Target" hidden></button></div>
+<form hidden><input id="answer" maxlength="400" placeholder="Enter numbers in order, separated by spaces"><button>Score</button></form>
+<p>Rest your pointer over the center of the circle. Click once each time it turns green. You have one second per target.</p><p id="comparison">Slipstream’s learned color classifier averaged 24.8 ms across 20 fixed targets. It used browser screenshots and automated clicks, bypassing physical display and mouse delays.</p><pre id="result"></pre><button id="export" disabled>Export JSON</button>
+<script type="module">
+const $=id=>document.getElementById(id),form=document.querySelector('form'),dot=$('dot')
+let run,live=false,handle,green=false,due=0,period
+const now=()=>performance.now()
+function help(){
+ $('hint').textContent=$('task').value==='Reaction'?'Click only when the circle turns green. Ten trials with randomized waits. Keep this tab visible throughout.':'Read 20 distinct numbers. Report them in order after the last number disappears.'
+}
+$('task').onchange=help;help()
+function finish(status){
+ cancelAnimationFrame(handle);live=false;green=false;dot.hidden=true;$('symbol').textContent='—'
+ for(const id of ['task','hz','move','start'])$(id).disabled=false
+ $('export').disabled=false;run.status=status
+ if(status==='report'){form.hidden=false;$('answer').focus();return}
+ $('result').textContent=JSON.stringify(run.summary||status,null,2)
+}
+const seed=new URLSearchParams(location.search).get('seed')
+let state
+function rand(){
+ if(seed===null)return Math.random()
+ state=(Math.imul(state,1664525)+1013904223)>>>0
+ return state/4294967296
+}
+function reset(t){
+ green=false;dot.style.background='#f16a55'
+ const pos=()=>$('move').checked?15+70*rand():50
+ dot.style.left=pos()+'%';dot.style.top=pos()+'%'
+ due=t+350+rand()*850
+}
+function advance(){
+ const t=now()
+ if(t>=due){
+  if(run.task==='Perception'){
+   if(run.events.length===20){run.elapsed=t-run.start;finish('report');return}
+   let value
+   do{value=String(100+Math.floor(Math.random()*900))}while(run.events.some(e=>e.value===value))
+   $('symbol').textContent=value;run.events.push({value,t});due=t+period
+  }else if(!green){
+   green=true;dot.style.background='#6cf05e'
+   run.events.push({t,left:dot.style.left,top:dot.style.top});due=t+period
+  }else{
+   if(run.events.length===10){
+    const a=run.events.map(e=>e.ms).filter(Number.isFinite).sort((a,b)=>a-b)
+    run.summary={hits:a.length,misses:10-a.length,falseClicks:run.falseClicks,ms:Object.fromEntries([50,90,95,99].map(p=>[p,a[Math.ceil(a.length*p/100)-1]??null]))}
+    if(a.length)$('comparison').textContent='Your mean was '+(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1)+' ms on '+a.length+'/10 hits with '+run.falseClicks+' false clicks. Slipstream averaged 24.8 ms, with no physical mouse or display delay.';finish('complete');return
+   }
+   reset(t)
+  }
+ }
+ handle=requestAnimationFrame(advance)
+}
+$('field').onclick=e=>{
+ if(!live||run.task!=='Reaction')return
+ const last=run.events.at(-1),t=now()
+ if(green&&e.target===dot&&last.ms===undefined&&t<due)last.ms=t-last.t
+ else run.falseClicks++
+}
+$('start').onclick=()=>{
+ form.hidden=true;$('answer').value='';$('result').textContent='';$('export').disabled=true
+ for(const id of ['task','hz','move','start'])$(id).disabled=true
+ state=Number(seed)>>>0;run={seed,task:$('task').value,hz:+$('hz').value,start:now(),events:[],falseClicks:0}
+ period=1000/run.hz;live=true;due=0;$('symbol').textContent=''
+ if(run.task==='Reaction'){dot.hidden=false;reset(now())}
+ handle=requestAnimationFrame(advance)
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ const words=$('answer').value.match(/\d+/g)||[],truth=run.events.map(e=>e.value)
+ const hits=new Set(words.filter(w=>truth.includes(w))).size
+ const dp=Array(words.length+1).fill(0)
+ for(const target of truth){
+  let prev=0
+  words.forEach((w,i)=>{const old=dp[i+1];dp[i+1]=w===target?prev+1:Math.max(dp[i],old);prev=old})
+ }
+ run.report=words;run.summary={hits,missed:20-hits,wrongOrRepeated:words.length-hits,orderedHits:dp.at(-1),orderedFraction:hits?dp.at(-1)/hits:null,actualHz:20000/run.elapsed,effectiveHz:hits*1000/run.elapsed}
+ form.hidden=true;finish('complete')
+}
+$('stop').onclick=()=>{if(live)finish('aborted')}
+document.addEventListener('visibilitychange',()=>{if(live&&document.hidden)finish('hidden')})
+$('export').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(run)],{type:'application/json'}));a.download='probe.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+</script></html>

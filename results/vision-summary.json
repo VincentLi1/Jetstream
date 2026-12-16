@@ -1,0 +1,612 @@
+{
+  "reaction": {
+    "reaction-0.5B.json": {
+      "fixed": {
+        "attempts": 20,
+        "hits": 0,
+        "earlyOrExtra": 2,
+        "timing": null,
+        "decisions": 40,
+        "clickResponses": 40,
+        "inference": {
+          "n": 40,
+          "mean": 35.95665102475323,
+          "median": 33.12995802843943,
+          "p90": 43.560832971706986,
+          "p95": 47.62466601096094,
+          "p99": 76.09116705134511
+        },
+        "inputTokens": 2560
+      },
+      "random": {
+        "attempts": 20,
+        "hits": 0,
+        "earlyOrExtra": 2,
+        "timing": null,
+        "decisions": 40,
+        "clickResponses": 40,
+        "inference": {
+          "n": 40,
+          "mean": 34.16424481838476,
+          "median": 33.220082987099886,
+          "p90": 37.15866699349135,
+          "p95": 40.095207979902625,
+          "p99": 44.53008295968175
+        },
+        "inputTokens": 2560
+      },
+      "all": {
+        "attempts": 40,
+        "hits": 0,
+        "earlyOrExtra": 4,
+        "timing": null,
+        "decisions": 80,
+        "clickResponses": 80,
+        "inference": {
+          "n": 80,
+          "mean": 35.06044792156899,
+          "median": 33.220082987099886,
+          "p90": 39.53025001101196,
+          "p95": 44.53008295968175,
+          "p99": 76.09116705134511
+        },
+        "inputTokens": 5120
+      }
+    },
+    "reaction-1.5B.json": {
+      "fixed": {
+        "attempts": 20,
+        "hits": 0,
+        "earlyOrExtra": 2,
+        "timing": null,
+        "decisions": 40,
+        "clickResponses": 40,
+        "inference": {
+          "n": 40,
+          "mean": 78.26163747522514,
+          "median": 77.52435398288071,
+          "p90": 80.41062497068197,
+          "p95": 80.96724993083626,
+          "p99": 133.64616699982435
+        },
+        "inputTokens": 2560
+      },
+      "random": {
+        "attempts": 20,
+        "hits": 0,
+        "earlyOrExtra": 2,
+        "timing": null,
+        "decisions": 40,
+        "clickResponses": 40,
+        "inference": {
+          "n": 40,
+          "mean": 77.9973906755913,
+          "median": 78.32785445498303,
+          "p90": 81.5183330560103,
+          "p95": 84.48883390519768,
+          "p99": 89.4244589144364
+        },
+        "inputTokens": 2560
+      },
+      "all": {
+        "attempts": 40,
+        "hits": 0,
+        "earlyOrExtra": 4,
+        "timing": null,
+        "decisions": 80,
+        "clickResponses": 80,
+        "inference": {
+          "n": 80,
+          "mean": 78.12951407540822,
+          "median": 78.02679197629914,
+          "p90": 80.96612500958145,
+          "p95": 82.10349990986288,
+          "p99": 133.64616699982435
+        },
+        "inputTokens": 5120
+      }
+    },
+    "reaction-learned.json": {
+      "fixed": {
+        "attempts": 20,
+        "hits": 20,
+        "earlyOrExtra": 0,
+        "timing": {
+          "n": 20,
+          "mean": 24.764999997615813,
+          "median": 27.950000047683716,
+          "p90": 28.59999990463257,
+          "p95": 30,
+          "p99": 45.699999928474426
+        },
+        "decisions": 0,
+        "clickResponses": 0,
+        "inference": null,
+        "inputTokens": 0
+      },
+      "random": {
+        "attempts": 20,
+        "hits": 20,
+        "earlyOrExtra": 0,
+        "timing": {
+          "n": 20,
+          "mean": 17.155000001192093,
+          "median": 12.549999952316284,
+          "p90": 28.799999952316284,
+          "p95": 29.100000023841858,
+          "p99": 30.899999976158142
+        },
+        "decisions": 0,
+        "clickResponses": 0,
+        "inference": null,
+        "inputTokens": 0
+      },
+      "all": {
+        "attempts": 40,
+        "hits": 40,
+        "earlyOrExtra": 0,
+        "timing": {
+          "n": 40,
+          "mean": 20.959999999403955,
+          "median": 26.899999976158142,
+          "p90": 28.799999952316284,
+          "p95": 30,
+          "p99": 45.699999928474426
+        },
+        "decisions": 0,
+        "clickResponses": 0,
+        "inference": null,
+        "inputTokens": 0
+      }
+    },
+    "reaction-named-0.5B.json": {
+      "fixed": {
+        "attempts": 20,
+        "hits": 0,
+        "earlyOrExtra": 2,
+        "timing": null,
+        "decisions": 40,
+        "clickResponses": 40,
+        "inference": {
+          "n": 40,
+          "mean": 34.7935187688563,
+          "median": 33.426020469050854,
+          "p90": 40.20950000267476,
+          "p95": 41.453834041021764,
+          "p99": 56.819166988134384
+        },
+        "inputTokens": 2040
+      },
+      "random": {
+        "attempts": 20,
+        "hits": 0,
+        "earlyOrExtra": 2,
+        "timing": null,
+        "decisions": 40,
+        "clickResponses": 40,
+        "inference": {
+          "n": 40,
+          "mean": 36.11905109428335,
+          "median": 35.68958304822445,
+          "p90": 43.23670803569257,
+          "p95": 45.25337496306747,
+          "p99": 48.67712501436472
+        },
+        "inputTokens": 2040
+      },
+      "all": {
+        "attempts": 40,
+        "hits": 0,
+        "earlyOrExtra": 4,
+        "timing": null,
+        "decisions": 80,
+        "clickResponses": 80,
+        "inference": {
+          "n": 80,
+          "mean": 35.456284931569826,
+          "median": 34.83458299888298,
+          "p90": 41.453834041021764,
+          "p95": 44.72608398646116,
+          "p99": 56.819166988134384
+        },
+        "inputTokens": 4080
+      }
+    },
+    "reaction-named-1.5B.json": {
+      "fixed": {
+        "attempts": 20,
+        "hits": 0,
+        "earlyOrExtra": 2,
+        "timing": null,
+        "decisions": 40,
+        "clickResponses": 40,
+        "inference": {
+          "n": 40,
+          "mean": 80.96288437373005,
+          "median": 80.0419170409441,
+          "p90": 83.7883340427652,
+          "p95": 85.06408391986042,
+          "p99": 108.19020902272314
+        },
+        "inputTokens": 2040
+      },
+      "random": {
+        "attempts": 20,
+        "hits": 0,
+        "earlyOrExtra": 2,
+        "timing": null,
+        "decisions": 40,
+        "clickResponses": 40,
+        "inference": {
+          "n": 40,
+          "mean": 79.87247508426663,
+          "median": 78.63631198415533,
+          "p90": 83.43004202470183,
+          "p95": 84.64300003834069,
+          "p99": 89.65458394959569
+        },
+        "inputTokens": 2040
+      },
+      "all": {
+        "attempts": 40,
+        "hits": 0,
+        "earlyOrExtra": 4,
+        "timing": null,
+        "decisions": 80,
+        "clickResponses": 80,
+        "inference": {
+          "n": 80,
+          "mean": 80.41767972899834,
+          "median": 79.56300006480888,
+          "p90": 83.7883340427652,
+          "p95": 85.06408391986042,
+          "p99": 108.19020902272314
+        },
+        "inputTokens": 4080
+      }
+    },
+    "reaction-reflex.json": {
+      "fixed": {
+        "attempts": 20,
+        "hits": 20,
+        "earlyOrExtra": 0,
+        "timing": {
+          "n": 20,
+          "mean": 19.549999994039535,
+          "median": 13.700000047683716,
+          "p90": 29.799999952316284,
+          "p95": 30.399999976158142,
+          "p99": 31.800000071525574
+        },
+        "decisions": 0,
+        "clickResponses": 0,
+        "inference": null,
+        "inputTokens": 0
+      },
+      "random": {
+        "attempts": 20,
+        "hits": 20,
+        "earlyOrExtra": 0,
+        "timing": {
+          "n": 20,
+          "mean": 20.80000001192093,
+          "median": 27.899999976158142,
+          "p90": 28.5,
+          "p95": 28.800000071525574,
+          "p99": 29
+        },
+        "decisions": 0,
+        "clickResponses": 0,
+        "inference": null,
+        "inputTokens": 0
+      },
+      "all": {
+        "attempts": 40,
+        "hits": 40,
+        "earlyOrExtra": 0,
+        "timing": {
+          "n": 40,
+          "mean": 20.175000002980234,
+          "median": 20.100000023841858,
+          "p90": 29,
+          "p95": 29.799999952316284,
+          "p99": 31.800000071525574
+        },
+        "decisions": 0,
+        "clickResponses": 0,
+        "inference": null,
+        "inputTokens": 0
+      }
+    }
+  },
+  "rounds": {
+    "rounds-trace": {
+      "events": [
+        {
+          "t": 0.875,
+          "a": "rock",
+          "b": "scissors",
+          "winner": 0,
+          "award": 1,
+          "scores": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 3.875,
+          "a": "paper",
+          "b": "rock",
+          "winner": 0,
+          "award": 1,
+          "scores": [
+            2,
+            0
+          ]
+        },
+        {
+          "t": 6.875,
+          "a": "scissors",
+          "b": "scissors",
+          "winner": null,
+          "award": 0,
+          "scores": [
+            2,
+            0
+          ]
+        },
+        {
+          "t": 9.875,
+          "a": "rock",
+          "b": "paper",
+          "winner": 1,
+          "award": 1,
+          "scores": [
+            2,
+            1
+          ]
+        },
+        {
+          "t": 12.875,
+          "a": "scissors",
+          "b": "paper",
+          "winner": 0,
+          "award": 2,
+          "scores": [
+            4,
+            1
+          ]
+        },
+        {
+          "t": 15.875,
+          "a": "paper",
+          "b": "scissors",
+          "winner": 1,
+          "award": 2,
+          "scores": [
+            4,
+            3
+          ]
+        },
+        {
+          "t": 18.875,
+          "a": "rock",
+          "b": "rock",
+          "winner": null,
+          "award": 0,
+          "scores": [
+            4,
+            3
+          ]
+        },
+        {
+          "t": 21.875,
+          "a": "scissors",
+          "b": "rock",
+          "winner": 1,
+          "award": 1,
+          "scores": [
+            4,
+            4
+          ]
+        },
+        {
+          "t": 24.875,
+          "a": "paper",
+          "b": "paper",
+          "winner": null,
+          "award": 0,
+          "scores": [
+            4,
+            4
+          ]
+        }
+      ],
+      "scores": [
+        4,
+        4
+      ],
+      "correct": 9,
+      "missed": 0,
+      "duplicates": 0,
+      "processing": {
+        "n": 216,
+        "mean": 1.26186442341552,
+        "median": 1.355396001599729,
+        "p90": 1.6472908901050687,
+        "p95": 1.7476660432294011,
+        "p99": 1.9504170631989837
+      }
+    },
+    "paired-pose": {
+      "events": [
+        {
+          "t": 3.875,
+          "a": "paper",
+          "b": "rock",
+          "winner": 0,
+          "award": 1,
+          "scores": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 6.875,
+          "a": "scissors",
+          "b": "paper",
+          "winner": 0,
+          "award": 1,
+          "scores": [
+            2,
+            0
+          ]
+        },
+        {
+          "t": 12.875,
+          "a": "paper",
+          "b": "paper",
+          "winner": null,
+          "award": 0,
+          "scores": [
+            2,
+            0
+          ]
+        },
+        {
+          "t": 15.875,
+          "a": "paper",
+          "b": "paper",
+          "winner": null,
+          "award": 0,
+          "scores": [
+            2,
+            0
+          ]
+        },
+        {
+          "t": 24.875,
+          "a": "paper",
+          "b": "paper",
+          "winner": null,
+          "award": 0,
+          "scores": [
+            2,
+            0
+          ]
+        }
+      ],
+      "scores": [
+        2,
+        0
+      ],
+      "correct": 2,
+      "missed": 4,
+      "duplicates": 0,
+      "processing": {
+        "n": 216,
+        "mean": 29.501982834685972,
+        "median": 27.3793957894668,
+        "p90": 35.31191672664136,
+        "p95": 36.501166759990156,
+        "p99": 39.21658336184919
+      }
+    },
+    "paired-split": {
+      "events": [
+        {
+          "t": 0.875,
+          "a": "rock",
+          "b": "scissors",
+          "winner": 0,
+          "award": 1,
+          "scores": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 3.875,
+          "a": "paper",
+          "b": "rock",
+          "winner": 0,
+          "award": 1,
+          "scores": [
+            2,
+            0
+          ]
+        },
+        {
+          "t": 6.875,
+          "a": "scissors",
+          "b": "scissors",
+          "winner": null,
+          "award": 0,
+          "scores": [
+            2,
+            0
+          ]
+        },
+        {
+          "t": 12.875,
+          "a": "scissors",
+          "b": "paper",
+          "winner": 0,
+          "award": 2,
+          "scores": [
+            4,
+            0
+          ]
+        },
+        {
+          "t": 15.875,
+          "a": "paper",
+          "b": "scissors",
+          "winner": 1,
+          "award": 2,
+          "scores": [
+            4,
+            2
+          ]
+        },
+        {
+          "t": 21.875,
+          "a": "scissors",
+          "b": "rock",
+          "winner": 1,
+          "award": 1,
+          "scores": [
+            4,
+            3
+          ]
+        },
+        {
+          "t": 24.875,
+          "a": "paper",
+          "b": "paper",
+          "winner": null,
+          "award": 0,
+          "scores": [
+            4,
+            3
+          ]
+        }
+      ],
+      "scores": [
+        4,
+        3
+      ],
+      "correct": 7,
+      "missed": 2,
+      "duplicates": 0,
+      "processing": {
+        "n": 216,
+        "mean": 38.14800135000109,
+        "median": 40.05766665795818,
+        "p90": 43.95295830909163,
+        "p95": 45.16550002153963,
+        "p99": 48.75458334572613
+      }
+    }
+  }
+}

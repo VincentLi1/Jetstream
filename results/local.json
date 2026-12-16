@@ -1,0 +1,300 @@
+{
+  "node": "v24.10.0",
+  "rows": [
+    {
+      "text": "Maximize my score",
+      "truth": "Food",
+      "prediction": "Food",
+      "ms": 0.17508300000000077
+    },
+    {
+      "text": "Now chase your own tail",
+      "truth": "Tail",
+      "prediction": "Tail",
+      "ms": 0.06562500000000071
+    },
+    {
+      "text": "Patrol the outer perimeter",
+      "truth": "Perimeter",
+      "prediction": "Perimeter",
+      "ms": 0.014249999999996987
+    },
+    {
+      "text": "Stay in the upper half",
+      "truth": "Upper",
+      "prediction": "Upper",
+      "ms": 0.006999999999997897
+    },
+    {
+      "text": "Resume normal play",
+      "truth": "Food",
+      "prediction": "Food",
+      "ms": 0.010916999999999177
+    },
+    {
+      "text": "Stick near the walls",
+      "truth": "Perimeter",
+      "prediction": "Perimeter",
+      "ms": 0.004666999999997756
+    },
+    {
+      "text": "Follow the end of the snake",
+      "truth": "Tail",
+      "prediction": "Tail",
+      "ms": 0.003750000000000142
+    },
+    {
+      "text": "Keep above the middle",
+      "truth": "Upper",
+      "prediction": "Upper",
+      "ms": 0.0032500000000013074
+    },
+    {
+      "text": "Grab the red snacks",
+      "truth": "Food",
+      "prediction": null,
+      "ms": 0.05608299999999744
+    },
+    {
+      "text": "Circle along the rim",
+      "truth": "Perimeter",
+      "prediction": null,
+      "ms": 0.008458000000000965
+    },
+    {
+      "text": "Pursue your last segment",
+      "truth": "Tail",
+      "prediction": null,
+      "ms": 0.005917000000000172
+    },
+    {
+      "text": "Remain in the northern region",
+      "truth": "Upper",
+      "prediction": null,
+      "ms": 0.0045000000000001705
+    }
+  ],
+  "runs": [
+    {
+      "seed": 1,
+      "goal": "Food",
+      "ticks": 200,
+      "end": "limit",
+      "score": 18,
+      "upper": 0.55,
+      "perimeter": 0.16,
+      "tailDistance": 7.74,
+      "p95": 0.2875829999999979
+    },
+    {
+      "seed": 2,
+      "goal": "Food",
+      "ticks": 200,
+      "end": "limit",
+      "score": 19,
+      "upper": 0.595,
+      "perimeter": 0.125,
+      "tailDistance": 8.455,
+      "p95": 0.12600000000000477
+    },
+    {
+      "seed": 3,
+      "goal": "Food",
+      "ticks": 200,
+      "end": "limit",
+      "score": 15,
+      "upper": 0.47,
+      "perimeter": 0.23,
+      "tailDistance": 8.025,
+      "p95": 0.1229579999999828
+    },
+    {
+      "seed": 42,
+      "goal": "Food",
+      "ticks": 200,
+      "end": "limit",
+      "score": 18,
+      "upper": 0.615,
+      "perimeter": 0.17,
+      "tailDistance": 9.055,
+      "p95": 0.14008400000000165
+    },
+    {
+      "seed": 99,
+      "goal": "Food",
+      "ticks": 200,
+      "end": "limit",
+      "score": 18,
+      "upper": 0.43,
+      "perimeter": 0.05,
+      "tailDistance": 7.435,
+      "p95": 0.14841699999999491
+    },
+    {
+      "seed": 1,
+      "goal": "Tail",
+      "ticks": 200,
+      "end": "limit",
+      "score": 0,
+      "upper": 0.615,
+      "perimeter": 0.33,
+      "tailDistance": 2.06,
+      "p95": 0.12154200000009041
+    },
+    {
+      "seed": 2,
+      "goal": "Tail",
+      "ticks": 200,
+      "end": "limit",
+      "score": 0,
+      "upper": 0.615,
+      "perimeter": 0.33,
+      "tailDistance": 2.06,
+      "p95": 0.11004200000002129
+    },
+    {
+      "seed": 3,
+      "goal": "Tail",
+      "ticks": 200,
+      "end": "limit",
+      "score": 0,
+      "upper": 0.615,
+      "perimeter": 0.33,
+      "tailDistance": 2.06,
+      "p95": 0.10895900000002712
+    },
+    {
+      "seed": 42,
+      "goal": "Tail",
+      "ticks": 200,
+      "end": "limit",
+      "score": 1,
+      "upper": 0.995,
+      "perimeter": 0.33,
+      "tailDistance": 2.07,
+      "p95": 0.12012500000003001
+    },
+    {
+      "seed": 99,
+      "goal": "Tail",
+      "ticks": 200,
+      "end": "limit",
+      "score": 0,
+      "upper": 0.615,
+      "perimeter": 0.33,
+      "tailDistance": 2.06,
+      "p95": 0.11062500000002728
+    },
+    {
+      "seed": 1,
+      "goal": "Perimeter",
+      "ticks": 200,
+      "end": "limit",
+      "score": 0,
+      "upper": 0.51,
+      "perimeter": 0.965,
+      "tailDistance": 3,
+      "p95": 0.1717079999998532
+    },
+    {
+      "seed": 2,
+      "goal": "Perimeter",
+      "ticks": 200,
+      "end": "limit",
+      "score": 0,
+      "upper": 0.51,
+      "perimeter": 0.965,
+      "tailDistance": 3,
+      "p95": 0.10966699999994489
+    },
+    {
+      "seed": 3,
+      "goal": "Perimeter",
+      "ticks": 200,
+      "end": "limit",
+      "score": 0,
+      "upper": 0.51,
+      "perimeter": 0.965,
+      "tailDistance": 3,
+      "p95": 0.09420900000009169
+    },
+    {
+      "seed": 42,
+      "goal": "Perimeter",
+      "ticks": 200,
+      "end": "limit",
+      "score": 1,
+      "upper": 0.51,
+      "perimeter": 0.965,
+      "tailDistance": 3.94,
+      "p95": 0.09875000000010914
+    },
+    {
+      "seed": 99,
+      "goal": "Perimeter",
+      "ticks": 200,
+      "end": "limit",
+      "score": 0,
+      "upper": 0.51,
+      "perimeter": 0.965,
+      "tailDistance": 3,
+      "p95": 0.0935420000000704
+    },
+    {
+      "seed": 1,
+      "goal": "Upper",
+      "ticks": 200,
+      "end": "limit",
+      "score": 2,
+      "upper": 0.995,
+      "perimeter": 0.08,
+      "tailDistance": 4.08,
+      "p95": 0.182166000000052
+    },
+    {
+      "seed": 2,
+      "goal": "Upper",
+      "ticks": 200,
+      "end": "limit",
+      "score": 3,
+      "upper": 0.875,
+      "perimeter": 0.27,
+      "tailDistance": 2.9,
+      "p95": 0.11370799999986048
+    },
+    {
+      "seed": 3,
+      "goal": "Upper",
+      "ticks": 200,
+      "end": "limit",
+      "score": 2,
+      "upper": 0.98,
+      "perimeter": 0.325,
+      "tailDistance": 2.815,
+      "p95": 0.10254200000008495
+    },
+    {
+      "seed": 42,
+      "goal": "Upper",
+      "ticks": 200,
+      "end": "limit",
+      "score": 2,
+      "upper": 0.995,
+      "perimeter": 0.075,
+      "tailDistance": 4.215,
+      "p95": 0.13829199999963748
+    },
+    {
+      "seed": 99,
+      "goal": "Upper",
+      "ticks": 200,
+      "end": "limit",
+      "score": 2,
+      "upper": 0.995,
+      "perimeter": 0.24,
+      "tailDistance": 2.785,
+      "p95": 0.1251670000001468
+    }
+  ],
+  "peakKiB": 64320
+}

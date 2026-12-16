@@ -1,0 +1,16 @@
+{
+  "name": "slipstream-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test tests.js",
+    "bench": "node guard.js bench",
+    "check-memory": "node guard.js check",
+    "replay": "node guard.js replay",
+    "browser": "node lab-browser.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

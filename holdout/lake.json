@@ -1,0 +1,6 @@
+{
+  "colors": {"walker":"#d0d2d8","ice":"#c6e0f2","hole":"#5c8abe","flag":"#ca665c"},
+  "actor":"walker","defaultTarget":"flag","walls":["hole"],
+  "keys":["ArrowUp","ArrowRight","ArrowDown","ArrowLeft","Wait"],
+  "cols":4,"rows":4
+}

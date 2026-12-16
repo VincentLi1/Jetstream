@@ -1,0 +1,105 @@
+{
+  "chrome": "159.0.8154.59",
+  "runs": [
+    {
+      "hz": 1,
+      "ticks": 15,
+      "score": 0,
+      "end": "Stopped",
+      "missed": 0,
+      "dispatches": 15,
+      "p50": 2.899999976158142,
+      "p95": 6.700000047683716,
+      "change": {
+        "at": 3452.8000000715256,
+        "ack": 0.10000002384185791,
+        "inputTokens": 65,
+        "compile": 305.1999999284744,
+        "activated": 932.6000000238419
+      },
+      "perimeterFrames": 11,
+      "onEdge": 6,
+      "oldDecisionsDuringUpdate": 0
+    },
+    {
+      "hz": 2,
+      "ticks": 15,
+      "score": 0,
+      "end": "Stopped",
+      "missed": 0,
+      "dispatches": 15,
+      "p50": 2.299999952316284,
+      "p95": 15.899999976158142,
+      "change": {
+        "at": 16066.300000071526,
+        "ack": 0,
+        "inputTokens": 65,
+        "compile": 129.69999992847443,
+        "activated": 452.10000002384186
+      },
+      "perimeterFrames": 11,
+      "onEdge": 6,
+      "oldDecisionsDuringUpdate": 0
+    },
+    {
+      "hz": 5,
+      "ticks": 15,
+      "score": 0,
+      "end": "Stopped",
+      "missed": 0,
+      "dispatches": 15,
+      "p50": 2.1999999284744263,
+      "p95": 15.099999904632568,
+      "change": {
+        "at": 22298.700000047684,
+        "ack": 0,
+        "inputTokens": 65,
+        "compile": 126.79999995231628,
+        "activated": 152.60000002384186
+      },
+      "perimeterFrames": 11,
+      "onEdge": 6,
+      "oldDecisionsDuringUpdate": 0
+    },
+    {
+      "hz": 10,
+      "ticks": 15,
+      "score": 0,
+      "end": "Stopped",
+      "missed": 0,
+      "dispatches": 15,
+      "p50": 2.100000023841858,
+      "p95": 15.800000071525574,
+      "change": {
+        "at": 24932.5,
+        "ack": 0,
+        "inputTokens": 65,
+        "compile": 144.5,
+        "activated": 152
+      },
+      "perimeterFrames": 10,
+      "onEdge": 6,
+      "oldDecisionsDuringUpdate": 1
+    },
+    {
+      "hz": 15,
+      "ticks": 15,
+      "score": 0,
+      "end": "Stopped",
+      "missed": 0,
+      "dispatches": 15,
+      "p50": 1.5,
+      "p95": 14.100000023841858,
+      "change": {
+        "at": 26349.900000095367,
+        "ack": 0,
+        "inputTokens": 65,
+        "compile": 124.89999997615814,
+        "activated": 153.39999997615814
+      },
+      "perimeterFrames": 9,
+      "onEdge": 6,
+      "oldDecisionsDuringUpdate": 2
+    }
+  ]
+}

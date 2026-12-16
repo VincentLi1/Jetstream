@@ -1,0 +1,101 @@
+[
+  {
+    "t": 0.75,
+    "files": [
+      "rock/8pAWVg9BVmtha8LM.png",
+      "scissors/kM3ks8HWMjhbBPWU.png"
+    ],
+    "truth": [
+      "rock",
+      "scissors"
+    ]
+  },
+  {
+    "t": 3.75,
+    "files": [
+      "paper/UJXhVbWUgUnzedxP.png",
+      "rock/yLeWjzIsAgQO8rT2.png"
+    ],
+    "truth": [
+      "paper",
+      "rock"
+    ]
+  },
+  {
+    "t": 6.75,
+    "files": [
+      "scissors/jX4XP2bjq762S0Wj.png",
+      "scissors/8ei3rSl89D6W8Tav.png"
+    ],
+    "truth": [
+      "scissors",
+      "scissors"
+    ]
+  },
+  {
+    "t": 9.75,
+    "files": [
+      "rock/0NDYNEoDui7o64gU.png",
+      "paper/yPnREvUeAGYRKi7V.png"
+    ],
+    "truth": [
+      "rock",
+      "paper"
+    ]
+  },
+  {
+    "t": 12.75,
+    "files": [
+      "scissors/TfQG2fJYyDv8Ic8P.png",
+      "paper/4hcthlc3eCByBJFh.png"
+    ],
+    "truth": [
+      "scissors",
+      "paper"
+    ]
+  },
+  {
+    "t": 15.75,
+    "files": [
+      "paper/9qKKOliWXD7oDZOd.png",
+      "scissors/iXpTSeMxuDfhayJw.png"
+    ],
+    "truth": [
+      "paper",
+      "scissors"
+    ]
+  },
+  {
+    "t": 18.75,
+    "files": [
+      "rock/EvCwicQf5dVFto6x.png",
+      "rock/XqR9QAFi9qQMUdw2.png"
+    ],
+    "truth": [
+      "rock",
+      "rock"
+    ]
+  },
+  {
+    "t": 21.75,
+    "files": [
+      "scissors/n3OFHC3Uz9y9JsaM.png",
+      "rock/2affjOmZChc9AXpR.png"
+    ],
+    "truth": [
+      "scissors",
+      "rock"
+    ]
+  },
+  {
+    "t": 24.75,
+    "files": [
+      "paper/h4yYJuwG5dUXEY1B.png",
+      "paper/hu3OxByp0O4KCJft.png"
+    ],
+    "truth": [
+      "paper",
+      "paper"
+    ]
+  }
+]

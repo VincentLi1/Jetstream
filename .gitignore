@@ -1,0 +1,16 @@
+.venv/
+node_modules/
+__pycache__/
+*.safetensors
+*.gguf
+.env*
+.DS_Store
+*-run.json
+.gym/
+hand-trace.json
+
+.vision/
+vision.jsonl
+
+.decision-model/
+.decision-env/

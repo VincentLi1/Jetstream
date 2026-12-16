@@ -1,0 +1,27 @@
+import {readFileSync,writeFileSync} from 'node:fs'
+const read=name=>readFileSync('src/'+name,'utf8').replace(/^export /gm,'')
+const agent=read('agent.js')
+const worker=agent+'\nonmessage=({data:{id,pixels,goal}})=>{try{const t=performance.now(),board=observe(pixels),u=performance.now(),key=decide(board,goal);postMessage({id,key,extract:u-t,decide:performance.now()-u})}catch{postMessage({id,error:true})}}'
+writeFileSync('Snake.html',read('page.html').replace('/* bundle */',()=>[agent,read('game.js'),read('runtime.js'),'const workerCode='+JSON.stringify(worker),read('ui.js')].join('\n')))
+const core=read('lab/core.js')
+const labWorker=core+'\n'+read('lab/worker.js')
+writeFileSync('Lab.html',read('lab/lab.html').replace('/* bundle */',()=>[core,read('runtime.js'),read('game.js'),read('lab/scenes.js').replace(/^import .*$/gm,''),'const workerCode='+JSON.stringify(labWorker),read('lab/ui.js')].join('\n')))
+writeFileSync('Rounds.html',read('lab/monitor.html').replace('/* bundle */',()=>read('lab/events.js')))
+writeFileSync('Match.html',read('lab/demo.html').replace('/* bundle */',()=>read('lab/events.js')).replace('VIDEO_BYTES',readFileSync('monitor/pairs.mp4').toString('base64')).replace('TRACE_DATA',()=>readFileSync('results/rounds-trace.json','utf8')))
+// Personal practice on the identical fixed target with a one-second deadline.
+const reference=JSON.parse(readFileSync('results/reaction-learned.json','utf8'))
+const latencies=reference.batches.filter(b=>!b.moving).flatMap(b=>b.trial.events.map(e=>e.ms))
+const mean=latencies.reduce((a,b)=>a+b,0)/latencies.length
+const human=readFileSync('Probes.html','utf8')
+ .replace('Slipstream · Visual probes','Slipstream · Try the reaction test')
+ .replace('External evaluation','Compare your reaction time')
+ .replace('<h1>Visual probes</h1>','<h1>Click when it turns green</h1>')
+ .replace('<select id="task"','<select hidden id="task"')
+ .replace('<select id="hz"','<select hidden id="hz"')
+ .replace('<option>1</option>','<option selected>1</option>').replace('<option selected>5</option>','<option>5</option>')
+ .replace(' Hz <label><input','<label hidden><input').replace('type="checkbox" checked','type="checkbox"')
+ .replace('id="move" checked','id="move"')
+ .replace('<pre id="result">','<p>Rest your pointer over the center of the circle. Click once each time it turns green. You have one second per target.</p><p id="comparison">Slipstream’s learned color classifier averaged '+mean.toFixed(1)+' ms across 20 fixed targets. It used browser screenshots and automated clicks, bypassing physical display and mouse delays.</p><pre id="result">')
+ .replace('Green lasts one period at your chosen rate.','Keep this tab visible throughout.')
+ .replace("finish('complete');return", "if(a.length)$('comparison').textContent='Your mean was '+(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1)+' ms on '+a.length+'/10 hits with '+run.falseClicks+' false clicks. Slipstream averaged "+mean.toFixed(1)+" ms, with no physical mouse or display delay.';finish('complete');return")
+writeFileSync('Reaction.html',human)

@@ -1,0 +1,69 @@
+{
+ "args": {
+  "runs": 2,
+  "scenario": "search",
+  "label": "speed",
+  "seed": 1,
+  "port": 8793,
+  "endpoint": "vad",
+  "stt_ms": 300,
+  "ttft_ms": 1200,
+  "decide_ms": 400,
+  "jitter": 0.15,
+  "exec_ms": 20,
+  "render_ms": 150,
+  "ax_ms": 100,
+  "timeout": 30,
+  "busy_screen": false,
+  "busy_ms": 250,
+  "planner": "fake",
+  "codex_start_ms": 1500,
+  "replay": false
+ },
+ "machine": "Apple M1 Pro, Darwin 24.5.0, Python 3.11.4",
+ "date": "2026-12-15",
+ "results": {
+  "search": [
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 522,
+    "feedback_ms": 814,
+    "pointer_ms": 2164,
+    "action_ms": 2185,
+    "answer_ms": null,
+    "done_ms": 3173,
+    "acted": [
+     "type #1 \"Jev\"",
+     "press #2"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 2,
+    "model_frames": 4,
+    "planner_turns": 1,
+    "replans_skipped": 0,
+    "run": 1
+   },
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 522,
+    "feedback_ms": 849,
+    "pointer_ms": 1910,
+    "action_ms": 1932,
+    "answer_ms": null,
+    "done_ms": 2905,
+    "acted": [
+     "type #1 \"Jev\"",
+     "press #2"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 2,
+    "model_frames": 4,
+    "planner_turns": 1,
+    "replans_skipped": 0,
+    "run": 2
+   }
+  ]
+ }
+}

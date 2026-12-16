@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Slipstream · Round review</title>
+<style>body{max-width:860px;margin:4vh auto;background:#f5f5ee;color:#162b30;font:16px system-ui;padding:0 22px}h1{font-size:38px;letter-spacing:-1.5px}section{position:relative;background:#102029;min-height:280px;border-radius:16px;overflow:hidden;display:grid;place-items:center}video{width:100%;max-height:55vh;display:block}output{position:absolute;top:15px;display:block;color:#dcf77a;font:600 24px system-ui;background:#102029eb;border-radius:12px;padding:12px 18px}header,form{display:flex;gap:10px;align-items:center;flex-wrap:wrap}label,button,select{display:inline-block;border:1px solid #acb8ad;padding:10px 14px;background:white;border-radius:9px;font:inherit;cursor:pointer}button{background:#dbf77b}input{display:none}p{line-height:1.5}#pair{color:#fff;font:24px monospace}small{font:13px monospace}li{margin:.45em 0}</style>
+<main><b>↗ Slipstream</b><h1>Round review</h1>
+<header><label>Open video<input id="file" type="file" accept="video/*"></label><label>Load hand trace<input id="data" type="file" accept=".json"></label><button id="sample">Replay fixture</button></header>
+<p id="status">Use a local clip and its Vision trace, or try the simulated labels.</p>
+<section><video hidden controls muted playsinline></video><span id="pair">Ready</span><output>A 0 · 0 B</output></section>
+<p><small id="time"></small></p>
+<form>From now on, award <select id="points"><option value="2">double</option><option value="1">normal</option><option value="3">triple</option></select> points for <select id="choice"><option>scissors</option><option>paper</option><option>rock</option></select><button>Apply</button></form>
+<p id="policy">All wins are worth one point.</p><ol id="history"></ol>
+<p>Keep one hand on each side. Remove both hands between rounds. Each reveal and reset requires two consecutive samples. Restarting the fixture or loading a new clip clears scoring changes. Video stays on this device.</p></main>
+<script type="module">
+/* bundle */
+const $=id=>document.getElementById(id),video=document.querySelector('video')
+const rules={wins:{rock:'scissors',scissors:'paper',paper:'rock'}}
+let trace=[],changes=[],start=0,fixture=false,url,events=[],last=-1
+function rebuild(){
+  events=scoreTimeline(trace,rules,changes).events;last=-1
+  $('policy').textContent=changes.map(c=>c.t.toFixed(1)+'s · '+c.label+' ×'+c.multiplier).join(' / ')||'All wins are worth one point.'
+}
+function reset(){changes=[];rebuild()}
+function time(){return fixture?Math.min(12,(performance.now()-start)/1000):video.currentTime}
+function display(){
+  const t=time(),n=events.filter(e=>e.t<=t).length
+  if(n!==last){
+    last=n;const seen=events.slice(0,n),[a,b]=seen.at(-1)?.scores||[0,0]
+    document.querySelector('output').textContent='A '+a+'  ·  '+b+' B'
+    $('history').replaceChildren(...seen.map(e=>{
+      const li=document.createElement('li');li.textContent=e.t.toFixed(2)+'s · '+e.a+' / '+e.b+' · '+(e.winner===null?'Tie':(e.winner?'B':'A')+' +'+e.award);return li
+    }))
+  }
+  const f=trace.findLast(e=>e.t<=t)
+  if(fixture&&f)$('pair').textContent=f.a+'   /   '+f.b
+  $('time').textContent=t.toFixed(1)+' s  ·  '+n+' rounds'+(f?'  ·  '+f.a+' / '+f.b:'')
+}
+setInterval(display,65)
+$('sample').onclick=()=>{
+  video.pause();video.style.display='none';fixture=true;start=performance.now();$('pair').hidden=false
+  trace=Array.from({length:96},(_,i)=>{
+    const [a,b]=i%24<8?['absent','absent']:[['rock','scissors'],['paper','paper'],['paper','scissors'],['scissors','paper']][Math.floor(i/24)]
+    return {t:i/8,a,b}
+  })
+  $('status').textContent='Simulated labels · 4 rounds · no hand detection';reset()
+}
+$('file').onchange=()=>{
+  if(!$('file').files.length)return
+  if(url)URL.revokeObjectURL(url)
+  fixture=false;trace=[];reset();video.style.display='block';video.hidden=false;$('pair').hidden=true
+  video.src=url=URL.createObjectURL($('file').files[0]);$('status').textContent='Now load the matching Vision trace.'
+}
+$('data').onchange=async()=>{
+  try{
+    if(fixture||!url)throw Error('Open a video first')
+    const file=$('data').files[0]
+    if(file.size>1000000)throw Error('Trace too large')
+    const arr=JSON.parse(await file.text()).samples
+    scoreTimeline(arr,rules)
+    if(!arr.length||!arr.every(x=>[x.a,x.b].every(v=>['rock','paper','scissors','unclear','absent'].includes(v))))throw Error('Invalid trace')
+    trace=arr;reset();$('status').textContent='Loaded '+arr.length+' samples. Play the video to review.'
+  }catch(e){$('status').textContent=e.message}
+}
+document.querySelector('form').onsubmit=e=>{
+  e.preventDefault();if(changes.length>=100||!trace.length)return
+  changes.push({t:time(),label:$('choice').value,multiplier:+$('points').value});changes.sort((a,b)=>a.t-b.t);rebuild();display()
+}
+</script></html>

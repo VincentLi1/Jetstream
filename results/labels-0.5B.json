@@ -1,0 +1,1615 @@
+{
+  "weights": "162e6341bc937d1880cc7f76fbb80831f4fb30684345c59a7b055a5c716d25bd",
+  "rows": [
+    {
+      "variant": "original",
+      "rgb": [
+        112,
+        238,
+        98
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Red=112, Green=238, Blue=98. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        16.953125,
+        16.609375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9164577722549438,
+      "click": true,
+      "correct": true,
+      "ms": 132.26991600822657
+    },
+    {
+      "variant": "original",
+      "rgb": [
+        112,
+        239,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Red=112, Green=239, Blue=99. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        16.953125,
+        16.609375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9184785485267639,
+      "click": true,
+      "correct": true,
+      "ms": 27.10683294571936
+    },
+    {
+      "variant": "original",
+      "rgb": [
+        112,
+        240,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Red=112, Green=240, Blue=99. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        16.953125,
+        16.609375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9165256023406982,
+      "click": true,
+      "correct": true,
+      "ms": 25.91379196383059
+    },
+    {
+      "variant": "original",
+      "rgb": [
+        239,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Red=239, Green=110, Blue=90. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.078125,
+        16.734375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9124866127967834,
+      "click": true,
+      "correct": false,
+      "ms": 26.39429096598178
+    },
+    {
+      "variant": "original",
+      "rgb": [
+        240,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Red=240, Green=110, Blue=90. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.03125,
+        16.703125
+      ],
+      "unconstrained": "A",
+      "mass": 0.9012150764465332,
+      "click": true,
+      "correct": false,
+      "ms": 26.229417067952454
+    },
+    {
+      "variant": "original",
+      "rgb": [
+        240,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Red=240, Green=111, Blue=90. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.03125,
+        16.6875
+      ],
+      "unconstrained": "A",
+      "mass": 0.9040541648864746,
+      "click": true,
+      "correct": false,
+      "ms": 25.82691702991724
+    },
+    {
+      "variant": "original",
+      "rgb": [
+        241,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Red=241, Green=111, Blue=90. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.046875,
+        16.6875
+      ],
+      "unconstrained": "A",
+      "mass": 0.907015323638916,
+      "click": true,
+      "correct": false,
+      "ms": 25.83137492183596
+    },
+    {
+      "variant": "swapped",
+      "rgb": [
+        112,
+        238,
+        98
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Red=112, Green=238, Blue=98. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        16.6875,
+        16.984375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9149125218391418,
+      "click": false,
+      "correct": false,
+      "ms": 26.196957915090024
+    },
+    {
+      "variant": "swapped",
+      "rgb": [
+        112,
+        239,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Red=112, Green=239, Blue=99. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        16.6875,
+        16.984375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9174518585205078,
+      "click": false,
+      "correct": false,
+      "ms": 26.26075001899153
+    },
+    {
+      "variant": "swapped",
+      "rgb": [
+        112,
+        240,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Red=112, Green=240, Blue=99. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        16.6875,
+        16.984375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9161150455474854,
+      "click": false,
+      "correct": false,
+      "ms": 26.456791907548904
+    },
+    {
+      "variant": "swapped",
+      "rgb": [
+        239,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Red=239, Green=110, Blue=90. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        16.796875,
+        17.109375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9080159664154053,
+      "click": false,
+      "correct": true,
+      "ms": 26.7160419607535
+    },
+    {
+      "variant": "swapped",
+      "rgb": [
+        240,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Red=240, Green=110, Blue=90. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        16.796875,
+        17.078125
+      ],
+      "unconstrained": "A",
+      "mass": 0.8977891206741333,
+      "click": false,
+      "correct": true,
+      "ms": 25.946542038582265
+    },
+    {
+      "variant": "swapped",
+      "rgb": [
+        240,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Red=240, Green=111, Blue=90. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        16.765625,
+        17.0625
+      ],
+      "unconstrained": "A",
+      "mass": 0.9000866413116455,
+      "click": false,
+      "correct": true,
+      "ms": 26.220290921628475
+    },
+    {
+      "variant": "swapped",
+      "rgb": [
+        241,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Red=241, Green=111, Blue=90. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        16.765625,
+        17.078125
+      ],
+      "unconstrained": "A",
+      "mass": 0.9043468832969666,
+      "click": false,
+      "correct": true,
+      "ms": 25.661375024355948
+    },
+    {
+      "variant": "yes_no",
+      "rgb": [
+        112,
+        238,
+        98
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Red=112, Green=238, Blue=98. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        18.0625,
+        19.1875
+      ],
+      "unconstrained": "No",
+      "mass": 0.9872382283210754,
+      "click": false,
+      "correct": false,
+      "ms": 28.158208937384188
+    },
+    {
+      "variant": "yes_no",
+      "rgb": [
+        112,
+        239,
+        99
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Red=112, Green=239, Blue=99. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        18.0625,
+        19.1875
+      ],
+      "unconstrained": "No",
+      "mass": 0.9871792793273926,
+      "click": false,
+      "correct": false,
+      "ms": 26.638624956831336
+    },
+    {
+      "variant": "yes_no",
+      "rgb": [
+        112,
+        240,
+        99
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Red=112, Green=240, Blue=99. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        18.046875,
+        19.171875
+      ],
+      "unconstrained": "No",
+      "mass": 0.9869269728660583,
+      "click": false,
+      "correct": false,
+      "ms": 26.707040960900486
+    },
+    {
+      "variant": "yes_no",
+      "rgb": [
+        239,
+        110,
+        90
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Red=239, Green=110, Blue=90. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        18.28125,
+        19.390625
+      ],
+      "unconstrained": "No",
+      "mass": 0.9890413284301758,
+      "click": false,
+      "correct": true,
+      "ms": 27.08550007082522
+    },
+    {
+      "variant": "yes_no",
+      "rgb": [
+        240,
+        110,
+        90
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Red=240, Green=110, Blue=90. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        18.0625,
+        19.21875
+      ],
+      "unconstrained": "No",
+      "mass": 0.9871916770935059,
+      "click": false,
+      "correct": true,
+      "ms": 27.252707979641855
+    },
+    {
+      "variant": "yes_no",
+      "rgb": [
+        240,
+        111,
+        90
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Red=240, Green=111, Blue=90. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        18.0625,
+        19.21875
+      ],
+      "unconstrained": "No",
+      "mass": 0.9873377084732056,
+      "click": false,
+      "correct": true,
+      "ms": 27.090833988040686
+    },
+    {
+      "variant": "yes_no",
+      "rgb": [
+        241,
+        111,
+        90
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Red=241, Green=111, Blue=90. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        18.09375,
+        19.234375
+      ],
+      "unconstrained": "No",
+      "mass": 0.987555742263794,
+      "click": false,
+      "correct": true,
+      "ms": 27.470999979414046
+    },
+    {
+      "variant": "literal",
+      "rgb": [
+        112,
+        238,
+        98
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Red=112, Green=238, Blue=98. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        17.484375,
+        17.65625
+      ],
+      "unconstrained": "Wait",
+      "mass": 0.1848154067993164,
+      "click": false,
+      "correct": false,
+      "ms": 27.95891696587205
+    },
+    {
+      "variant": "literal",
+      "rgb": [
+        112,
+        239,
+        99
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Red=112, Green=239, Blue=99. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        17.4375,
+        17.65625
+      ],
+      "unconstrained": "Wait",
+      "mass": 0.18191561102867126,
+      "click": false,
+      "correct": false,
+      "ms": 27.225875062868
+    },
+    {
+      "variant": "literal",
+      "rgb": [
+        112,
+        240,
+        99
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Red=112, Green=240, Blue=99. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        17.390625,
+        17.625
+      ],
+      "unconstrained": "Wait",
+      "mass": 0.18138447403907776,
+      "click": false,
+      "correct": false,
+      "ms": 26.971417013555765
+    },
+    {
+      "variant": "literal",
+      "rgb": [
+        239,
+        110,
+        90
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Red=239, Green=110, Blue=90. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        17.46875,
+        17.78125
+      ],
+      "unconstrained": "Click",
+      "mass": 0.15949834883213043,
+      "click": false,
+      "correct": true,
+      "ms": 26.711167069151998
+    },
+    {
+      "variant": "literal",
+      "rgb": [
+        240,
+        110,
+        90
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Red=240, Green=110, Blue=90. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        17.359375,
+        17.734375
+      ],
+      "unconstrained": "Wait",
+      "mass": 0.16002583503723145,
+      "click": false,
+      "correct": true,
+      "ms": 26.983165997080505
+    },
+    {
+      "variant": "literal",
+      "rgb": [
+        240,
+        111,
+        90
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Red=240, Green=111, Blue=90. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        17.3125,
+        17.65625
+      ],
+      "unconstrained": "Wait",
+      "mass": 0.15277200937271118,
+      "click": false,
+      "correct": true,
+      "ms": 26.484707952477038
+    },
+    {
+      "variant": "literal",
+      "rgb": [
+        241,
+        111,
+        90
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Red=241, Green=111, Blue=90. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        17.296875,
+        17.640625
+      ],
+      "unconstrained": "Wait",
+      "mass": 0.1520610749721527,
+      "click": false,
+      "correct": true,
+      "ms": 27.42879092693329
+    },
+    {
+      "variant": "examples",
+      "rgb": [
+        112,
+        238,
+        98
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Red=112, Green=238, Blue=98. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        16.859375,
+        16.5625
+      ],
+      "unconstrained": "A",
+      "mass": 0.8867650032043457,
+      "click": true,
+      "correct": true,
+      "ms": 37.80633304268122
+    },
+    {
+      "variant": "examples",
+      "rgb": [
+        112,
+        239,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Red=112, Green=239, Blue=99. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        16.875,
+        16.5625
+      ],
+      "unconstrained": "A",
+      "mass": 0.8880685567855835,
+      "click": true,
+      "correct": true,
+      "ms": 37.45374991558492
+    },
+    {
+      "variant": "examples",
+      "rgb": [
+        112,
+        240,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Red=112, Green=240, Blue=99. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        16.84375,
+        16.546875
+      ],
+      "unconstrained": "A",
+      "mass": 0.8855785131454468,
+      "click": true,
+      "correct": true,
+      "ms": 37.04970807302743
+    },
+    {
+      "variant": "examples",
+      "rgb": [
+        239,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Red=239, Green=110, Blue=90. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        16.984375,
+        16.671875
+      ],
+      "unconstrained": "A",
+      "mass": 0.8839024305343628,
+      "click": true,
+      "correct": false,
+      "ms": 36.9068329455331
+    },
+    {
+      "variant": "examples",
+      "rgb": [
+        240,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Red=240, Green=110, Blue=90. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        16.9375,
+        16.625
+      ],
+      "unconstrained": "A",
+      "mass": 0.8704681396484375,
+      "click": true,
+      "correct": false,
+      "ms": 37.622458999976516
+    },
+    {
+      "variant": "examples",
+      "rgb": [
+        240,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Red=240, Green=111, Blue=90. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        16.9375,
+        16.625
+      ],
+      "unconstrained": "A",
+      "mass": 0.8734497427940369,
+      "click": true,
+      "correct": false,
+      "ms": 37.23566699773073
+    },
+    {
+      "variant": "examples",
+      "rgb": [
+        241,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Red=241, Green=111, Blue=90. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        16.953125,
+        16.640625
+      ],
+      "unconstrained": "A",
+      "mass": 0.8766064047813416,
+      "click": true,
+      "correct": false,
+      "ms": 38.49491698201746
+    },
+    {
+      "variant": "name",
+      "rgb": [
+        112,
+        238,
+        98
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        18.125,
+        17.765625
+      ],
+      "unconstrained": "A",
+      "mass": 0.9582189321517944,
+      "click": true,
+      "correct": true,
+      "ms": 28.757584048435092
+    },
+    {
+      "variant": "name",
+      "rgb": [
+        112,
+        239,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        18.125,
+        17.765625
+      ],
+      "unconstrained": "A",
+      "mass": 0.9582189321517944,
+      "click": true,
+      "correct": true,
+      "ms": 27.5774160400033
+    },
+    {
+      "variant": "name",
+      "rgb": [
+        112,
+        240,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        18.125,
+        17.765625
+      ],
+      "unconstrained": "A",
+      "mass": 0.9582189321517944,
+      "click": true,
+      "correct": true,
+      "ms": 27.291957987472415
+    },
+    {
+      "variant": "name",
+      "rgb": [
+        239,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.40625,
+        17.28125
+      ],
+      "unconstrained": "A",
+      "mass": 0.9375998973846436,
+      "click": true,
+      "correct": false,
+      "ms": 27.29225007351488
+    },
+    {
+      "variant": "name",
+      "rgb": [
+        240,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.40625,
+        17.28125
+      ],
+      "unconstrained": "A",
+      "mass": 0.9375998973846436,
+      "click": true,
+      "correct": false,
+      "ms": 26.82079200167209
+    },
+    {
+      "variant": "name",
+      "rgb": [
+        240,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.40625,
+        17.28125
+      ],
+      "unconstrained": "A",
+      "mass": 0.9375998973846436,
+      "click": true,
+      "correct": false,
+      "ms": 26.92445903085172
+    },
+    {
+      "variant": "name",
+      "rgb": [
+        241,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.40625,
+        17.28125
+      ],
+      "unconstrained": "A",
+      "mass": 0.9375998973846436,
+      "click": true,
+      "correct": false,
+      "ms": 27.215583017095923
+    },
+    {
+      "variant": "name_swap",
+      "rgb": [
+        112,
+        238,
+        98
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        18.0,
+        18.21875
+      ],
+      "unconstrained": "A",
+      "mass": 0.9391903877258301,
+      "click": false,
+      "correct": false,
+      "ms": 26.71050000935793
+    },
+    {
+      "variant": "name_swap",
+      "rgb": [
+        112,
+        239,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        18.0,
+        18.21875
+      ],
+      "unconstrained": "A",
+      "mass": 0.9391903877258301,
+      "click": false,
+      "correct": false,
+      "ms": 27.115416014567018
+    },
+    {
+      "variant": "name_swap",
+      "rgb": [
+        112,
+        240,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        18.0,
+        18.21875
+      ],
+      "unconstrained": "A",
+      "mass": 0.9391903877258301,
+      "click": false,
+      "correct": false,
+      "ms": 27.02995901927352
+    },
+    {
+      "variant": "name_swap",
+      "rgb": [
+        239,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        17.40625,
+        17.4375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9247466921806335,
+      "click": false,
+      "correct": true,
+      "ms": 27.13195898104459
+    },
+    {
+      "variant": "name_swap",
+      "rgb": [
+        240,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        17.40625,
+        17.4375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9247466921806335,
+      "click": false,
+      "correct": true,
+      "ms": 26.811875053681433
+    },
+    {
+      "variant": "name_swap",
+      "rgb": [
+        240,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        17.40625,
+        17.4375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9247466921806335,
+      "click": false,
+      "correct": true,
+      "ms": 27.148499968461692
+    },
+    {
+      "variant": "name_swap",
+      "rgb": [
+        241,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = wait, B = click. Reply with A or B only.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "logits": [
+        17.40625,
+        17.4375
+      ],
+      "unconstrained": "A",
+      "mass": 0.9247466921806335,
+      "click": false,
+      "correct": true,
+      "ms": 26.843999978154898
+    },
+    {
+      "variant": "name_yes_no",
+      "rgb": [
+        112,
+        238,
+        98
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Color is green. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        20.171875,
+        20.015625
+      ],
+      "unconstrained": "Yes",
+      "mass": 0.9950456619262695,
+      "click": true,
+      "correct": true,
+      "ms": 27.117167017422616
+    },
+    {
+      "variant": "name_yes_no",
+      "rgb": [
+        112,
+        239,
+        99
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Color is green. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        20.171875,
+        20.015625
+      ],
+      "unconstrained": "Yes",
+      "mass": 0.9950456619262695,
+      "click": true,
+      "correct": true,
+      "ms": 26.882541947998106
+    },
+    {
+      "variant": "name_yes_no",
+      "rgb": [
+        112,
+        240,
+        99
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Color is green. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        20.171875,
+        20.015625
+      ],
+      "unconstrained": "Yes",
+      "mass": 0.9950456619262695,
+      "click": true,
+      "correct": true,
+      "ms": 26.811082963831723
+    },
+    {
+      "variant": "name_yes_no",
+      "rgb": [
+        239,
+        110,
+        90
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Color is red. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        19.0625,
+        20.59375
+      ],
+      "unconstrained": "No",
+      "mass": 0.995211660861969,
+      "click": false,
+      "correct": true,
+      "ms": 26.288541965186596
+    },
+    {
+      "variant": "name_yes_no",
+      "rgb": [
+        240,
+        110,
+        90
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Color is red. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        19.0625,
+        20.59375
+      ],
+      "unconstrained": "No",
+      "mass": 0.995211660861969,
+      "click": false,
+      "correct": true,
+      "ms": 26.131040998734534
+    },
+    {
+      "variant": "name_yes_no",
+      "rgb": [
+        240,
+        111,
+        90
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Color is red. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        19.0625,
+        20.59375
+      ],
+      "unconstrained": "No",
+      "mass": 0.995211660861969,
+      "click": false,
+      "correct": true,
+      "ms": 26.22975001577288
+    },
+    {
+      "variant": "name_yes_no",
+      "rgb": [
+        241,
+        111,
+        90
+      ],
+      "system": "Click only when the circle is green. Do not click a red circle. Should you click? Answer Yes or No.",
+      "user": "Color is red. Should you click?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logits": [
+        19.0625,
+        20.59375
+      ],
+      "unconstrained": "No",
+      "mass": 0.995211660861969,
+      "click": false,
+      "correct": true,
+      "ms": 26.63829200901091
+    },
+    {
+      "variant": "name_literal",
+      "rgb": [
+        112,
+        238,
+        98
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        19.65625,
+        17.890625
+      ],
+      "unconstrained": "Click",
+      "mass": 0.30547863245010376,
+      "click": true,
+      "correct": true,
+      "ms": 26.994667015969753
+    },
+    {
+      "variant": "name_literal",
+      "rgb": [
+        112,
+        239,
+        99
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        19.65625,
+        17.890625
+      ],
+      "unconstrained": "Click",
+      "mass": 0.30547863245010376,
+      "click": true,
+      "correct": true,
+      "ms": 26.746624964289367
+    },
+    {
+      "variant": "name_literal",
+      "rgb": [
+        112,
+        240,
+        99
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        19.65625,
+        17.890625
+      ],
+      "unconstrained": "Click",
+      "mass": 0.30547863245010376,
+      "click": true,
+      "correct": true,
+      "ms": 26.212374912574887
+    },
+    {
+      "variant": "name_literal",
+      "rgb": [
+        239,
+        110,
+        90
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        19.3125,
+        19.46875
+      ],
+      "unconstrained": "Wait",
+      "mass": 0.40951403975486755,
+      "click": false,
+      "correct": true,
+      "ms": 25.550249963998795
+    },
+    {
+      "variant": "name_literal",
+      "rgb": [
+        240,
+        110,
+        90
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        19.3125,
+        19.46875
+      ],
+      "unconstrained": "Wait",
+      "mass": 0.40951403975486755,
+      "click": false,
+      "correct": true,
+      "ms": 25.848041055724025
+    },
+    {
+      "variant": "name_literal",
+      "rgb": [
+        240,
+        111,
+        90
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        19.3125,
+        19.46875
+      ],
+      "unconstrained": "Wait",
+      "mass": 0.40951403975486755,
+      "click": false,
+      "correct": true,
+      "ms": 26.846458087675273
+    },
+    {
+      "variant": "name_literal",
+      "rgb": [
+        241,
+        111,
+        90
+      ],
+      "system": "Green means click. Red means wait. Respond with exactly one word: click or wait.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "click",
+        "wait"
+      ],
+      "logits": [
+        19.3125,
+        19.46875
+      ],
+      "unconstrained": "Wait",
+      "mass": 0.40951403975486755,
+      "click": false,
+      "correct": true,
+      "ms": 26.990832993760705
+    },
+    {
+      "variant": "name_examples",
+      "rgb": [
+        112,
+        238,
+        98
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.890625,
+        17.71875
+      ],
+      "unconstrained": "A",
+      "mass": 0.9518202543258667,
+      "click": true,
+      "correct": true,
+      "ms": 28.304083039984107
+    },
+    {
+      "variant": "name_examples",
+      "rgb": [
+        112,
+        239,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.890625,
+        17.71875
+      ],
+      "unconstrained": "A",
+      "mass": 0.9518202543258667,
+      "click": true,
+      "correct": true,
+      "ms": 27.261583018116653
+    },
+    {
+      "variant": "name_examples",
+      "rgb": [
+        112,
+        240,
+        99
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Color is green. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.890625,
+        17.71875
+      ],
+      "unconstrained": "A",
+      "mass": 0.9518202543258667,
+      "click": true,
+      "correct": true,
+      "ms": 26.394458021968603
+    },
+    {
+      "variant": "name_examples",
+      "rgb": [
+        239,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.546875,
+        17.40625
+      ],
+      "unconstrained": "A",
+      "mass": 0.9311491847038269,
+      "click": true,
+      "correct": false,
+      "ms": 27.248875005170703
+    },
+    {
+      "variant": "name_examples",
+      "rgb": [
+        240,
+        110,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.546875,
+        17.40625
+      ],
+      "unconstrained": "A",
+      "mass": 0.9311491847038269,
+      "click": true,
+      "correct": false,
+      "ms": 27.047374984249473
+    },
+    {
+      "variant": "name_examples",
+      "rgb": [
+        240,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.546875,
+        17.40625
+      ],
+      "unconstrained": "A",
+      "mass": 0.9311491847038269,
+      "click": true,
+      "correct": false,
+      "ms": 27.557749999687076
+    },
+    {
+      "variant": "name_examples",
+      "rgb": [
+        241,
+        111,
+        90
+      ],
+      "system": "Look at the RGB color of a circle. Click green, wait on red. A = click, B = wait. Reply with A or B only. Examples: Red circle -> B. Green circle -> A.",
+      "user": "Color is red. Which action?",
+      "choices": [
+        "A",
+        "B"
+      ],
+      "logits": [
+        17.546875,
+        17.40625
+      ],
+      "unconstrained": "A",
+      "mass": 0.9311491847038269,
+      "click": true,
+      "correct": false,
+      "ms": 27.62833295855671
+    }
+  ]
+}

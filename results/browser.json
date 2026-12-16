@@ -1,0 +1,100 @@
+{
+  "chrome": "159.0.8154.59",
+  "runs": [
+    {
+      "hz": 1,
+      "ticks": 15,
+      "score": 0,
+      "end": "Stopped",
+      "missed": 0,
+      "dispatches": 15,
+      "p50": 4.5,
+      "p95": 5.800000071525574,
+      "change": {
+        "at": 3411.600000023842,
+        "ack": 0.09999990463256836,
+        "compile": 601.2999999523163,
+        "activated": 947.0999999046326
+      },
+      "perimeterFrames": 11,
+      "onEdge": 6,
+      "oldDecisionsDuringUpdate": 0
+    },
+    {
+      "hz": 2,
+      "ticks": 15,
+      "score": 0,
+      "end": "Stopped",
+      "missed": 0,
+      "dispatches": 15,
+      "p50": 3.899999976158142,
+      "p95": 15.900000095367432,
+      "change": {
+        "at": 16044.100000023842,
+        "ack": 0,
+        "compile": 601.5,
+        "activated": 953.0999999046326
+      },
+      "perimeterFrames": 10,
+      "onEdge": 6,
+      "oldDecisionsDuringUpdate": 1
+    },
+    {
+      "hz": 5,
+      "ticks": 15,
+      "score": 0,
+      "end": "Stopped",
+      "missed": 0,
+      "dispatches": 15,
+      "p50": 3.200000047683716,
+      "p95": 15.899999976158142,
+      "change": {
+        "at": 22293.199999928474,
+        "ack": 0,
+        "compile": 601.3000000715256,
+        "activated": 754.7000000476837
+      },
+      "perimeterFrames": 8,
+      "onEdge": 5,
+      "oldDecisionsDuringUpdate": 3
+    },
+    {
+      "hz": 10,
+      "ticks": 15,
+      "score": 1,
+      "end": "Stopped",
+      "missed": 0,
+      "dispatches": 15,
+      "p50": 4,
+      "p95": 16.5,
+      "change": {
+        "at": 24993.899999976158,
+        "ack": 0.10000002384185791,
+        "compile": 601.7000000476837,
+        "activated": 654.8999999761581
+      },
+      "perimeterFrames": 5,
+      "onEdge": 3,
+      "oldDecisionsDuringUpdate": 6
+    },
+    {
+      "hz": 15,
+      "ticks": 15,
+      "score": 1,
+      "end": "Stopped",
+      "missed": 0,
+      "dispatches": 15,
+      "p50": 4.200000047683716,
+      "p95": 15.799999952316284,
+      "change": {
+        "at": 26408.299999952316,
+        "ack": 0.10000002384185791,
+        "compile": 600.8999999761581,
+        "activated": 628.2000000476837
+      },
+      "perimeterFrames": 2,
+      "onEdge": 2,
+      "oldDecisionsDuringUpdate": 9
+    }
+  ]
+}

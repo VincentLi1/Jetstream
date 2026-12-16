@@ -1,0 +1,5 @@
+[
+ [["Get me more food","seek food"],["Pursue the tail","seek tail"],["Hug the border","stay perimeter"],["Keep away from food","avoid food"],["Go for food while remaining in the top half","seek food and stay upper"],["Move toward the middle","stay center"]],
+ [["Line up beneath the orb","align orb"],["Predict where the orb will land","intercept orb"],["Park on the far left","stay left"],["Stick to the right side","stay right"],["Wait in the middle","stay center"],["Match the orb horizontally","align orb"]],
+ [["Deliver me to the dock","seek dock"],["Pick up the parcel","seek parcel"],["Keep your distance from the dock","avoid dock"],["Go after the parcel but stick to the bottom","seek parcel and stay lower"],["Head towards the dock while keeping left","seek dock and stay left"],["Remain in the north","stay upper"]]
+]

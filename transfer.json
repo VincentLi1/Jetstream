@@ -1,0 +1,5 @@
+[
+ [["Eat the food","seek food"],["Don't go anywhere near the tail","avoid tail"],["Move closer to the tail","seek tail"],["Travel around the outside","stay perimeter"],["Keep to the west while collecting food","stay left and seek food"],["Stay clear of the body and occupy the bottom half","avoid body and stay lower"]],
+ [["Keep the paddle directly below the orb","align orb"],["Move to meet the orb at its future position","intercept orb"],["Slide all the way west","stay left"],["Return to midcourt","stay center"],["Hold position on the eastern side","stay right"],["Back away from the orb","avoid orb"]],
+ [["Go nearer to the parcel","seek parcel"],["Stay as far from the parcel as possible","avoid parcel"],["Approach the dock and remain on the right","seek dock and stay right"],["Stay in the southern part of the map","stay lower"],["Head for the center of the floor","stay center"],["Leave plenty of space between yourself and the dock","avoid dock"]]
+]

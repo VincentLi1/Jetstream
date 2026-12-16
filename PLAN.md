@@ -1,0 +1,19 @@
+# Implementation plan · 15 December 2026
+
+1. Pin Freefall, verify its offline runner, profile this Mac and gate model memory. Establish a lightweight local routing baseline.
+2. Ship a self-contained, seeded browser game. Pass only board pixels to a worker. Measure keyboard dispatch, collisions, adherence and missed deadlines.
+3. Exercise latest-instruction replacement with a bounded classifier. Compare against a schema-constrained local compiler when memory allows.
+4. Reuse the scheduler for randomized reaction and perception fixtures, then paddle tracking and consented gesture video. Compare matched inputs and include failures.
+5. Integrate through Freefall’s client and safety gate after verifying permission revocation, physical input priority and release of held keys. Test voice, then packaging and notarization.
+
+No cloud spending or desktop input in this iteration. Each step needs reproducible evidence before a public performance claim.
+
+## 16 December update
+
+The shared controller, bounded rule compiler, guarded MLX tests, three local simulations and third-party holdout are implemented. Gesture scoring has a label fixture and a negative video test. See [experimental evidence](EXPERIMENTS.md).
+
+Next evaluate consented positive hand clips, automatic scene calibration and risk-aware planning under noisy movement. Collect matched goal-change trials on an external system before drawing a latency comparison. Native desktop control and voice remain outside the isolated prototype.
+
+## Gesture and reaction follow-up
+
+[Real photo tests and screenshot reaction trials](VISION.md) are complete. Next use independent consented footage with natural hand motion, evaluate reset detection, and compare identical click conditions with an authorized Skydive session.

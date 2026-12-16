@@ -1,0 +1,92 @@
+{
+  "loadMs": 3023.2155000558123,
+  "rows": [
+    {
+      "text": "Maximize my score",
+      "truth": "Food",
+      "prediction": "Food",
+      "inputTokens": 64,
+      "ms": 463.4504159912467
+    },
+    {
+      "text": "Now chase your own tail",
+      "truth": "Tail",
+      "prediction": "Perimeter",
+      "inputTokens": 65,
+      "ms": 38.73304196167737
+    },
+    {
+      "text": "Patrol the outer perimeter",
+      "truth": "Perimeter",
+      "prediction": "Upper",
+      "inputTokens": 65,
+      "ms": 36.733124987222254
+    },
+    {
+      "text": "Stay in the upper half",
+      "truth": "Upper",
+      "prediction": "Upper",
+      "inputTokens": 65,
+      "ms": 37.47770900372416
+    },
+    {
+      "text": "Resume normal play",
+      "truth": "Food",
+      "prediction": "Food",
+      "inputTokens": 63,
+      "ms": 27.494790963828564
+    },
+    {
+      "text": "Stick near the walls",
+      "truth": "Perimeter",
+      "prediction": "Food",
+      "inputTokens": 64,
+      "ms": 26.410417049191892
+    },
+    {
+      "text": "Follow the end of the snake",
+      "truth": "Tail",
+      "prediction": "Upper",
+      "inputTokens": 66,
+      "ms": 37.78608306311071
+    },
+    {
+      "text": "Keep above the middle",
+      "truth": "Upper",
+      "prediction": "Upper",
+      "inputTokens": 64,
+      "ms": 26.6039160778746
+    },
+    {
+      "text": "Grab the red snacks",
+      "truth": "Food",
+      "prediction": "Food",
+      "inputTokens": 64,
+      "ms": 26.294999988749623
+    },
+    {
+      "text": "Circle along the rim",
+      "truth": "Perimeter",
+      "prediction": "Food",
+      "inputTokens": 64,
+      "ms": 26.419917005114257
+    },
+    {
+      "text": "Pursue your last segment",
+      "truth": "Tail",
+      "prediction": "Food",
+      "inputTokens": 66,
+      "ms": 37.82616707030684
+    },
+    {
+      "text": "Remain in the northern region",
+      "truth": "Upper",
+      "prediction": "Food",
+      "inputTokens": 66,
+      "ms": 36.7200409527868
+    }
+  ],
+  "peakMLXMiB": 450.3279037475586,
+  "peakRSSMiB": 569.75,
+  "sha256": "162e6341bc937d1880cc7f76fbb80831f4fb30684345c59a7b055a5c716d25bd"
+}
