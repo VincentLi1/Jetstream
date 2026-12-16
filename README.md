@@ -29,13 +29,13 @@ For the silent test, the browser locates the target and sends its RGB values to 
 | | Slipstream preview | OpenAI Skydive |
 |---|---|---|
 | Cost | Local inference, no API fees. Hardware and electricity excluded. | Shared plan allowance, then optional purchased credits. Default uses 3,000 credits/hour and Fastest uses 30,000. |
-| Visual latency | 55.7 ms median in the fixed-target experiment | OpenAI reports 17× and 26× faster responses than earlier ChatGPT computer use on Default and Fastest respectively. No matching millisecond result was published in the announcement. |
+| Mean visual reaction | [57.4 ms](results/reaction-jevos.json) over 20 randomized target positions | [276 ms Default and 178 ms Fastest](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks) in OpenAI’s 60-second target demo |
 | Screen sampling | About 28.5 captures/sec in the fixed-target experiment | No sampling rate found in OpenAI’s public documentation. |
 | Scope | Configured simulations and controlled tests | General macOS desktop interaction |
 
 [OpenAI’s rate card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-plus-and-pro-plans) lists 50 and 500 credits per minute after included usage. At an **assumed $0.04 per purchased credit**, that works out to $120/hour on Default and $1,200/hour on Fastest. Actual credit prices can vary. These examples do not price the hours included with a subscription.
 
-[OpenAI’s launch figures](https://openai.com/index/meet-skydive/) use a different baseline. A direct speed comparison requires running both systems on the same task. [Sampling calculations and limitations](FAST.md#screen-sampling) explain why frame rate alone cannot establish reaction time.
+[Orfloat’s analysis, Figure 5](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks) reports the averages shown on [OpenAI’s demo scoreboard at 1:00](https://media.orfloat.com/notes/openai-skydive/targets-1080p-d813000affa2.mp4#t=60). These are separate tests. Skydive clicks successive blue squares. Slipstream waits for a target to turn green, using a browser helper to locate it and a synthetic mouse click. The table uses means for both systems. The **55.7 ms** headline is the median for the separate fixed-target test. [See timing and sampling details](FAST.md#screen-sampling).
 
 ## Try it in a minute
 

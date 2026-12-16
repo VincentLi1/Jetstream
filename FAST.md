@@ -35,3 +35,9 @@ In the [recorded JevOS experiment](results/reaction-jevos.json), the two fixed-t
 The [browser runner](reaction.cjs) skips model calls on unchanged colors. Those 1,066 samples triggered 40 model requests, including waits. The 1 Hz setting controls the green window. Neither it nor the capture rate gives the time to act. The 55.7 ms median measures the interval from the green animation callback to the synthetic click handler over 20 hits.
 
 [OpenAI’s Skydive announcement](https://openai.com/index/meet-skydive/) reports relative response speeds against earlier ChatGPT computer use. It gives no screen sampling frequency or absolute median for this task. A head-to-head test would need the same target schedule, timing endpoints and input path.
+
+### Reading the Skydive scoreboard
+
+[Orfloat’s Figure 5](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks) reproduces OpenAI’s target demo. The [final scoreboard](https://media.orfloat.com/notes/openai-skydive/targets-1080p-d813000affa2.mp4#t=60) shows 210 hits at 276 ms average on Default and 322 hits at 178 ms on Fastest in 60 seconds. That works out to 3.50 and 5.37 successful clicks per second. Those numbers measure output throughput. They do not tell us how often Skydive samples the screen.
+
+For the closest available Slipstream comparison, filter [the JevOS traces](results/reaction-jevos.json) to batches with `moving: true` and average all 20 `trial.events[].ms` values. The target changes location between trials. The mean was 57.43 ms, versus 58.54 ms in the fixed-position blocks. The different stimuli, localization and click paths prevent a direct speedup claim.
