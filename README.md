@@ -1,14 +1,20 @@
 # Slipstream
 
-**Change the goal by voice while the agent keeps playing.** Slipstream runs a fast visual controller and a separate instruction model on one laptop. This early preview supports three grid simulations — Snake, Prism rally and Courier.
+**Change the goal by voice while the agent keeps playing.** Watch two scouts start in the same maze. Only one gets new instructions. It reverses twice and leaves the key behind.
 
-**$0 in cloud inference fees · 283 ms median from the end of speech playback to the first decision under the new rule**
+**$0 in cloud inference fees · 55.7 ms median visual reaction across 20 fixed targets**
 
-[![Watch Slipstream switch goals in mid-game. This preview is muted.](demos/voice-preview.gif)](demos/Slipstream-Voice.mp4)
+[![Watch the two maze runs diverge on the first voice command](demos/maze-compare.jpg)](demos/Slipstream-Visual.mp4)
 
-**[Watch with sound · 46 seconds](demos/Slipstream-Voice.mp4)** · [Download the private preview](https://github.com/VincentLi1/Slipstream/archive/refs/heads/preview/voice-readme.zip) · [Replay the voice test](VOICE.md) · [What transfers](#what-transfers)
+**[Watch the one-minute demo](demos/Slipstream-Visual.mp4)** · [Download the private preview](https://github.com/VincentLi1/Slipstream/archive/refs/heads/preview/voice-readme.zip) · [Paired maze traces](results/maze-paired.json) · [What transfers](#what-transfers)
 
-On a 16 GB M1 Pro Mac, local Whisper and JevOS produced the intended rules for **9 of 9 scripted voice commands**. Whisper got 8 transcripts exactly right. The first decision can repeat the previous move. A decision that differed from the old rule took **320 ms** at the median and up to **1.46 s**. These numbers come from one run with synthetic speech. Hardware and electricity costs are excluded.
+Snake and the maze use local Whisper, a command grammar and the same grid controller. Each simulation supplies its own object labels, colors and controls. In the [maze comparison](results/maze-paired.json), both runs made the same first 12 moves. After the two voice clips ended, the controller changed its decisions in 225 ms and 136 ms.
+
+The silent chapter replays the first four [fixed-target trials](results/reaction-jevos.json) at their original timing. The browser located the target and JevOS chose click or wait from RGB values. It hit 20/20 with zero false clicks. The [Human Benchmark median](https://humanbenchmark.com/tests/reactiontime?sfns=mo) of 273 ms is 4.9 times the 55.7 ms median here. The setups differ. Synthetic clicks skip physical display and mouse delays.
+
+### Separate voice benchmark
+
+In the [nine-command run](VOICE.md), the median time from playback end to first decision was **283 ms**. On a 16 GB M1 Pro Mac, local Whisper and JevOS produced the intended rules for **9 of 9 scripted voice commands**. Whisper got 8 transcripts exactly right. The first decision can repeat the previous move. A decision that differed from the old rule took **320 ms** at the median and up to **1.46 s**. These numbers come from one run with synthetic speech. Hardware and electricity costs are excluded.
 
 [Watch the shorter Snake cut with Kokoro](demos/Snake-Kokoro.mp4) · [How fast does the controller run?](FAST.md)
 
