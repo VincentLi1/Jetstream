@@ -3,15 +3,21 @@ const ctx=canvas.getContext('2d',{willReadFrequently:true}),now=()=>performance.
 const blob=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}))
 const ms=n=>n===undefined?'—':n.toFixed(n<10?1:0)+' ms'
 const set=(id,value)=>$(id).textContent=value
-const connected=location.protocol==='http:'&&location.pathname.endsWith('/lab')
+const connected=/^https?:$/.test(location.protocol)&&location.pathname.endsWith('/lab')
 const localName={jevos:'JevOS local',smol:'SmolLM2 1.7B',q2:'Qwen 3B IQ2',q3:'Qwen 3B Q3'}[document.documentElement.dataset.backend]
 if(connected&&localName){
   $('engine').add(new Option(localName,localName,true,true))
-}else if(connected){
+}else if(connected&&!document.documentElement.dataset.phone){
   for(const opt of $('engine').options)opt.disabled=false
   if(location.hash==='#grounded')$('engine').value='MLX grounded'
 }
 let env,scene,board,runtime,plan,run,timer,worker,busy,frame,period,latest,active,abort,seq=0
+const cancelVoice=voiceInput({button:$('voice'),label:$('voiceLabel'),field:$('text'),hint:$('hint'),apply:submit,
+  Speech:window.SpeechRecognition||window.webkitSpeechRecognition,secure:window.isSecureContext})
+if(document.documentElement.dataset.phone){
+  set('scope',localName?'Wi-Fi · Mac model available':'Wi-Fi · Phone controls')
+  if(!localName)for(const o of [...$('engine').options].slice(1))o.remove()
+}
 function display(){
   set('rules',describe(plan))
   for(const b of $('modes').children){
@@ -31,6 +37,7 @@ function configure(input,instruction){
   display();set('status','Ready · '+s.cols+' × '+s.rows+' cells')
 }
 function select(item){
+  cancelVoice()
   if(runtime?.running)return
   env=item;board=item.make(+$('seed').value);board.draw(ctx)
   for(const b of $('tabs').children)b.classList.toggle('selected',b.textContent===item.title)
@@ -55,16 +62,21 @@ $('calibrate').onclick=()=>{
 function controls(running){
   for(const b of [...$('tabs').children,...['seed','hz','start','mode','config','calibrate'].map($)])b.disabled=running
   $('stop').disabled=!running
-  set('badge',running?'Local · '+$('mode').value:'Local · Idle')
+  document.body.classList.toggle('running',running)
+  set('badge',running?'Live · '+$('mode').value:'Ready')
 }
 function halt(reason){
+  cancelVoice()
   if(!runtime.running)return
   clearTimeout(timer);abort?.abort();worker?.terminate();busy=null
   runtime.stop();run.end=reason;run.duration=now()-run.start
   if(latest&&!latest.activated&&!latest.error)latest.canceled=true
   controls(false);set('status',reason)
 }
-async function submit(text){
+async function submit(text,source='text'){
+  cancelVoice()
+  text=text.trim().replace(/[.!?]+$/,'')
+  if(!text)return
   const at=now()
   if(/\b(stop|pause|cancel|halt|quit|freeze|revoke)\b/i.test(text)){halt('Stopped');return}
   if(!runtime.running){
@@ -76,7 +88,7 @@ async function submit(text){
   if(run.changes.length>=100){halt('Update budget reached');return}
   if(latest&&!latest.activated&&!latest.error)latest.superseded=true
   abort?.abort();abort=new AbortController()
-  const change={at,engine:$('engine').value,prior:plan,continued:0}
+  const change={at,source,engine:$('engine').value,prior:plan,continued:0}
   latest=change;run.changes.push(change)
   set('status','Preparing update · previous rules still active')
   change.ack=now()-at
@@ -101,7 +113,8 @@ async function submit(text){
   }
 }
 $('start').onclick=()=>{
-  if(!$('seed').checkValidity())return
+  cancelVoice()
+  if(!$('seed').checkValidity()){set('status','Check the seed in Run settings');return}
   runtime.start(plan);board=env.make(+$('seed').value);frame=busy=latest=active=null
   period=1000/Number($('hz').value)
   run={environment:env.title,scene,initial:plan,start:now(),seed:+$('seed').value,hz:+$('hz').value,mode:$('mode').value,frames:[],changes:[],misses:0,cloudUSD:0}
@@ -169,13 +182,15 @@ function receive({data}){
 canvas.addEventListener('keydown',e=>{if(!e.isTrusted&&runtime.running&&scene.keys.includes(e.key))board.key(e.key)})
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape')halt('Stopped')
-  if(!runtime.running||!e.isTrusted||!scene.keys.includes(e.key)||e.key==='Wait')return
-  e.preventDefault();abort?.abort();runtime.stop();runtime.start(plan);worker.terminate();busy=null;latest=active=null
+  if(e.target.matches?.('input,textarea,select')||!runtime.running||!e.isTrusted||!scene.keys.includes(e.key)||e.key==='Wait')return
+  e.preventDefault();cancelVoice();abort?.abort();runtime.stop();runtime.start(plan);worker.terminate();busy=null;latest=active=null
   $('mode').value='Manual';run.manualAt??=run.frames.length;board.key(e.key);set('status','Manual takeover');set('badge','Local · Manual')
 })
 document.addEventListener('visibilitychange',()=>{if(document.hidden)halt('Tab hidden')})
 $('stop').onclick=()=>halt('Stopped')
-document.querySelector('form').onsubmit=e=>{e.preventDefault();submit($('text').value);$('text').value=''}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();submit($('text').value);$('text').value='';$('text').blur()}
+window.addEventListener('pagehide',()=>halt('Page closed'))
+$('engine').onchange=cancelVoice
 $('export').onclick=()=>{
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([JSON.stringify(run)],{type:'application/json'}))

@@ -26,6 +26,7 @@ async function getTrace(){
 }
 try{
  await page.goto(url)
+ await page.locator('details').first().locator('summary').click()
  if(process.env.ENGINE)await page.selectOption('#engine',process.env.ENGINE)
  for(const [name,commands] of tasks){
   await page.getByRole('button',{name,exact:true}).click()

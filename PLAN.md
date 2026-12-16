@@ -21,3 +21,9 @@ Next evaluate consented positive hand clips, automatic scene calibration and ris
 ## Private preview
 
 The [compiler comparison](SLOW.md) adds a local JevOS backend to the browser lab. The optional launcher uses the same memory supervisor and loopback restrictions as the Qwen server. The offline entry point remains Lab.html. The next experiment should test instructions containing conjunctions inside one relationship and report intent reversals separately from overall accuracy.
+
+## Phone preview and external evaluation
+
+[Mobile controls](PHONE.md) use the same simulation and controller. Validate actual iPhone Dictation on a trusted home network. Measure voice-end to first action separately from transcript-to-plan time.
+
+[Realtime-Bench](https://github.com/RealtimeAgents/Realtime-Bench) publishes 20 tasks with a five-minute wall clock and 1 FPS observations. Its [public Pong task](https://github.com/RealtimeAgents/Realtime-Bench/blob/main/docs/public_tasks.md) requires six returns before three computer points. First build an adapter for the official screenshot and action interface in a Linux environment with Apptainer. Keep its observation cadence and restrictions intact. Report manual calibration and any development exposure. A comparison with Skydive requires results on the same tasks, settings and clock. No Realtime-Bench or Skydive run is claimed.

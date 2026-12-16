@@ -5,7 +5,7 @@ const worker=agent+'\nonmessage=({data:{id,pixels,goal}})=>{try{const t=performa
 writeFileSync('Snake.html',read('page.html').replace('/* bundle */',()=>[agent,read('game.js'),read('runtime.js'),'const workerCode='+JSON.stringify(worker),read('ui.js')].join('\n')))
 const core=read('lab/core.js')
 const labWorker=core+'\n'+read('lab/worker.js')
-writeFileSync('Lab.html',read('lab/lab.html').replace('/* bundle */',()=>[core,read('runtime.js'),read('game.js'),read('lab/scenes.js').replace(/^import .*$/gm,''),'const workerCode='+JSON.stringify(labWorker),read('lab/ui.js')].join('\n')))
+writeFileSync('Lab.html',read('lab/lab.html').replace('/* bundle */',()=>[core,read('runtime.js'),read('game.js'),read('lab/scenes.js').replace(/^import .*$/gm,''),'const workerCode='+JSON.stringify(labWorker),read('lab/voice.js'),read('lab/ui.js')].join('\n')))
 writeFileSync('Rounds.html',read('lab/monitor.html').replace('/* bundle */',()=>read('lab/events.js')))
 writeFileSync('Match.html',read('lab/demo.html').replace('/* bundle */',()=>read('lab/events.js')).replace('VIDEO_BYTES',readFileSync('monitor/pairs.mp4').toString('base64')).replace('TRACE_DATA',()=>readFileSync('results/rounds-trace.json','utf8')))
 // Personal practice on the identical fixed target with a one-second deadline.

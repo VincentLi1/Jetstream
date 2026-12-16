@@ -193,3 +193,26 @@ test('compiler comparisons preserve the same instructions and exact plan scoring
   }
  }
 })
+import {voiceInput} from './src/lab/voice.js'
+test('voice sends one final result and ignores stale callbacks after stop',()=>{
+ const button={setAttribute(){}},field={addEventListener(){}},hint={},label={},got=[]
+ let rec
+ class Speech{start(){rec=this}abort(){this.canceled=true}}
+ const prior=globalThis.window
+ globalThis.window={confirm:()=>true}
+ try{
+  const stop=voiceInput({button,field,hint,label,Speech,secure:true,apply:t=>got.push(t)})
+  const event=final=>({resultIndex:0,results:[{0:{transcript:'Seek food'},isFinal:final}]})
+  button.onclick();rec.onresult(event(false));assert.deepEqual(got,[])
+  rec.onresult(event(true));rec.onresult(event(true));assert.deepEqual(got,['Seek food'])
+  button.onclick();stop();rec.onresult(event(true));assert(rec.canceled)
+  assert.deepEqual(got,['Seek food'])
+ }finally{if(prior===undefined)delete globalThis.window;else globalThis.window=prior}
+})
+test('insecure phone page opens keyboard without invoking recognition',()=>{
+ let focused=false
+ const button={setAttribute(){}},field={addEventListener(){},focus(){focused=true},select(){}},label={}
+ voiceInput({button,label,field,hint:{},secure:false,Speech:class{},apply:assert.fail})
+ button.onclick()
+ assert(focused);assert.equal(label.textContent,'Dictate')
+})

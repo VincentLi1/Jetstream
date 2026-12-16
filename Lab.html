@@ -1,27 +1,63 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a1e">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; connect-src 'self'">
-<title>Slipstream · Visual policy lab</title>
+<title>Slipstream · Live controls</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#162b30;font:15px system-ui,sans-serif}main{max-width:1040px;padding:22px 28px;margin:auto}header,.row,form,nav,footer{display:flex;gap:9px;align-items:center;justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid #c4cec6}b{font-size:22px;letter-spacing:-.8px}small,label,output,code{font:13px ui-monospace,monospace}#badge{background:#e1e8df;border-radius:18px;padding:7px 12px}h1{margin:22px 0;font-size:38px;letter-spacing:-1.6px}section{display:grid;grid-template-columns:1.04fr 1fr;gap:32px}canvas{width:100%;background:#101e24;padding:9px;border-radius:16px;display:block}button,select,input,textarea{border:1px solid #b8c4bd;border-radius:9px;padding:10px;font:inherit;background:white;color:inherit;min-width:0}button{cursor:pointer;font-weight:600}button:disabled{opacity:.48;cursor:default}button:hover{border-color:#132c32}#start,.selected{background:#dbf77b;border-color:#abc651}#stop{color:#9e342b}#start,#stop,label,input{flex:1}select{display:block;width:100%;margin-top:7px}#modes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}#modes button{font-size:14px}form button{background:#142c32;color:white}p{line-height:1.5;color:#455c60;font-size:14px;margin:12px 0}aside{min-width:0}h2{font-size:18px;margin:17px 0 7px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.numbers strong{display:block;font:23px ui-monospace,monospace;letter-spacing:-1px;margin-top:5px}output{display:block;min-height:51px;line-height:1.6;background:#e6eadf;padding:10px;border-radius:8px;overflow-wrap:anywhere}#status{display:block;line-height:1.45;margin:10px 0;min-height:20px}footer{border-top:1px solid #c4cec6;padding-top:13px;margin-top:14px}#legend{display:flex;gap:12px;flex-wrap:wrap;margin:11px 0}i{display:inline-block;width:11px;height:11px;border:1px solid #0003;border-radius:50%;margin-right:5px}details{margin:15px 0}summary{cursor:pointer}textarea{width:100%;height:180px;font:13px monospace}#seed{display:block;margin-top:7px;width:100%}label{min-width:0}nav{flex-wrap:wrap}#hint{min-height:20px}#stats{line-height:1.5}#engine{width:auto;margin:0}@media(max-width:780px){section{grid-template-columns:1fr;gap:8px}main{padding:16px}h1{font-size:30px}.row{flex-wrap:wrap}canvas{max-width:430px;margin:auto}header,.row,footer{flex-wrap:wrap}}
+*{box-sizing:border-box}html{color-scheme:dark;background:#101a1e;color:#f5f8f6;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--lime:#d4fb7b;--muted:#a4b9ba;--line:#304247;--panel:#1a2a30}
+body{margin:0}main{max-width:1010px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 28px max(28px,env(safe-area-inset-bottom))}
+header,.row,nav,.numbers,form,.brand,.action,footer,.title{display:flex;align-items:center;gap:10px}header,.row,footer,.title{justify-content:space-between}
+.brand{font-size:23px;font-weight:700;letter-spacing:-.9px}.brand svg{width:32px;color:var(--lime)}
+#badge{font-size:13px;display:flex;align-items:center;gap:7px}#badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#81969a}body.running #badge:before{background:var(--lime);box-shadow:0 0 0 4px #d4fb7b16}
+nav{margin:22px 0 18px;gap:4px;border-radius:15px;padding:4px;background:#0a1216}
+button,select,input,textarea{min-width:0;min-height:44px;border-radius:12px;font:inherit;appearance:none;background:var(--panel);border:1px solid var(--line);color:inherit;padding:10px 14px}
+button,summary{cursor:pointer;touch-action:manipulation}button{font-size:14px;font-weight:600}button:active{transform:scale(.98)}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus,select:focus{outline:2px solid var(--lime);outline-offset:1px}
+nav button{flex:1;background:none;color:#aec1c3;border:0;padding:7px 3px}nav button.selected{background:#283b41;color:white;opacity:1}
+section{display:grid;grid-template-columns:1fr 1fr;gap:34px}section>*{min-width:0}
+.board{border-radius:22px;background:#0b151a;border:1px solid #26393e;padding:12px}
+canvas{display:block;width:100%;margin:auto;border-radius:12px;aspect-ratio:1}
+.numbers{gap:0;text-align:center;margin:16px 0 5px}.numbers small{flex:1;font-size:12px}.numbers small+small{border-left:1px solid var(--line)}strong{display:block;color:#edf5f6;font:600 18px ui-monospace,monospace;margin-top:4px;letter-spacing:-.65px}
+small,p,label,summary{font-size:14px;color:var(--muted);line-height:1.45}
+#legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:13px 0}i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%}
+#stats{display:block;text-align:center;font-size:12px}
+aside{padding:8px 0}.kicker{color:var(--muted);font-size:11px;font-weight:650;letter-spacing:1.7px;text-transform:uppercase}
+#rules{display:block;font-weight:600;font-size:23px;letter-spacing:-.6px;overflow-wrap:anywhere;margin:5px 0 0;line-height:1.25}#rules span{color:var(--lime);font-weight:400}
+#engine{font-size:13px;max-width:48%;padding:8px 23px 8px 11px;background:linear-gradient(45deg,transparent 50%,var(--muted) 50%) right 13px center/5px 5px no-repeat,linear-gradient(135deg,var(--muted) 50%,transparent 50%) right 8px center/5px 5px no-repeat}
+.action{margin:18px 0 10px}.action button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;font-size:16px;border:0;flex:1;border-radius:16px}
+#start{background:var(--lime);color:#14230e}#start:before{content:"";border-left:11px solid;border-top:7px solid transparent;border-bottom:7px solid transparent}#stop{background:#ff9989;color:#311813}#stop:before{content:"";width:12px;height:12px;background:currentColor;border-radius:3px}body.running #start,body:not(.running) #stop{display:none}
+#voice{background:#b8e6fe;color:#0a2837}#voice[aria-pressed=true]{background:#ffcc80;color:#402a09}#voice svg{width:21px}
+form{padding:4px 4px 4px 12px;gap:4px;border:1px solid #43575d;border-radius:15px;background:#0c1519}input#text{flex:1;width:0;background:none;border:none;padding:0;outline:none}form:focus-within{border-color:var(--lime)}form button{background:#293e45;border:0}input::placeholder{color:#94a9af}
+#hint,#status{display:block;margin:8px 0;font-size:13px;min-height:19px;overflow-wrap:anywhere}#status{color:#c7e1d3}#hint{color:#a8c6d4}#modes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+#modes button{padding:9px 5px;font-size:14px}.selected{border-color:#90b35f;color:var(--lime);background:#26382d}
+aside .numbers{padding:16px 0;border-top:1px solid var(--line)}
+.settings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}label{min-width:0}select,#seed{display:block;width:100%;margin-top:6px}#engine{width:auto;margin:0}
+details,footer{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}summary{padding:5px 0 9px;font-weight:500}textarea{width:100%;height:190px;font:14px monospace}footer small{font-size:12px}footer{padding-bottom:20px}#export{white-space:nowrap}
+@media(max-width:760px){
+main{max-width:510px;padding:max(12px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom))}
+.brand{font-size:20px;gap:7px}.brand svg{width:27px}nav{margin:12px 0;gap:2px;padding:3px}nav button{font-size:14px}
+section{display:flex;flex-direction:column;gap:0}.board{padding:8px;border-radius:18px}canvas{width:min(100%,38svh);min-width:180px}#stats{display:none}.numbers{margin:9px 0 0}strong{font-size:16px;margin-top:1px}#legend{margin:7px 0 4px;gap:13px}#legend small{font-size:12px}
+aside{padding:4px 0}#rules{font-size:19px;margin-top:2px}#engine{min-height:44px}#status{margin:4px 0}.action{margin:9px 0;gap:8px}.action button{padding:8px 4px;min-height:50px}#modes{margin-top:8px}#modes button{font-size:13px}#hint{margin:6px 0}aside .numbers{margin:10px 0;padding:12px 0}label select,#seed{padding:9px 5px}
+}
+@media(max-width:360px){main{padding-inline:10px}.action button{font-size:14px}#rules{font-size:17px}}
 </style>
-<main><header><b>↗ Slipstream</b><small id="badge">Local · Idle</small></header>
-<div class="row"><h1>Visual policy lab</h1><nav id="tabs"></nav></div>
-<section><div><canvas width="384" height="384" aria-label="Isolated simulation"></canvas>
-<div class="numbers"><small>Score<strong id="score">0</strong></small><small>Ticks<strong id="ticks">0</strong></small><small>Fast p95<strong id="fast">—</strong></small></div>
-<small id="stats">No frames captured</small></div>
-<aside><div class="row"><label>Speed<select id="hz"><option>1</option><option>2</option><option>5</option><option selected>10</option><option>15</option><option>30</option></select></label><label>Seed<input type="number" id="seed" required min="0" max="4294967295" value="42"></label><label>Input<select id="mode"><option>Agent</option><option>Dry run</option><option>Manual</option></select></label></div>
-<h2>Instructions</h2><div id="legend"></div><div id="modes"></div>
-<form><input id="text" maxlength="160" required placeholder="Seek food and stay left" aria-label="Instruction"><button>Apply</button></form>
-<div class="row"><h2>Active rules</h2><select id="engine" aria-label="Compiler"><option>Local grammar</option><option disabled>MLX grounded</option><option disabled>MLX generative</option><option disabled>MLX original</option></select></div>
-<output id="rules"></output><small id="status" aria-live="polite"></small>
-<div class="row"><button id="start">Start run</button><button id="stop" disabled>Stop · Esc</button></div>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 28" fill="currentColor" aria-hidden="true"><path d="M1 12 12 2h23L24 12H13l5-5h-4l-5 5zM1 26l11-11h13L14 26H7l6-6h-2l-6 6z"/></svg>Slipstream</div><small id="badge">Ready</small></header>
+<nav id="tabs" aria-label="Simulation"></nav>
+<section>
+<div><div class="board"><canvas width="384" height="384" aria-label="Simulation board"></canvas>
+<div class="numbers"><small>Score<strong id="score">0</strong></small><small>Ticks<strong id="ticks">0</strong></small><small>Fast p95<strong id="fast">—</strong></small></div></div>
+<div id="legend"></div><small id="stats">No frames captured</small></div>
+<aside><div class="title"><div><div class="kicker">Active rules</div><output id="rules"></output></div><select id="engine" aria-label="Compiler"><option>Local grammar</option><option disabled>MLX grounded</option><option disabled>MLX generative</option><option disabled>MLX original</option></select></div>
+<small id="status" aria-live="polite"></small>
+<div class="action"><button id="start">Start run</button><button id="stop" disabled>Stop</button>
+<button id="voice" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg><span id="voiceLabel">Speak</span></button></div>
+<form><input id="text" type="text" maxlength="160" enterkeyhint="send" autocomplete="off" required placeholder="Seek food and stay left" aria-label="Instruction"><button>Apply</button></form>
+<p id="hint" aria-live="polite">Type an instruction or tap a preset.</p><div id="modes"></div>
 <div class="numbers"><small>Rewrite<strong id="rewrite">—</strong></small><small>Activated<strong id="active">—</strong></small><small>First decision<strong id="first">—</strong></small></div>
-<p id="hint">Type a new objective during play. Arrow keys take over.</p></aside></section>
-<footer><small>Local only · Canvas input · $0 cloud fees</small><button id="export" disabled>Export trace ↓</button></footer>
-<details><summary>How to write rules and read the clocks</summary>
-<p>Choose seek, avoid, align (horizontal) or intercept (predictive) followed by a colored object. Use stay with left, right, upper, lower, center or perimeter. Join up to four rules with “and”. In grammar mode add “weight 5” to change a priority. Example: seek food and stay left weight 2. Avoid contradictions. Only the selected canvas receives arrow events.</p>
-<p>Rewrite includes routing and validation. Activated includes waiting for the next tick. First decision includes a possible wait. The exported trace also records the first actual key and the first decision that diverges from the old policy on the same frame. No artificial delays. The optional MLX server receives text and object names. Grounded mode binds exact labels and uses the model to interpret each clause. Generative and original are experimental token decoders. A valid program can still misunderstand you.</p></details>
-<details><summary>Visual calibration · edit while stopped</summary><p>Change label names, colors or the grid here. Only arrow keys and waiting are allowed. Provide a compatible instruction before applying. No code is accepted.</p><textarea id="config" aria-label="Visual calibration"></textarea><button id="calibrate">Apply calibration</button></details>
+</aside></section>
+<details><summary>Run settings</summary><div class="settings"><label>Speed (Hz)<select id="hz"><option>1</option><option>2</option><option>5</option><option selected>10</option><option>15</option><option>30</option></select></label><label>Seed<input type="number" id="seed" required min="0" max="4294967295" value="42"></label><label>Input<select id="mode"><option>Agent</option><option>Dry run</option><option>Manual</option></select></label></div><p>Use Agent for voice commands. Press Esc or hide this tab to stop. Manual input requires arrow keys.</p></details>
+<details><summary>Voice, privacy and timing</summary><p>Start a run before giving free-form instructions. Speak listens once and applies the final phrase. Your browser may send audio to its speech provider. Dictate opens the keyboard. Tap its microphone, speak and press Apply. Your keyboard handles dictation. Slipstream never stores audio. On trusted Wi-Fi, the phone link uses unencrypted HTTP. Choosing a Mac model sends instructions and object labels to that Mac.</p><p>Local grammar accepts seek, avoid, align or intercept with a visible label. Use stay with left, right, upper, lower, center or perimeter. Join up to four rules with “and”. Rewrite starts when the final text arrives. First decision includes a possible wait. Export includes timing and rules, excluding spoken transcripts.</p></details>
+<details><summary>Visual calibration</summary><p>Edit while stopped. Use a compatible instruction before applying.</p><textarea id="config" aria-label="Visual calibration"></textarea><button id="calibrate">Apply calibration</button></details>
+<footer><small id="scope">Simulation only · No paid API</small><button id="export" disabled>Export trace ↓</button></footer>
 </main><script type="module">
 // Data-only visual control. No DOM, game objects, file or network APIs.
 const directions=Object.freeze({ArrowUp:[0,-1],ArrowRight:[1,0],ArrowDown:[0,1],ArrowLeft:[-1,0],Wait:[0,0]})
@@ -315,20 +351,78 @@ function courier(seed){
 }
 
 const workerCode="// Data-only visual control. No DOM, game objects, file or network APIs.\nconst directions=Object.freeze({ArrowUp:[0,-1],ArrowRight:[1,0],ArrowDown:[0,1],ArrowLeft:[-1,0],Wait:[0,0]})\nconst zones=['upper','lower','left','right','center','perimeter']\nfunction check(ok,msg){if(!ok)throw Error(msg)}\nfunction fields(value,names){\n  check(value&&Object.getPrototypeOf(value)===Object.prototype&&\n    Object.keys(value).every(k=>names.includes(k)),'Unexpected fields')\n}\nfunction validateScene(input){\n  const s=structuredClone(input)\n  fields(s,['cols','rows','colors','actor','walls','keys','defaultTarget'])\n  for(const n of [s.cols,s.rows])check(Number.isInteger(n)&&n>=4&&n<=64,'Invalid grid')\n  fields(s.colors,Object.keys(s.colors))\n  const names=Object.keys(s.colors)\n  check(names.length>1&&names.length<=12,'Need 2–12 labels')\n  for(const n of names){\n    check(/^[a-z][a-z0-9]{0,15}$/.test(n)&&!zones.includes(n)&&!Object.hasOwn(Object.prototype,n),'Invalid label')\n    check(/^#[a-f0-9]{6}$/i.test(s.colors[n]),'Use RGB hex')\n  }\n  check(new Set(Object.values(s.colors).map(v=>v.toLowerCase())).size===names.length,'Repeated colors')\n  check(Array.isArray(s.walls)&&s.walls.length<=12&&s.walls.every(n=>names.includes(n)),'Unknown obstacle')\n  check(names.includes(s.actor)&&!s.walls.includes(s.actor)&&names.includes(s.defaultTarget)&&s.defaultTarget!==s.actor,'Invalid roles')\n  check(Array.isArray(s.keys)&&s.keys.length>0&&s.keys.length<=5&&s.keys.every(k=>Object.hasOwn(directions,k))&&new Set(s.keys).size===s.keys.length,'Invalid controls')\n  return s\n}\nfunction validatePlan(s,plan){\n  fields(plan,['version','rules'])\n  check(plan.version===1&&Array.isArray(plan.rules)&&plan.rules.length>=1&&plan.rules.length<=4,'Use 1–4 rules')\n  const rules=plan.rules.map(r=>{\n    fields(r,['op','target','weight'])\n    check(['seek','avoid','align','intercept','stay'].includes(r.op),'Unknown operation')\n    check(r.op==='stay'?zones.includes(r.target):Object.hasOwn(s.colors,r.target)&&r.target!==s.actor,'Unknown target')\n    if(['align','intercept'].includes(r.op))check(!s.keys.includes('ArrowUp')&&!s.keys.includes('ArrowDown'),'Horizontal actuator required')\n    check(Number.isInteger(r.weight)&&r.weight>=1&&r.weight<=100,'Invalid weight')\n    return Object.freeze({...r})\n  })\n  return Object.freeze({version:1,rules:Object.freeze(rules)})\n}\nfunction compile(s,instruction){\n  check(typeof instruction==='string'&&instruction.length<=160,'Instruction too long')\n  const clauses=instruction.toLowerCase().replace(/[.!]$/,'').split(/\\s*(?:,|;|\\band\\b|\\bwhile\\b|\\bbut\\b)\\s*/)\n  const rules=clauses.map(part=>{\n    const words=part.replace(/\\b(?:please|now|your|own|the|to|in|near|of|a|outer|half|side|board|my|from|on)\\b/g,' ').trim().replace(/\\s+/g,' ')\n    const [phrase,num]=words.split(/\\s+weight\\s+/)\n    check(words===phrase||words===phrase+' weight '+num,'One weight per rule')\n    const match=/^(seek|chase|follow|collect|eat|approach|avoid|align|track|intercept|stay|patrol|prefer|keep) ([a-z][a-z0-9]*)$/.exec(phrase)\n    let op,target\n    if(/^(resume normal play|play normally|maximize score|resume)$/.test(phrase)){\n      op='seek';target=s.defaultTarget\n    }else{\n      check(match,'Use a verb and a visible label or zone')\n      target=match[2]\n      op=({chase:'seek',follow:'seek',collect:'seek',eat:'seek',approach:'seek',patrol:'stay',keep:'stay',prefer:'stay',track:'align'})[match[1]]||match[1]\n    }\n    return {op,target,weight:num===undefined?(op==='stay'?40:1):Number(num)}\n  })\n  return validatePlan(s,{version:1,rules})\n}\nfunction describe(plan){\n  return plan.rules.map(r=>r.op+' '+r.target+' ×'+r.weight).join(' + ')\n}\nfunction observeGrid(s,rgba,width,height){\n  check(rgba instanceof Uint8ClampedArray&&rgba.length===width*height*4&&width>=s.cols&&height>=s.rows&&width*height<=4194304,'Invalid frame')\n  const labels=Object.keys(s.colors),palette=labels.map(k=>s.colors[k].slice(1).match(/../g).map(c=>parseInt(c,16)))\n  const found=Object.fromEntries(labels.map(k=>[k,[]])),blocked=new Set()\n  for(let y=0;y<s.rows;y++)for(let x=0;x<s.cols;x++){\n    const i=4*(Math.floor((y+.5)*height/s.rows)*width+Math.floor((x+.5)*width/s.cols))\n    if(rgba[i+3]<220)continue\n    let best=34**2,win=-1\n    for(let k=0;k<labels.length;k++){\n      const [r,g,b]=palette[k],d=(r-rgba[i])**2+(g-rgba[i+1])**2+(b-rgba[i+2])**2\n      if(d<best){best=d;win=k}\n    }\n    if(win<0)continue\n    const key=labels[win]\n    found[key].push([x,y])\n    if(s.walls.includes(key))blocked.add(y*s.cols+x)\n  }\n  const centers={}\n  for(const [name,ps] of Object.entries(found))if(ps.length){\n    centers[name]=[0,1].map(i=>ps.reduce((acc,p)=>acc+p[i],0)/ps.length)\n  }\n  check(centers[s.actor],'Actor lost')\n  return {centers,blocked,found}\n}\nfunction region(z,x,y,w,h){\n  return {upper:Math.max(0,y-Math.floor((h-1)/2)),lower:Math.max(0,Math.floor(h/2)-y),\n    left:Math.max(0,x-Math.floor((w-1)/2)),right:Math.max(0,Math.floor(w/2)-x),\n    center:Math.abs(x-(w-1)/2)+Math.abs(y-(h-1)/2),perimeter:Math.min(x,w-1-x,y,h-1-y)}[z]\n}\nfunction fold(x,max){const t=((x%(2*max))+2*max)%(2*max);return Math.min(t,2*max-t)}\nfunction rankMoves(s,plan,view,previous){\n  const {cols:w,rows:h,actor}=s,{centers,found,blocked}=view\n  const [ax,ay]=centers[actor],options=[]\n  // For continuously moving actors, do not count reversing through the current\n  // footprint as an escape route. It otherwise hides one-cell dead ends.\n  const excluded=new Set(blocked)\n  if(!s.keys.includes('Wait'))for(const [a,b] of found[actor])excluded.add(b*w+a)\n  for(const rule of plan.rules)check(rule.op==='stay'||centers[rule.target],'Target lost')\n  // Manhattan shortest paths and reachable area share a single flood per candidate.\n  for(const key of s.keys){\n    const [dx,dy]=directions[key],x=ax+dx,y=ay+dy\n    if(found[actor].some(([a,b])=>a+dx<0||a+dx>=w||b+dy<0||b+dy>=h||blocked.has((b+dy)*w+a+dx)))continue\n    const start=Math.floor(y)*w+Math.floor(x),dist=new Int16Array(w*h).fill(-1)\n    const queue=[start];dist[start]=0\n    if(blocked.size){\n      for(let j=0;j<queue.length;j++){\n        const p=queue[j]\n        for(const n of [p-w,p+w,p+1,p-1]){\n          if(n<0||n>=w*h||dist[n]>=0||excluded.has(n)||Math.abs(n%w-p%w)>1)continue\n          dist[n]=dist[p]+1;queue.push(n)\n        }\n      }\n    }\n    let cost=blocked.size&&queue.length<=blocked.size?1000000:0\n    for(const {op,target,weight} of plan.rules){\n      if(op==='stay'){cost+=weight*region(target,x,y,w,h);continue}\n      let [tx,ty]=centers[target]\n      if(op==='intercept'&&previous?.[target]){\n        const [ox,oy]=previous[target],vy=ty-oy\n        if(vy&&(ay-ty)/vy>0)tx=fold(tx+(tx-ox)*(ay-ty)/vy,w-1)\n      }\n      const direct=Math.abs(tx-x)+Math.abs(ty-y)\n      const steps=dist[Math.floor(ty)*w+Math.floor(tx)]\n      if(op==='seek')cost+=weight*(blocked.size&&!s.walls.includes(target)?(steps<0?4*w*h:steps)+direct*.01:direct)\n      if(op==='avoid')cost-=weight*direct\n      if(op==='align'||op==='intercept')cost+=weight*Math.abs(tx-x)\n    }\n    options.push({key,cost})\n  }\n  return options.sort((a,b)=>a.cost-b.cost)\n}\nfunction makeController(input){\n  const scene=validateScene(input)\n  let prev=null\n  return function decideFrame(frame,plan){\n    plan=validatePlan(scene,plan)\n    const t=performance.now(),view=observeGrid(scene,frame.pixels,frame.width,frame.height)\n    const u=performance.now(),options=rankMoves(scene,plan,view,prev)\n    prev=view.centers\n    return {key:options[0]?.key??null,extract:u-t,rank:performance.now()-u,options}\n  }\n}\n\nlet decide, scene, previous\nonmessage=({data})=>{\n  try{\n    if(data.scene){\n      scene=validateScene(data.scene)\n      previous=undefined\n      return\n    }\n    const {id,pixels,width,height,plan,old}=data\n    const t=performance.now(),view=observeGrid(scene,pixels,width,height),u=performance.now()\n    const key=rankMoves(scene,validatePlan(scene,plan),view,previous)[0]?.key??null\n    const end=performance.now()\n    const before=old?(rankMoves(scene,validatePlan(scene,old),view,previous)[0]?.key??null):undefined\n    previous=view.centers\n    postMessage({id,key,before,extract:u-t,rank:end-u})\n  }catch(e){postMessage({id:data.id,error:e.message})}\n}\n"
+// One utterance per tap. A late event from a canceled session cannot submit.
+function voiceInput({button,label,field,hint,apply,Speech,secure}){
+  let active=null,timer,allowed=false
+  const direct=!!(secure&&Speech)
+  const help='Tap the keyboard microphone, speak, then tap Apply.'
+  function idle(){
+    button.setAttribute('aria-pressed','false')
+    label.textContent=direct?'Speak':'Dictate'
+  }
+  function cancel(message){
+    const rec=active
+    active=null;clearTimeout(timer);idle()
+    if(rec){try{rec.abort()}catch{}}
+    if(message)hint.textContent=message
+  }
+  idle()
+  hint.textContent=direct?'Speak once to apply a command, or tap a preset.':help
+  button.onclick=()=>{
+    if(active){cancel('Listening canceled.');return}
+    if(!direct){field.focus();field.select();hint.textContent=help;return}
+    if(!allowed){
+      allowed=window.confirm('Speak once to apply an instruction. Your browser may send audio to its speech provider. Continue?')
+      if(!allowed)return
+    }
+    try{
+      const rec=active=new Speech()
+      rec.lang='en-US';rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1
+      label.textContent='Cancel';button.setAttribute('aria-pressed','true')
+      hint.textContent='Listening…'
+      rec.onresult=e=>{
+        if(active!==rec)return
+        const result=e.results[e.resultIndex??0]
+        const text=result[0].transcript.trim()
+        if(!result.isFinal){hint.textContent=text||'Listening…';return}
+        cancel()
+        if(!text||text.length>160){hint.textContent='Please try a short instruction.';return}
+        field.value=text
+        hint.textContent='Heard “'+text+'”'
+        apply(text,'speech')
+      }
+      rec.onerror=e=>{
+        if(active===rec)cancel((e.error==='not-allowed'?'Microphone access denied.':'Speech unavailable.')+' Use keyboard dictation or type.')
+      }
+      rec.onend=()=>{if(active===rec)cancel('No final phrase. Try again or type.')}
+      timer=setTimeout(()=>{if(active===rec)cancel('Listening timed out.')},15000)
+      rec.start()
+    }catch{cancel('Speech unavailable. Use keyboard dictation or type.')}
+  }
+  field.addEventListener('input',()=>{if(active)cancel('Switched to text.')})
+  return ()=>{if(active)cancel('Listening canceled.')}
+}
+
 const $=id=>document.getElementById(id), canvas=document.querySelector('canvas')
 const ctx=canvas.getContext('2d',{willReadFrequently:true}),now=()=>performance.now()
 const blob=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}))
 const ms=n=>n===undefined?'—':n.toFixed(n<10?1:0)+' ms'
 const set=(id,value)=>$(id).textContent=value
-const connected=location.protocol==='http:'&&location.pathname.endsWith('/lab')
+const connected=/^https?:$/.test(location.protocol)&&location.pathname.endsWith('/lab')
 const localName={jevos:'JevOS local',smol:'SmolLM2 1.7B',q2:'Qwen 3B IQ2',q3:'Qwen 3B Q3'}[document.documentElement.dataset.backend]
 if(connected&&localName){
   $('engine').add(new Option(localName,localName,true,true))
-}else if(connected){
+}else if(connected&&!document.documentElement.dataset.phone){
   for(const opt of $('engine').options)opt.disabled=false
   if(location.hash==='#grounded')$('engine').value='MLX grounded'
 }
 let env,scene,board,runtime,plan,run,timer,worker,busy,frame,period,latest,active,abort,seq=0
+const cancelVoice=voiceInput({button:$('voice'),label:$('voiceLabel'),field:$('text'),hint:$('hint'),apply:submit,
+  Speech:window.SpeechRecognition||window.webkitSpeechRecognition,secure:window.isSecureContext})
+if(document.documentElement.dataset.phone){
+  set('scope',localName?'Wi-Fi · Mac model available':'Wi-Fi · Phone controls')
+  if(!localName)for(const o of [...$('engine').options].slice(1))o.remove()
+}
 function display(){
   set('rules',describe(plan))
   for(const b of $('modes').children){
@@ -348,6 +442,7 @@ function configure(input,instruction){
   display();set('status','Ready · '+s.cols+' × '+s.rows+' cells')
 }
 function select(item){
+  cancelVoice()
   if(runtime?.running)return
   env=item;board=item.make(+$('seed').value);board.draw(ctx)
   for(const b of $('tabs').children)b.classList.toggle('selected',b.textContent===item.title)
@@ -372,16 +467,21 @@ $('calibrate').onclick=()=>{
 function controls(running){
   for(const b of [...$('tabs').children,...['seed','hz','start','mode','config','calibrate'].map($)])b.disabled=running
   $('stop').disabled=!running
-  set('badge',running?'Local · '+$('mode').value:'Local · Idle')
+  document.body.classList.toggle('running',running)
+  set('badge',running?'Live · '+$('mode').value:'Ready')
 }
 function halt(reason){
+  cancelVoice()
   if(!runtime.running)return
   clearTimeout(timer);abort?.abort();worker?.terminate();busy=null
   runtime.stop();run.end=reason;run.duration=now()-run.start
   if(latest&&!latest.activated&&!latest.error)latest.canceled=true
   controls(false);set('status',reason)
 }
-async function submit(text){
+async function submit(text,source='text'){
+  cancelVoice()
+  text=text.trim().replace(/[.!?]+$/,'')
+  if(!text)return
   const at=now()
   if(/\b(stop|pause|cancel|halt|quit|freeze|revoke)\b/i.test(text)){halt('Stopped');return}
   if(!runtime.running){
@@ -393,7 +493,7 @@ async function submit(text){
   if(run.changes.length>=100){halt('Update budget reached');return}
   if(latest&&!latest.activated&&!latest.error)latest.superseded=true
   abort?.abort();abort=new AbortController()
-  const change={at,engine:$('engine').value,prior:plan,continued:0}
+  const change={at,source,engine:$('engine').value,prior:plan,continued:0}
   latest=change;run.changes.push(change)
   set('status','Preparing update · previous rules still active')
   change.ack=now()-at
@@ -418,7 +518,8 @@ async function submit(text){
   }
 }
 $('start').onclick=()=>{
-  if(!$('seed').checkValidity())return
+  cancelVoice()
+  if(!$('seed').checkValidity()){set('status','Check the seed in Run settings');return}
   runtime.start(plan);board=env.make(+$('seed').value);frame=busy=latest=active=null
   period=1000/Number($('hz').value)
   run={environment:env.title,scene,initial:plan,start:now(),seed:+$('seed').value,hz:+$('hz').value,mode:$('mode').value,frames:[],changes:[],misses:0,cloudUSD:0}
@@ -486,13 +587,15 @@ function receive({data}){
 canvas.addEventListener('keydown',e=>{if(!e.isTrusted&&runtime.running&&scene.keys.includes(e.key))board.key(e.key)})
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape')halt('Stopped')
-  if(!runtime.running||!e.isTrusted||!scene.keys.includes(e.key)||e.key==='Wait')return
-  e.preventDefault();abort?.abort();runtime.stop();runtime.start(plan);worker.terminate();busy=null;latest=active=null
+  if(e.target.matches?.('input,textarea,select')||!runtime.running||!e.isTrusted||!scene.keys.includes(e.key)||e.key==='Wait')return
+  e.preventDefault();cancelVoice();abort?.abort();runtime.stop();runtime.start(plan);worker.terminate();busy=null;latest=active=null
   $('mode').value='Manual';run.manualAt??=run.frames.length;board.key(e.key);set('status','Manual takeover');set('badge','Local · Manual')
 })
 document.addEventListener('visibilitychange',()=>{if(document.hidden)halt('Tab hidden')})
 $('stop').onclick=()=>halt('Stopped')
-document.querySelector('form').onsubmit=e=>{e.preventDefault();submit($('text').value);$('text').value=''}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();submit($('text').value);$('text').value='';$('text').blur()}
+window.addEventListener('pagehide',()=>halt('Page closed'))
+$('engine').onchange=cancelVoice
 $('export').onclick=()=>{
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([JSON.stringify(run)],{type:'application/json'}))

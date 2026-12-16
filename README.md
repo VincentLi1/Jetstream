@@ -6,6 +6,10 @@ Change a running simulation’s objective in plain text while a local controller
 
 ![Slipstream running Snake with live instructions and timing readouts](lab.png)
 
+## Try it on iPhone
+
+Open **Pair iPhone.command** on the Mac, scan the code on trusted Wi-Fi and tap **Start run → Dictate**. Use the iPhone keyboard microphone, then tap **Apply**. The phone runs the simulation. JevOS can handle instructions on the Mac. [Pairing, voice and privacy](PHONE.md)
+
 ## Try it in a minute
 
 1. Unzip the download. Open **Lab.html** in Chrome. The GitHub file view only shows the source.
@@ -106,4 +110,4 @@ Open the original clip and then the generated trace in Rounds. Keep one hand on 
 
 Open [Probes.html](Probes.html) to measure reaction and number recall with a person or external agent. It does not measure instruction-switch latency. See [methodology](RESEARCH.md) for upstream research and pricing context.
 
-[MIT source](LICENSE) · [CC BY-SA 4.0 media and derived data](MEDIA.md) · Local research prototype. No general desktop access, hosted inference, microphone, signed installer or bundled LLM weights.
+[MIT source](LICENSE) · [CC BY-SA 4.0 media and derived data](MEDIA.md) · Local research prototype. No general desktop access, signed installer or bundled LLM weights. Optional speech recognition may use your browser’s speech provider.
