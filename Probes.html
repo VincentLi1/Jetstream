@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Slipstream · Visual probes</title>
+<title>Jetstream · Visual probes</title>
 <style>
 body{max-width:780px;margin:5vh auto;padding:0 18px;font:16px system-ui;background:#f5f5ee;color:#142930}h1{letter-spacing:-1.6px}button,select,input{border:1px solid #95a7a6;padding:10px;border-radius:8px;font:inherit;background:white}button{background:#d9f77b;cursor:pointer}#field{height:42vh;position:relative;background:#102029;color:white;display:grid;place-items:center;border-radius:16px;margin:20px 0;font:700 clamp(46px,12vw,110px) ui-monospace,monospace}#dot{width:66px;height:66px;border-radius:50%;position:absolute;background:#f16a55;border:0;transform:translate(-50%,-50%)}p{line-height:1.55}pre{white-space:pre-wrap;overflow-wrap:anywhere}input{max-width:90%;width:480px}header{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 </style>
-<b>↗ Slipstream / External evaluation</b><h1>Visual probes</h1>
+<b>↗ Jetstream / External evaluation</b><h1>Visual probes</h1>
 <header><select id="task" aria-label="Task"><option>Reaction</option><option>Perception</option></select><select id="hz" aria-label="Frequency"><option>1</option><option>2</option><option selected>5</option><option>10</option><option>15</option></select> Hz <label><input style="width:auto" type="checkbox" id="move" checked> Random positions</label><button id="start">Start</button><button id="stop">Stop</button></header>
 <p id="hint"></p><div id="field"><span id="symbol">—</span><button id="dot" aria-label="Target" hidden></button></div>
 <form hidden><input id="answer" maxlength="400" placeholder="Enter numbers in order, separated by spaces"><button>Score</button></form>

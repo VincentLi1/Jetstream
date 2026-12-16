@@ -1,6 +1,6 @@
-# Slipstream benchmark audit · 16 December 2026
+# Jetstream benchmark audit · 16 December 2026
 
-Slipstream runs the tested tasks on a 16 GiB M1 Pro with no inference bill. The closest evidence for a practical advantage is the speed of a repeated action once its trigger is known. No shared test establishes an overall winner. Other projects also support local execution.
+Jetstream runs the tested tasks on a 16 GiB M1 Pro with no inference bill. The closest evidence for a practical advantage is the speed of a repeated action once its trigger is known. No shared test establishes an overall winner. Other projects also support local execution.
 
 ## What each project timed
 
@@ -15,7 +15,7 @@ These are the maintainers’ measurements. Hardware, inputs, sample sizes and st
 | [Opendive](https://github.com/BOT-HARI-01/opendive/blob/9b29cd0bbe45348e5fd1a23856398e4893aade18/docs/BENCHMARKS.md) | 0.027 ms for a 160 × 90 grayscale difference, 0.00084 ms for command parsing. No live provider timing in this benchmark. | Free local speech and shortcuts. Model provider costs vary. |
 | [OpenSkydive](https://github.com/nafisfaysal/OpenSkydive/blob/3fdacc372ddf80f18f7cb0e863e9c843c08784a5/README.md#performance) | Warm “Click Star” text to visible change in 65 ms with labels or 88 ms with OCR. Continuous voice took 767 ms from speech end. A polite variant took 85 ms with exact labels or 2.49 s via Qwen and Dexter. | Free local paths. Optional provider billing. |
 
-[OpenSkydive’s paired test](https://github.com/nafisfaysal/OpenSkydive/blob/3fdacc372ddf80f18f7cb0e863e9c843c08784a5/benchmarks/README.md) measured “Start the music” at 341 ms versus 605 ms for an older Freefall revision. Both got 10/10 on that request with local Qwen3-4B. The clock began with text and labels ready and ended at the first correct virtual action. This excludes speech, capture and desktop input. Slipstream has no result on those screens.
+[OpenSkydive’s paired test](https://github.com/nafisfaysal/OpenSkydive/blob/3fdacc372ddf80f18f7cb0e863e9c843c08784a5/benchmarks/README.md) measured “Start the music” at 341 ms versus 605 ms for an older Freefall revision. Both got 10/10 on that request with local Qwen3-4B. The clock began with text and labels ready and ended at the first correct virtual action. This excludes speech, capture and desktop input. Jetstream has no result on those screens.
 
 ## Scope of the local measurements
 
@@ -46,4 +46,4 @@ Follow [the existing harness instructions](VISION.md) with SLIPSTREAM_YES_NO=1 s
 
 [Freefall](https://github.com/walidboulanouar/freefall#install) links a macOS disk image. [Opensky](https://github.com/saadkamal/opensky#download) pairs release downloads with checksums and a short demo. [Altitude](https://github.com/carbongotfound/altitude#install) offers a disk image and Homebrew. [localdive](https://github.com/EschatiaLabs/localdive#quick-start) documents package managers. [Opendive](https://github.com/BOT-HARI-01/opendive/releases) publishes Linux packages and links recordings. [OpenSkydive](https://github.com/nafisfaysal/OpenSkydive#quick-start) includes a guided practice task.
 
-The Slipstream preview ships a ZIP, checksums, short recordings and a practice task that opens in Chrome. The optional local models download separately. A signed Mac installer and package-manager distribution remain future work.
+The Jetstream preview ships a ZIP, checksums, short recordings and a practice task that opens in Chrome. The optional local models download separately. A signed Mac installer and package-manager distribution remain future work.

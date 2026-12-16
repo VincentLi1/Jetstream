@@ -1,4 +1,4 @@
-# Slipstream
+# Jetstream
 
 A local-first computer-use experiment for Apple Silicon. Steer a running Snake agent with text while a separate controller keeps playing from pixels.
 

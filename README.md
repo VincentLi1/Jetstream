@@ -1,10 +1,10 @@
-# Slipstream
+# Jetstream
 
 Change a running simulation’s objective in plain text while a local controller keeps playing. Try Snake, Prism rally and Courier without an API key, microphone or desktop permissions.
 
-**[Download the private preview](https://github.com/VincentLi1/Slipstream/archive/refs/heads/main.zip)** · [Watch the lab demo](demos/Slipstream-Lab.mp4) · [Benchmark results](EXPERIMENTS.md) · [Known limitations](#what-transfers)
+**[Latest Jetstream demo and benchmarks](https://github.com/VincentLi1/Jetstream/tree/preview/voice-readme)** · **[Download the private preview](https://github.com/VincentLi1/Jetstream/archive/refs/heads/main.zip)** · [Watch the original lab demo](demos/Slipstream-Lab.mp4) · [Benchmark results](EXPERIMENTS.md) · [Known limitations](#what-transfers)
 
-![Slipstream running Snake with live instructions and timing readouts](lab.png)
+![Jetstream running Snake with live instructions and timing readouts](lab.png)
 
 ## Try it on iPhone
 

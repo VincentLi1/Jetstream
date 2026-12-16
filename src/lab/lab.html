@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101a1e">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; connect-src 'self'">
-<title>Slipstream · Live controls</title>
+<title>Jetstream · Live controls</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark;background:#101a1e;color:#f5f8f6;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--lime:#d4fb7b;--muted:#a4b9ba;--line:#304247;--panel:#1a2a30}
 body{margin:0}main{max-width:1010px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 28px max(28px,env(safe-area-inset-bottom))}
@@ -40,7 +40,7 @@ aside{padding:4px 0}#rules{font-size:19px;margin-top:2px}#engine{min-height:44px
 @media(max-width:360px){main{padding-inline:10px}.action button{font-size:14px}#rules{font-size:17px}}
 </style>
 <main>
-<header><div class="brand"><svg viewBox="0 0 36 28" fill="currentColor" aria-hidden="true"><path d="M1 12 12 2h23L24 12H13l5-5h-4l-5 5zM1 26l11-11h13L14 26H7l6-6h-2l-6 6z"/></svg>Slipstream</div><small id="badge">Ready</small></header>
+<header><div class="brand"><svg viewBox="0 0 36 28" fill="currentColor" aria-hidden="true"><path d="M1 12 12 2h23L24 12H13l5-5h-4l-5 5zM1 26l11-11h13L14 26H7l6-6h-2l-6 6z"/></svg>Jetstream</div><small id="badge">Ready</small></header>
 <nav id="tabs" aria-label="Simulation"></nav>
 <section>
 <div><div class="board"><canvas width="384" height="384" aria-label="Simulation board"></canvas>
@@ -55,7 +55,7 @@ aside{padding:4px 0}#rules{font-size:19px;margin-top:2px}#engine{min-height:44px
 <div class="numbers"><small>Rewrite<strong id="rewrite">—</strong></small><small>Activated<strong id="active">—</strong></small><small>First decision<strong id="first">—</strong></small></div>
 </aside></section>
 <details><summary>Run settings</summary><div class="settings"><label>Speed (Hz)<select id="hz"><option>1</option><option>2</option><option>5</option><option selected>10</option><option>15</option><option>30</option></select></label><label>Seed<input type="number" id="seed" required min="0" max="4294967295" value="42"></label><label>Input<select id="mode"><option>Agent</option><option>Dry run</option><option>Manual</option></select></label></div><p>Use Agent for voice commands. Press Esc or hide this tab to stop. Manual input requires arrow keys.</p></details>
-<details><summary>Voice, privacy and timing</summary><p>Start a run before giving free-form instructions. Speak listens once and applies the final phrase. Your browser may send audio to its speech provider. Dictate opens the keyboard. Tap its microphone, speak and press Apply. Your keyboard handles dictation. Slipstream never stores audio. On trusted Wi-Fi, the phone link uses unencrypted HTTP. Choosing a Mac model sends instructions and object labels to that Mac.</p><p>Local grammar accepts seek, avoid, align or intercept with a visible label. Use stay with left, right, upper, lower, center or perimeter. Join up to four rules with “and”. Rewrite starts when the final text arrives. First decision includes a possible wait. Export includes timing and rules, excluding spoken transcripts.</p></details>
+<details><summary>Voice, privacy and timing</summary><p>Start a run before giving free-form instructions. Speak listens once and applies the final phrase. Your browser may send audio to its speech provider. Dictate opens the keyboard. Tap its microphone, speak and press Apply. Your keyboard handles dictation. Jetstream never stores audio. On trusted Wi-Fi, the phone link uses unencrypted HTTP. Choosing a Mac model sends instructions and object labels to that Mac.</p><p>Local grammar accepts seek, avoid, align or intercept with a visible label. Use stay with left, right, upper, lower, center or perimeter. Join up to four rules with “and”. Rewrite starts when the final text arrives. First decision includes a possible wait. Export includes timing and rules, excluding spoken transcripts.</p></details>
 <details><summary>Visual calibration</summary><p>Edit while stopped. Use a compatible instruction before applying.</p><textarea id="config" aria-label="Visual calibration"></textarea><button id="calibrate">Apply calibration</button></details>
 <footer><small id="scope">Simulation only · No paid API</small><button id="export" disabled>Export trace ↓</button></footer>
 </main><script type="module">

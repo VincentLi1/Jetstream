@@ -5,5 +5,5 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 if [[ ! -d node_modules/qrcode-generator ]]; then
   npm ci --ignore-scripts --no-audit --no-fund
 fi
-echo "Use a trusted private Wi-Fi network. The temporary HTTP link shares only Slipstream."
+echo "Use a trusted private Wi-Fi network. The temporary HTTP link shares only Jetstream."
 node phone.js
