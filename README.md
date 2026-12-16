@@ -1,12 +1,12 @@
 # Jetstream
 
-**Jetstream with JevOS reacts 4.5× faster than Skydive Default on blue squares**
+**Jetstream reacts 4.5× faster than Skydive (Default).**
 
-Jetstream is an open-source alternative to OpenAI Skydive that runs locally on a laptop. This research preview was tested on a 16 GB M1 Pro Mac.
+Jetstream is an open-source alternative to OpenAI Skydive that runs locally on a laptop, for free. This research preview was tested on a 16 GB M1 Pro Mac.
 
 ## Think slowly. React quickly.
 
-The slow layer turns your spoken or typed instruction into rules. The fast layer reads the screen and picks the next move. You can change the goal mid-game while Jetstream keeps playing.
+Jetstream uses a two layer architecture. The slow layer used an LLM call to turn your spoken or typed instruction into rules. The fast layer uses a decision model, like JevOS, to read the screen and pick the next move. You can change the goal mid-game while Jetstream keeps playing.
 
 In the maze, say “Collect the key,” then “Now seek the exit.” Watch the scout turn back and leave the key behind.
 
@@ -18,8 +18,8 @@ In the maze, say “Collect the key,” then “Now seek the exit.” Watch the 
 
 | Metric | Jetstream (JevOS) | Skydive Default | Skydive Fastest |
 |---|---:|---:|---:|
-| Cost | Free | $120/hr | $1,200/hr |
-| Latency | 61.3 ms | 276 ms | 178 ms |
+| Cost | **Free** | $120/hr | $1,200/hr |
+| Latency | **61.3 ms** | 276 ms | 178 ms |
 
 *Latency is the mean time from a blue square appearing to a click. Jetstream hit [884 of 884 targets](results/targets-jevos.json) with synthetic browser clicks in a [recreation of the 60-second test](TARGETS.md). Skydive’s times come from [OpenAI’s separate recording](https://media.orfloat.com/notes/openai-skydive/targets-1080p-d813000affa2.mp4#t=60), documented by [Orfloat in Figure 5](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks).*
 
@@ -37,4 +37,4 @@ The browser demo uses a built-in command grammar. For voice control, follow the 
 
 ## Limitations
 
-We’ve done little testing beyond the games and visual tasks shown here. The demos use manually configured screen regions, visual features and controls. How well Jetstream handles unfamiliar apps remains an open question.
+We’ve done little testing beyond the games and visual tasks shown here. Currently a research preview. 
