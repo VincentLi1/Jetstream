@@ -10,9 +10,9 @@ Jetstream uses a two-layer architecture. The slow layer can use a language model
 
 In the maze, say “Collect the key,” then “Now seek the exit.” Watch the scout turn back and leave the key behind.
 
-[![Watch Jetstream play Snake, change course in a maze and click blue squares](demos/compiled.jpg)](demos/Jetstream-Compiled.mp4)
+[![Watch Jetstream play Snake, change course in a maze and click blue squares](demos/demo.jpg)](demos/Jetstream-Demo.mp4)
 
-[Watch the 54-second tour with compiled rules](demos/Jetstream-Compiled.mp4) · [Watch JevOS decide on every target](demos/Jetstream-JevOS.mp4) · [Setup instructions](#setup-instructions)
+[Watch the 54-second demo](demos/Jetstream-Demo.mp4) · [Setup instructions](#setup-instructions)
 
 ## How does it compare with Skydive?
 

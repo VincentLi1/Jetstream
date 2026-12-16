@@ -47,7 +47,7 @@ For the last two rows, four prompts ask for each combination of color and side. 
 
 The compact Metal profile uses a 96-token context and batches of 64 tokens. Its measured worker peak stayed below 750 MiB in these runs. It reserves a 960 MiB worker budget at launch and enforces that RSS cap every 125 ms, while retaining the system-wide 4 GiB reserve and pressure checks. The earlier general-purpose profile required about 1,391 MiB at launch and allowed 1,792 MiB worker RSS. The smaller profile is opt-in for this checkpoint.
 
-[Watch the first JevOS run](demos/Jetstream-JevOS.mp4). This is a timestamped replay. Both seeds averaged 29.2 ms per model decision. Their response clock starts at target draw. Model requests and screenshot captures have separate timers, so their durations need not sum to the response time. Seed 2026 includes one final inference whose click fell outside the scoring window. [Guard telemetry](results/jevos-memory.json) records the model process peak and minimum system headroom.
+The [launch demo](demos/Jetstream-Demo.mp4) shows the first six and last five seconds of the [full JevOS replay](demos/Jetstream-JevOS.mp4) at normal speed. Snake and the maze use local Whisper and a command grammar. JevOS makes one decision per target in the blue squares segment. Both seeds averaged 29.2 ms per model decision. Their response clock starts at target draw. Model requests and screenshot captures have separate timers, so their durations need not sum to the response time. Seed 2026 includes one final inference whose click fell outside the scoring window. [Guard telemetry](results/jevos-memory.json) records the model process peak and minimum system headroom.
 
 ## What matches the public demonstration?
 
