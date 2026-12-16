@@ -44,7 +44,7 @@ export function supervise(model=false){
     const required=(model?Math.max(4096,before.total/4):1536)+budget
     throw Error(`Guard declined launch. Available ${before.available} MiB, required ${required} MiB, pressure ${before.pressure}. Close unused apps or try Lab.html without a model.`)
   }
-  const child=model?spawn(process.env.PYTHON||'python3',[fileURLToPath(new URL(speechOnly?'./speech.py':slow?'./slow.py':decision?'./decide.py':'./model.py',import.meta.url)),dir,...(slow?[candidate]:[]),...(decision?[process.argv[2]]:[]),...(live?['--serve']:[]),...(voice?['--voice']:[])],{stdio:'inherit',timeout:live?900000:(decision||slow)?180000:60000,killSignal:'SIGKILL',env:{...process.env,SLIPSTREAM_SUPERVISED:'yes',HF_HUB_OFFLINE:'1',TRANSFORMERS_OFFLINE:'1',USE_TORCH:'0',TOKENIZERS_PARALLELISM:'false'}}):spawn(process.execPath,['--max-old-space-size=64',fileURLToPath(new URL(process.argv[2]==='replay'?'./replay.js':'./bench.js',import.meta.url))],{stdio:'inherit'})
+  const child=model?spawn(process.env.PYTHON||'python3',[fileURLToPath(new URL(process.argv[2]==='visual'?'./visual.py':speechOnly?'./speech.py':slow?'./slow.py':decision?'./decide.py':'./model.py',import.meta.url)),dir,...(slow?[candidate]:[]),...(decision?[process.argv[2]]:[]),...(live?['--serve']:[]),...(voice?['--voice']:[])],{stdio:'inherit',timeout:live?900000:(decision||slow)?180000:60000,killSignal:'SIGKILL',env:{...process.env,SLIPSTREAM_SUPERVISED:'yes',HF_HUB_OFFLINE:'1',TRANSFORMERS_OFFLINE:'1',USE_TORCH:'0',TOKENIZERS_PARALLELISM:'false'}}):spawn(process.execPath,['--max-old-space-size=64',fileURLToPath(new URL(process.argv[2]==='replay'?'./replay.js':'./bench.js',import.meta.url))],{stdio:'inherit'})
   function stop(){console.error("Guard stopped worker");child.kill('SIGKILL')}
   function check(){
     try {
@@ -58,7 +58,7 @@ export function supervise(model=false){
   child.once('exit',code=>{clearInterval(timer);process.exitCode=code??1})
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  if(['model','serve','jevos','qwen','slow','serve-jevos','serve-slow','serve-voice','serve-whisper'].includes(process.argv[2])) supervise(true)
+  if(['visual','model','serve','jevos','qwen','slow','serve-jevos','serve-slow','serve-voice','serve-whisper'].includes(process.argv[2])) supervise(true)
   else if(['bench','replay'].includes(process.argv[2])) supervise()
   else {const s=sample();console.log(JSON.stringify({...s,units:'MiB',benchmark:allow(s),smallModel:allow(s,true,1100),mediumModel:allow(s,true,1640)},null,2))}
 }

@@ -1,0 +1,125 @@
+{
+  "results": [
+    {
+      "instruction": "Click every blue square as fast as you can.",
+      "rule": "CLICK blue square",
+      "compileMs": 97.85779216326773,
+      "loadMs": 1285.0911251734942,
+      "checkpoint": "162e6341bc937d1880cc7f76fbb80831f4fb30684345c59a7b055a5c716d25bd",
+      "promptTokens": 90,
+      "mixed": {
+        "x": 69,
+        "y": 69,
+        "rgb": [
+          67,
+          154,
+          255
+        ],
+        "area": 400
+      },
+      "correct": true,
+      "abstained": true
+    },
+    {
+      "instruction": "Click every red square.",
+      "rule": "CLICK red square",
+      "compileMs": 60.746457893401384,
+      "loadMs": 1285.0911251734942,
+      "checkpoint": null,
+      "promptTokens": 85,
+      "mixed": {
+        "x": 259,
+        "y": 69,
+        "rgb": [
+          239,
+          52,
+          50
+        ],
+        "area": 400
+      },
+      "correct": true,
+      "abstained": true
+    },
+    {
+      "instruction": "Click the green circle.",
+      "rule": "CLICK green circle",
+      "compileMs": 54.08758297562599,
+      "loadMs": 1285.0911251734942,
+      "checkpoint": null,
+      "promptTokens": 85,
+      "mixed": {
+        "x": 439,
+        "y": 69,
+        "rgb": [
+          54,
+          220,
+          69
+        ],
+        "area": 322
+      },
+      "correct": true,
+      "abstained": true
+    },
+    {
+      "instruction": "Click the yellow square.",
+      "rule": "CLICK yellow square",
+      "compileMs": 54.02116710320115,
+      "loadMs": 1285.0911251734942,
+      "checkpoint": null,
+      "promptTokens": 85,
+      "mixed": {
+        "x": 69,
+        "y": 219,
+        "rgb": [
+          239,
+          224,
+          43
+        ],
+        "area": 400
+      },
+      "correct": true,
+      "abstained": true
+    },
+    {
+      "instruction": "Click the blue circle.",
+      "rule": "CLICK blue circle",
+      "compileMs": 53.55904204770923,
+      "loadMs": 1285.0911251734942,
+      "checkpoint": null,
+      "promptTokens": 85,
+      "mixed": {
+        "x": 259,
+        "y": 219,
+        "rgb": [
+          67,
+          154,
+          255
+        ],
+        "area": 322
+      },
+      "correct": true,
+      "abstained": true
+    },
+    {
+      "instruction": "Click the purple rectangle.",
+      "rule": "CLICK purple rectangle",
+      "compileMs": 54.820084013044834,
+      "loadMs": 1285.0911251734942,
+      "checkpoint": null,
+      "promptTokens": 85,
+      "mixed": {
+        "x": 439,
+        "y": 219,
+        "rgb": [
+          163,
+          38,
+          176
+        ],
+        "area": 720
+      },
+      "correct": true,
+      "abstained": true
+    }
+  ],
+  "processMs": 1946.968292
+}

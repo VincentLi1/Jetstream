@@ -31,6 +31,16 @@ test('miss, repeated click and cutoff cannot inflate hits',()=>{
 for(const filename of fs.readdirSync('results').filter(f=>/^targets-.*\.json$/.test(f))){
  test(filename+' matches the seeded target sequence and browser clock',()=>{
   const run=JSON.parse(fs.readFileSync('results/'+filename))
+  if(run.mode==='compiled'){
+   assert.equal(run.compilation.results.length,1)
+   const [result]=run.compilation.results
+   assert.deepEqual(visual.parse(result.rule),{color:'blue',shape:'square'})
+   assert.equal(run.compilation.policy.center,240)
+   assert.equal(run.compilation.policy.radius,30)
+   assert.equal(result.checkpoint,JSON.parse(fs.readFileSync('results/qwen-0.5B.json')).sha256)
+   assert.ok(run.compilation.processMs>=result.loadMs+result.compileMs)
+   assert.ok(run.measures.every(m=>!('modelMs' in m)))
+  }
   let state=run.seed,hits=0,total=0,cell=-1,prior=0,advance=true
   for(const event of run.events){
    if(advance){
@@ -60,3 +70,32 @@ for(const filename of fs.readdirSync('results').filter(f=>/^targets-.*\.json$/.t
   assert.ok(Math.abs(run.meanMs-total/hits)<.001)
  })
 }
+const visual=require('./visual.cjs')
+test('compiled detector selects by both hue and shape, never by grid position',()=>{
+ const width=360,height=160,data=Buffer.alloc(width*height*4)
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const k=4*(y*width+x)
+  if(Math.abs(x-51)<=16&&Math.abs(y-85)<=16)data[k]=255
+  if(Math.abs(x-152)<=15&&Math.abs(y-44)<=15)data[k+2]=255
+  if((x-267)**2+(y-91)**2<=22**2)data[k+2]=255
+ }
+ const find=(center,shape)=>visual.select({width,height,data},{center,shape,radius:30})
+ assert.ok(Math.abs(find(0,'square').x-51)<=1)
+ assert.equal(find(240,'square').x,152)
+ assert.ok(Math.abs(find(240,'circle').x-267)<=1)
+ assert.equal(find(240,'rectangle'),null)
+ assert.equal(find(120,'square'),null)
+})
+test('visual compiler accepts only one bounded selection action',()=>{
+ for(const rule of ['STOP','CLICK red square; alert(1)','CLICK red square\nCLICK blue circle','CLICK #00FF00 square','drag green square'])assert.throws(()=>visual.parse(rule))
+ assert.deepEqual(visual.parse('CLICK gold circle'),{color:'gold',shape:'circle'})
+})
+test('recorded mixed-scene controls selected only the matching shape',()=>{
+ const controls=JSON.parse(fs.readFileSync('results/visual-controls.json'))
+ assert.equal(controls.results.length,6)
+ for(const [i,r] of controls.results.entries()){
+  assert.ok(r.correct&&r.abstained)
+  assert.ok(Math.abs(r.mixed.x-[70,260,440][i%3])<3)
+  assert.ok(Math.abs(r.mixed.y-(i<3?70:220))<3)
+ }
+})
