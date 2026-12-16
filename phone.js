@@ -86,9 +86,9 @@ export async function share({ip=wifiIP(),model=true}={}){
     host=await listen(mobile,ip)
     const url='http://'+host+key
     const qr=qrcode(0,'M');qr.addData(url);qr.make()
-    html=`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Slipstream · Pair iPhone</title>
+    html=`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Jetstream · Pair iPhone</title>
     <style>body{background:#101a1e;color:#edf5f6;font:17px/1.5 system-ui;text-align:center;margin:0}main{margin:4vh auto;max-width:480px;padding:20px}b{color:#d4fb7b;letter-spacing:2px;font-size:13px}h1{letter-spacing:-1.4px;margin:8px 0}svg{background:white;border-radius:19px;width:min(290px,80vw);height:auto;shape-rendering:crispEdges}small,p{color:#b5cbcf}code{display:block;word-break:break-all;margin:10px;padding:12px;background:#203236;border-radius:10px}strong{color:#d4fb7b}</style>
-    <main><b>SLIPSTREAM &nbsp; / &nbsp; IPHONE</b><h1>Scan to play</h1><p>Connect to the same trusted Wi-Fi. Scan with Camera and open the link in Safari.</p>
+    <main><b>JETSTREAM &nbsp; / &nbsp; IPHONE</b><h1>Scan to play</h1><p>Connect to the same trusted Wi-Fi. Scan with Camera and open the link in Safari.</p>
     ${qr.createSvgTag({cellSize:6,margin:24,scalable:true})}
     <p><strong>${upstream?'JevOS on this Mac':'Local grammar on your phone'}</strong><br>Tap Start run, then Dictate. Tap the keyboard mic, say “Seek food” and tap Apply.</p>
     <details><summary>Show the phone link</summary><code>${url}</code></details>

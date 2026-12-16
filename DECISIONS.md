@@ -1,6 +1,6 @@
 # Local binary decisions on Apple Silicon
 
-[Back to Slipstream](README.md) · [Benchmark generator](decision_bench.py) · [Guarded worker](decide.py) · [JavaScript client](decision-client.cjs)
+[Back to Jetstream](README.md) · [Benchmark generator](decision_bench.py) · [Guarded worker](decide.py) · [JavaScript client](decision-client.cjs)
 
 The [independent JevOS v4 release](https://huggingface.co/feder-cr/jev/tree/95575aec49b6e90a30c94fef3d59b315dd060780) accepts text evidence and a yes/no question. The adapter follows the [upstream binary prompt](https://github.com/feder-cr/jev/blob/2383312e05b4379aee3432140f44b06eaa53dddd/src/prompt.hpp) and normalizes the logits for 0 and 1 in a single forward pass. It does not generate text. We used the 4-bit GGUF with llama.cpp. TypeSafe's [hosted Jev](https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost) was never called. No cloud inference charges were incurred.
 

@@ -1,4 +1,4 @@
-# Slipstream
+# Jetstream
 
 A local, open-source alternative to OpenAI Skydive for real-time visual control. **Research preview · Tested on a 16 GB M1 Pro Mac.**
 
@@ -8,9 +8,9 @@ A local, open-source alternative to OpenAI Skydive for real-time visual control.
 
 The slow layer turns a spoken or typed instruction into rules. The fast layer keeps reading pixels and choosing moves while those rules change. In the maze, say “Collect the key,” then “Now seek the exit.” The scout reverses twice and leaves the key behind.
 
-[![Watch Slipstream play Snake, change course in a maze and click blue squares](demos/compiled.jpg)](demos/Slipstream-Compiled.mp4)
+[![Watch Jetstream play Snake, change course in a maze and click blue squares](demos/compiled.jpg)](demos/Jetstream-Compiled.mp4)
 
-**[Watch the 54-second demo](demos/Slipstream-Compiled.mp4)** · [Download the private preview](https://github.com/VincentLi1/Slipstream/archive/refs/heads/preview/voice-readme.zip) · [Quickstart](#try-it-in-a-minute) · [Reproduce the benchmark](TARGETS.md)
+**[Watch the 54-second demo](demos/Jetstream-Compiled.mp4)** · [Download the private preview](https://github.com/VincentLi1/Jetstream/archive/refs/heads/preview/voice-readme.zip) · [Quickstart](#try-it-in-a-minute) · [Reproduce the benchmark](TARGETS.md)
 
 ## Preview results
 
@@ -28,11 +28,11 @@ For blue squares, **Qwen writes one rule before the round**. The instruction bec
 
 The demo replays the first six and last five seconds of the [60-second round](results/targets-compiled.json). A [second seed](results/targets-compiled-2026.json) yielded 1,752 hits and 0 misses. Open [Targets.html](Targets.html) to play.
 
-[Watch the JevOS fast layer](demos/Slipstream-JevOS.mp4) make a fresh decision on every target. On a separate [instruction test](TARGETS.md#does-the-fast-model-respond-to-changing-instructions), giving JevOS color names instead of RGB numbers improved its score from 74/96 to 96/96 on combined color and position conditions. The browser supplies the visual features.
+[Watch the JevOS fast layer](demos/Jetstream-JevOS.mp4) make a fresh decision on every target. On a separate [instruction test](TARGETS.md#does-the-fast-model-respond-to-changing-instructions), giving JevOS color names instead of RGB numbers improved its score from 74/96 to 96/96 on combined color and position conditions. The browser supplies the visual features.
 
 ## How does it compare with Skydive?
 
-| | Slipstream preview | OpenAI Skydive |
+| | Jetstream preview | OpenAI Skydive |
 |---|---|---|
 | Cost | Local inference, no API fees. Hardware and electricity excluded. | Shared plan allowance, then optional purchased credits. Default uses 3,000 credits/hour and Fastest uses 30,000. |
 | Blue squares in 60 seconds | [1,775 hits, 30.9 ms mean](results/targets-compiled.json) with a Qwen-generated rule | [322 hits, 178 ms mean on Fastest. 210 hits, 276 ms mean on Default.](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks) |
@@ -41,7 +41,7 @@ The demo replays the first six and last five seconds of the [60-second round](re
 
 [OpenAI’s rate card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-plus-and-pro-plans) lists 50 and 500 credits per minute after included usage. At an **assumed $0.04 per purchased credit**, that works out to $120/hour on Default and $1,200/hour on Fastest. Actual credit prices can vary. These examples do not price the hours included with a subscription.
 
-Slipstream’s Qwen-generated rule scored **5.51× as many hits** as Skydive Fastest in [OpenAI’s recorded run](https://media.orfloat.com/notes/openai-skydive/targets-1080p-d813000affa2.mp4#t=60), documented in [Orfloat’s Figure 5](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks).[^targets]
+Jetstream’s Qwen-generated rule scored **5.51× as many hits** as Skydive Fastest in [OpenAI’s recorded run](https://media.orfloat.com/notes/openai-skydive/targets-1080p-d813000affa2.mp4#t=60), documented in [Orfloat’s Figure 5](https://orfloat.com/notes/openai-skydive/#what-fits-between-two-clicks).[^targets]
 
 [^targets]: Separate runs. We reconstructed the 16 × 16 task with our own random sequence and synthetic browser clicks. Hardware and timing may differ. [Test method](TARGETS.md) · [Screen sampling](FAST.md#screen-sampling)
 

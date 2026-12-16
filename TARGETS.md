@@ -15,7 +15,7 @@ Open [Targets.html](Targets.html) from the downloaded project in Chrome. Start a
 | Skydive Fastest, recorded by OpenAI | 322 | Unreported | 178 ms |
 | Skydive Default, recorded by OpenAI | 210 | Unreported | 276 ms |
 
-[Watch the Qwen demo](demos/Slipstream-Compiled.mp4) or inspect the [earlier palette run](demos/Slipstream-Full-Run.mp4). The videos replay the target positions, click coordinates and timestamps in the browser logs.
+[Watch the Qwen demo](demos/Jetstream-Compiled.mp4) or inspect the [earlier palette run](demos/Jetstream-Full-Run.mp4). The videos replay the target positions, click coordinates and timestamps in the browser logs.
 
 ## One model call per run
 
@@ -47,7 +47,7 @@ For the last two rows, four prompts ask for each combination of color and side. 
 
 The compact Metal profile uses a 96-token context and batches of 64 tokens. Its measured worker peak stayed below 750 MiB in these runs. It reserves a 960 MiB worker budget at launch and enforces that RSS cap every 125 ms, while retaining the system-wide 4 GiB reserve and pressure checks. The earlier general-purpose profile required about 1,391 MiB at launch and allowed 1,792 MiB worker RSS. The smaller profile is opt-in for this checkpoint.
 
-[Watch the first JevOS run](demos/Slipstream-JevOS.mp4). This is a timestamped replay. Both seeds averaged 29.2 ms per model decision. Their response clock starts at target draw. Model requests and screenshot captures have separate timers, so their durations need not sum to the response time. Seed 2026 includes one final inference whose click fell outside the scoring window. [Guard telemetry](results/jevos-memory.json) records the model process peak and minimum system headroom.
+[Watch the first JevOS run](demos/Jetstream-JevOS.mp4). This is a timestamped replay. Both seeds averaged 29.2 ms per model decision. Their response clock starts at target draw. Model requests and screenshot captures have separate timers, so their durations need not sum to the response time. Seed 2026 includes one final inference whose click fell outside the scoring window. [Guard telemetry](results/jevos-memory.json) records the model process peak and minimum system headroom.
 
 ## What matches the public demonstration?
 
@@ -55,7 +55,7 @@ The compact Metal profile uses a 96-token context and batches of 64 tokens. Its 
 
 Our implementation is an independent reconstruction. The original source, random sequence, exact clock boundaries and input path were unavailable. We use a 560 × 560 CSS pixel canvas, a seeded sequence of 35 × 35 pixel cells and a fixed 60,000 ms wall clock. A successful click schedules the next target on the next animation frame. Wrong clicks and clicks while a new target is pending count as misses. They never advance the sequence. The page ignores clicks at or after the deadline.
 
-## What does Slipstream see?
+## What does Jetstream see?
 
 [The runner](targets.cjs) uses a headless Chrome window. It reads cropped PNG screenshots through Playwright and sends synthetic mouse clicks. It uses the page controls to start, detect completion and download results. The selection code never reads the target index or generator state. The two older baselines use the [same locator](locate.cjs) as the earlier reaction experiment. It samples pixels on a five-pixel stride and returns the centroid and mean RGB of a single selected region.
 

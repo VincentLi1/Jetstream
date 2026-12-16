@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Slipstream · Try the reaction test</title>
+<title>Jetstream · Try the reaction test</title>
 <style>
 body{max-width:780px;margin:5vh auto;padding:0 18px;font:16px system-ui;background:#f5f5ee;color:#142930}h1{letter-spacing:-1.6px}button,select,input{border:1px solid #95a7a6;padding:10px;border-radius:8px;font:inherit;background:white}button{background:#d9f77b;cursor:pointer}#field{height:42vh;position:relative;background:#102029;color:white;display:grid;place-items:center;border-radius:16px;margin:20px 0;font:700 clamp(46px,12vw,110px) ui-monospace,monospace}#dot{width:66px;height:66px;border-radius:50%;position:absolute;background:#f16a55;border:0;transform:translate(-50%,-50%)}p{line-height:1.55}pre{white-space:pre-wrap;overflow-wrap:anywhere}input{max-width:90%;width:480px}header{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 </style>
-<b>↗ Slipstream / Compare your reaction time</b><h1>Click when it turns green</h1>
+<b>↗ Jetstream / Compare your reaction time</b><h1>Click when it turns green</h1>
 <header><select hidden id="task" aria-label="Task"><option>Reaction</option><option>Perception</option></select><select hidden id="hz" aria-label="Frequency"><option selected>1</option><option>2</option><option>5</option><option>10</option><option>15</option></select><label hidden><input style="width:auto" type="checkbox" id="move"> Random positions</label><button id="start">Start</button><button id="stop">Stop</button></header>
 <p id="hint"></p><div id="field"><span id="symbol">—</span><button id="dot" aria-label="Target" hidden></button></div>
 <form hidden><input id="answer" maxlength="400" placeholder="Enter numbers in order, separated by spaces"><button>Score</button></form>
-<p>Rest your pointer over the center of the circle. Click once each time it turns green. You have one second per target.</p><p id="comparison">Slipstream’s learned color classifier averaged 24.8 ms across 20 fixed targets. It used browser screenshots and automated clicks, bypassing physical display and mouse delays.</p><pre id="result"></pre><button id="export" disabled>Export JSON</button>
+<p>Rest your pointer over the center of the circle. Click once each time it turns green. You have one second per target.</p><p id="comparison">Jetstream’s learned color classifier averaged 24.8 ms across 20 fixed targets. It used browser screenshots and automated clicks, bypassing physical display and mouse delays.</p><pre id="result"></pre><button id="export" disabled>Export JSON</button>
 <script type="module">
 const $=id=>document.getElementById(id),form=document.querySelector('form'),dot=$('dot')
 let run,live=false,handle,green=false,due=0,period
@@ -53,7 +53,7 @@ function advance(){
    if(run.events.length===10){
     const a=run.events.map(e=>e.ms).filter(Number.isFinite).sort((a,b)=>a-b)
     run.summary={hits:a.length,misses:10-a.length,falseClicks:run.falseClicks,ms:Object.fromEntries([50,90,95,99].map(p=>[p,a[Math.ceil(a.length*p/100)-1]??null]))}
-    if(a.length)$('comparison').textContent='Your mean was '+(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1)+' ms on '+a.length+'/10 hits with '+run.falseClicks+' false clicks. Slipstream averaged 24.8 ms, with no physical mouse or display delay.';finish('complete');return
+    if(a.length)$('comparison').textContent='Your mean was '+(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1)+' ms on '+a.length+'/10 hits with '+run.falseClicks+' false clicks. Jetstream averaged 24.8 ms, with no physical mouse or display delay.';finish('complete');return
    }
    reset(t)
   }

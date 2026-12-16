@@ -8,7 +8,7 @@ import {allow,sample} from '../guard.js'
 const photos=process.argv[2]==='--photos',split=process.argv[2]==='--split',learned=split||process.argv[2]==='--learned',file=process.argv[photos||learned?3:2]
 if(process.platform!=='darwin'||!file||!(photos?statSync(file).isDirectory():statSync(file).isFile()))throw Error('Expected one local video path on macOS')
 if(!allow(sample(),true,768))throw Error('Vision admission declined by memory guard')
-const work=mkdtempSync(join(tmpdir(),'slipstream-video-'))
+const work=mkdtempSync(join(tmpdir(),'jetstream-video-'))
 const binary=join(work,'Hands')
 async function run(cmd,args){
   const proc=spawn(cmd,args,{stdio:['ignore','inherit','inherit'],timeout:360000,killSignal:'SIGKILL'})

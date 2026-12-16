@@ -1,4 +1,4 @@
-# Try Slipstream from an iPhone
+# Try Jetstream from an iPhone
 
 Use Safari on the phone and leave the Mac awake on the same trusted private Wi-Fi. You do not need iPhone Mirroring, an App Store download or model weights on the phone. The game and movement controller run in the browser. Only the optional instruction model runs on the Mac.
 
@@ -15,7 +15,7 @@ Use Safari on the phone and leave the Mac awake on the same trusted private Wi-F
 
 On the Wi-Fi page, **Dictate** focuses the text field. iOS controls its microphone and speech processing. Safari cannot turn keyboard dictation on for you. If the keyboard mic is missing, check **Settings → General → Keyboard → Enable Dictation**. [Apple’s Dictation guide](https://support.apple.com/guide/iphone/iph2c0651d2/ios) explains availability and processing.
 
-On supported secure pages, including compatible browsers on Mac localhost, **Speak** requests permission for a single utterance and applies its final transcript immediately. Tap **Cancel** to discard it. “Stop” ends the run. Intermediate words never trigger a command. The browser may use a speech provider. Slipstream stores no audio and omits transcripts from exported traces. The screen keeps the last recognized phrase until you replace it. Rewrite timing starts with submitted text, excluding speech and keyboard time.
+On supported secure pages, including compatible browsers on Mac localhost, **Speak** requests permission for a single utterance and applies its final transcript immediately. Tap **Cancel** to discard it. “Stop” ends the run. Intermediate words never trigger a command. The browser may use a speech provider. Jetstream stores no audio and omits transcripts from exported traces. The screen keeps the last recognized phrase until you replace it. Rewrite timing starts with submitted text, excluding speech and keyboard time.
 
 ## Privacy and troubleshooting
 
