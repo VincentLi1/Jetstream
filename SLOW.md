@@ -13,6 +13,15 @@ zsh "Start JevOS.command"
 
 Click **Start run** before entering a free-form instruction. Try `Move closer to the tail`, then `Eat the food`. Read the active rules after each change. Press Esc to stop the game. Control-C in Terminal stops the server. It also expires after 15 minutes or stops accepting new requests after 100 submissions. If the guard declines admission, close an unused application and retry, or use Lab.html for grammar mode.
 
+### Try Qwen 3B instead
+
+Stop the previous session first. After the setup above, download the pinned IQ2_M version and start its server. Open the loopback URL it prints in Chrome. For the less compressed Q3_K_S checkpoint, substitute `q3` for `q2` in both commands.
+
+```sh
+python3.11 fetch-slow.py q2
+PYTHON="$PWD/.decision-env/bin/python" node guard.js serve-slow .slow-models q2
+```
+
 ## Results
 
 Each model received the same 54 English instructions, object labels and allowed movement axes. We scored exact agreement with the full expected rule list including weights and order. Each group has 18 examples. The development prompts were reused during earlier tuning. The transfer group was previously evaluated. The challenge group was written before running this comparison. All three use the same three simulations and include related phrasings.
@@ -23,11 +32,14 @@ Each model received the same 54 English instructions, object labels and allowed 
 |---|---:|---:|---:|---:|---:|---:|
 | [Qwen2.5 Coder 1.5B · 4-bit](results/slow-coder.json) | 17/18 | 13/18 | 10/18 | 40/54 | 116.1 ms | 201.3 ms |
 | [SmolLM2 1.7B · IQ4_XS](results/slow-smol.json) | 14/18 | 13/18 | 6/18 | 33/54 | 145.5 ms | 254.7 ms |
+| [Qwen2.5 3B · IQ2_M](results/slow-q2.json) | 17/18 | 17/18 | 15/18 | 49/54 | 255.8 ms | 396.7 ms |
 | [JevOS v4 · Q4_K_M](results/slow-jevos.json) | 17/18 | 16/18 | 15/18 | 48/54 | 113.5 ms | 177.8 ms |
 
-The 3B Q3_K_S checkpoint did not meet the memory admission threshold during the test window. Neither did IQ2_M. No 3B score is reported.
+The 3B Q3_K_S checkpoint did not meet the memory admission threshold during the test window.
 
 Times cover the compiler call after loading, including the first prediction. They exclude HTTP, browser validation, tick scheduling and action dispatch. Each instruction was tested once per configuration on a 16 GiB M1 Pro. The two older Qwen timing tables in [Experiments](EXPERIMENTS.md) use a different browser clock. Small timing differences here are inconclusive.
+
+JevOS and Qwen 3B IQ2_M both passed 46 examples and failed three together. Of the five disagreements, Qwen succeeded on three and JevOS on two. One extra correct answer on this small set gives little evidence of a general accuracy advantage. For interactive use, try JevOS first.
 
 **What changed.** JevOS ranks each available operation with a separate yes/no question. The instruction models choose a letter in one pass per clause. The [GGUF runner](slow.py) uses llama.cpp and Metal. [Qwen Coder](rewrite.py) runs in MLX. These results compare complete compiler configurations, including quantization and prompts. They do not isolate model size. None can create new operations or recognize unknown objects.
 

@@ -12,7 +12,9 @@ Change a running simulation’s objective in plain text while a local controller
 2. Press **Start run**. While Snake moves, type `seek food and stay upper` and press **Apply**.
 3. Switch to `chase tail`. Watch **Active rules**, **Rewrite** and **First decision** change. Press **Esc** to stop, then try Courier or Prism rally.
 
-This offline preview uses a small command grammar. Arrow keys take manual control. Hiding the tab stops the run. For flexible wording on Apple Silicon, [run JevOS locally](SLOW.md) or try the [Qwen compiler](#optional-local-model). Both can misunderstand instructions. Check the active rules.
+This offline preview uses a small command grammar. Arrow keys take manual control. Hiding the tab stops the run. For flexible wording on Apple Silicon, [run JevOS or Qwen 3B locally](SLOW.md). The [original MLX setup](#optional-local-model) is also available. Check the active rules because a model can reverse an instruction.
+
+In [54 policy rewrites](SLOW.md#results), JevOS matched 48 expected plans with a 113.5 ms median compiler time. Qwen2.5 3B IQ2_M matched 49 at 255.8 ms. These are authored examples with an existing object list. The camera, display and desktop are outside this test.
 
 | Explore | What to open after downloading |
 |---|---|

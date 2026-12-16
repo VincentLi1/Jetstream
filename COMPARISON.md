@@ -41,3 +41,9 @@ Each row uses the same 20 fixed and 20 randomized positions. All four paths hit 
 | [Named Yes/No 1.5B](results/yes-no-1.5B.json) | 105.8 ms | 115.0 ms | 80.2 ms |
 
 Follow [the existing harness instructions](VISION.md) with SLIPSTREAM_YES_NO=1 set on the guarded server process and NAMED=1 on the browser runner. Omit the server flag for the original A/B control. The benchmark-specific prompt lives in reaction_fixture.py. The shared controller, worker, runtime and rewrite code still match their pre-holdout hashes. A regression test checks 48 combinations of palette, label and target direction using explicit scene descriptions. This tests control after calibration. Automatic object discovery remains open.
+
+## How the projects distribute their work
+
+[Freefall](https://github.com/walidboulanouar/freefall#install) links a macOS disk image. [Opensky](https://github.com/saadkamal/opensky#download) pairs release downloads with checksums and a short demo. [Altitude](https://github.com/carbongotfound/altitude#install) offers a disk image and Homebrew. [localdive](https://github.com/EschatiaLabs/localdive#quick-start) documents package managers. [Opendive](https://github.com/BOT-HARI-01/opendive/releases) publishes Linux packages and links recordings. [OpenSkydive](https://github.com/nafisfaysal/OpenSkydive#quick-start) includes a guided practice task.
+
+The Slipstream preview ships a ZIP, checksums, short recordings and a practice task that opens in Chrome. The optional local models download separately. A signed Mac installer and package-manager distribution remain future work.

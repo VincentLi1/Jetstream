@@ -321,8 +321,9 @@ const blob=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}))
 const ms=n=>n===undefined?'—':n.toFixed(n<10?1:0)+' ms'
 const set=(id,value)=>$(id).textContent=value
 const connected=location.protocol==='http:'&&location.pathname.endsWith('/lab')
-if(connected&&document.documentElement.dataset.backend==='jevos'){
-  $('engine').add(new Option('JevOS local','JevOS local',true,true))
+const localName={jevos:'JevOS local',smol:'SmolLM2 1.7B',q2:'Qwen 3B IQ2',q3:'Qwen 3B Q3'}[document.documentElement.dataset.backend]
+if(connected&&localName){
+  $('engine').add(new Option(localName,localName,true,true))
 }else if(connected){
   for(const opt of $('engine').options)opt.disabled=false
   if(location.hash==='#grounded')$('engine').value='MLX grounded'

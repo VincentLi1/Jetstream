@@ -61,7 +61,7 @@ def compile_request(req):
 
 if '--serve' in sys.argv:
     from lab_server import serve
-    serve(compile_request,lab_only=True)
+    serve(compile_request,backend=backend)
 else:
     for line in sys.stdin:
         print(json.dumps(compile_request(json.loads(line))),flush=True)

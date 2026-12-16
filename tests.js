@@ -181,7 +181,7 @@ test('compiler comparisons preserve the same instructions and exact plan scoring
  for(const name of configs){
   let rows
   try{rows=JSON.parse(readFileSync('results/slow-'+name+'.json'))}
-  catch(e){if(e.code==='ENOENT'&&['q2','q3'].includes(name))continue;throw e}
+  catch(e){if(e.code==='ENOENT'&&name==='q3')continue;throw e}
   assert.equal(rows.length,54)
   for(const [i,row] of rows.entries()){
    const ref=reference[i]

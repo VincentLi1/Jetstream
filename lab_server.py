@@ -2,13 +2,15 @@
 from pathlib import Path
 import json
 
-def serve(compile_request,route=None,color=None,lab_only=False):
+def serve(compile_request,route=None,color=None,backend=None):
     from http.server import BaseHTTPRequestHandler, HTTPServer
     import secrets
     page=Path(__file__).with_name('Snake.html').read_bytes()
     lab=Path(__file__).with_name('Lab.html').read_bytes()
+    lab_only=backend is not None
     if lab_only:
-        lab=lab.replace(b'<html lang="en"',b'<html lang="en" data-backend="jevos"',1)
+        if backend not in ('jevos','smol','q2','q3'): raise ValueError('Invalid backend')
+        lab=lab.replace(b'<html lang="en"',f'<html lang="en" data-backend="{backend}"'.encode(),1)
     session='/session/'+secrets.token_urlsafe(24)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args): pass
