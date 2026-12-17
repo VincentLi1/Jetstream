@@ -6,7 +6,7 @@ Jetstream is an open-source alternative to OpenAI Skydive that runs locally on a
 
 ## Think slowly. React quickly.
 
-Jetstream uses a two-layer architecture. The slow layer can use a language model to turn your spoken or typed instruction into rules. The fast layer can use a decision model like JevOS to pick the next move from what’s on screen. You can change the goal mid-game while Jetstream keeps playing.
+Jetstream uses a two-layer architecture. The slow layer can use a language model to turn your spoken or typed instruction into rules. The fast layer can use a decision model like JevOS to pick the next move from what’s on screen. You can change the goal mid-game while Jetstream keeps playing. See the demo for live examples of this.
 
 In the maze, say “Collect the key,” then “Now seek the exit.” Watch the scout turn back and leave the key behind.
 
